@@ -3,14 +3,15 @@ import Link from "next/link";
 import Placeholder from "@/components/ui/Placeholder";
 import Sticker from "@/components/ui/Sticker";
 import Tag from "@/components/ui/Tag";
-import { PlusIcon } from "@/components/ui/Icons";
+import AddToCartButton from "@/components/store/AddToCartButton";
 import PhotoComing from "@/components/store/PhotoComing";
 import { formatTaka, storageLabel } from "@/lib/format";
 import { getDefaultVariant, getPrimaryImage } from "@/lib/product";
+import { imageSource } from "@/lib/images";
 
 // Product card for grids. Takes the product view shape from lib/data/products.
 // Shows only facts the data has; unknown facts render as <Placeholder> so the client
-// sees what is missing. The add button is wired to the cart in Phase 1B.
+// sees what is missing. "কার্টে যোগ" adds the default pack; pack choice lives on the product page.
 export default function ProductCard({ product, sizes = "(min-width: 1024px) 280px, (min-width: 640px) 45vw, 92vw" }) {
     const href = `/product/${product.slug}`;
     const image = getPrimaryImage(product);
@@ -24,7 +25,7 @@ export default function ProductCard({ product, sizes = "(min-width: 1024px) 280p
             <Link href={href} className="relative block aspect-[4/3] overflow-hidden bg-paper-deep" tabIndex={-1} aria-hidden="true">
                 {image ? (
                     <Image
-                        src={image}
+                        {...imageSource(image, { width: 800 })}
                         alt=""
                         fill
                         sizes={sizes}
@@ -81,15 +82,12 @@ export default function ProductCard({ product, sizes = "(min-width: 1024px) 280p
                             <Placeholder>দাম</Placeholder>
                         )}
                     </p>
-                    <button
-                        type="button"
-                        data-variant-id={variant?._id}
-                        aria-label={`${product.name.bn} কার্টে যোগ করুন`}
-                        className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[3px] border border-maroon bg-maroon px-3.5 text-sm font-semibold text-paper hover:bg-maroon-deep"
-                    >
-                        <PlusIcon size={16} />
-                        কার্টে যোগ
-                    </button>
+                    <AddToCartButton
+                        productId={product._id}
+                        variantId={variant?._id}
+                        productName={product.name.bn}
+                        className="shrink-0"
+                    />
                 </div>
             </div>
         </article>

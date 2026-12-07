@@ -10,6 +10,7 @@ import ProductCard from "@/components/store/ProductCard";
 import PhotoComing from "@/components/store/PhotoComing";
 import { getProductBySlug } from "@/lib/data/products";
 import { formatTaka } from "@/lib/format";
+import { imageSource } from "@/lib/images";
 
 // Internal design review page (Phase 0 gate). Not linked from the store, not indexed.
 export const metadata = {
@@ -270,7 +271,7 @@ export default async function StyleguidePage() {
                         <figure>
                             <div className="relative aspect-[4/3] overflow-hidden border border-line">
                                 <Image
-                                    src="https://images.unsplash.com/photo-1543158181-1274e5362710"
+                                    {...imageSource("https://images.unsplash.com/photo-1543158181-1274e5362710", { width: 600 })}
                                     alt="বাদাম, উপকরণের ছবি"
                                     fill
                                     sizes="(min-width: 1024px) 220px, 45vw"
