@@ -1,0 +1,213 @@
+/* Opening animation (DECISIONS D37). Pure CSS so it plays before hydration and still ends
+   without JS. Timeline: roti rolled 0.15-1.45s, toasted + steam 1.4-2.3s, wordmark 1.5-2.4s,
+   cream panel lifts at 2.65s, crimson at 2.8s, gone at ~3.35s. */
+
+.root {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+}
+
+/* Set by the inline gate script before first paint: seen this session or reduced motion. */
+:global(html[data-intro="off"]) .root {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .root {
+        display: none;
+    }
+}
+
+.back,
+.panel {
+    position: absolute;
+    inset: 0;
+    pointer-events: auto;
+    will-change: transform;
+}
+
+.back {
+    background: var(--color-crimson);
+    animation: lift 0.55s cubic-bezier(0.7, 0, 0.2, 1) 2.8s forwards;
+}
+
+.panel {
+    display: grid;
+    place-items: center;
+    background: var(--color-cream);
+    animation: lift 0.55s cubic-bezier(0.7, 0, 0.2, 1) 2.65s forwards;
+}
+
+.root[data-state="skip"] .panel {
+    animation: lift 0.4s cubic-bezier(0.7, 0, 0.2, 1) 0s forwards;
+}
+
+.root[data-state="skip"] .back {
+    animation: lift 0.4s cubic-bezier(0.7, 0, 0.2, 1) 0.1s forwards;
+}
+
+@keyframes lift {
+    to {
+        transform: translateY(-100%);
+    }
+}
+
+.stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.scene {
+    width: min(320px, 78vw);
+    height: auto;
+    overflow: visible;
+}
+
+/* Dough ball flattened into a roti as the pin passes over it. */
+.dough {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.32, 1.25);
+    fill: #f4e2bf;
+    animation:
+        roll 1.2s cubic-bezier(0.3, 0.7, 0.2, 1) 0.25s forwards,
+        toast 0.6s ease-out 1.4s forwards;
+}
+
+@keyframes roll {
+    35% {
+        transform: scale(0.62, 1.1);
+    }
+    70% {
+        transform: scale(0.9, 1.02);
+    }
+    100% {
+        transform: scale(1, 1);
+    }
+}
+
+@keyframes toast {
+    to {
+        fill: #edc68a;
+    }
+}
+
+.dust {
+    opacity: 0;
+    animation: dust 1.3s ease-out 0.2s forwards;
+}
+
+@keyframes dust {
+    30% {
+        opacity: 0.8;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.pin {
+    opacity: 0;
+    animation: pin 1.3s cubic-bezier(0.45, 0, 0.3, 1) 0.15s forwards;
+}
+
+@keyframes pin {
+    0% {
+        transform: translateX(-150px);
+        opacity: 0;
+    }
+    12% {
+        opacity: 1;
+    }
+    40% {
+        transform: translateX(55px);
+    }
+    70% {
+        transform: translateX(-35px);
+    }
+    88% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(170px);
+        opacity: 0;
+    }
+}
+
+.spot {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+    animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
+    animation-delay: var(--d);
+}
+
+@keyframes pop {
+    to {
+        transform: scale(1);
+    }
+}
+
+.steam {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    animation: steam 0.9s ease-out forwards;
+    animation-delay: var(--d);
+}
+
+@keyframes steam {
+    30% {
+        opacity: 1;
+    }
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 0.85;
+    }
+}
+
+.word {
+    display: flex;
+    overflow: hidden;
+    padding: 0.05em 0.1em 0.12em;
+}
+
+.letter {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: var(--d);
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(0);
+    }
+}
+
+.tag {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: fade 0.5s ease-out 2.05s forwards;
+}
+
+.skip {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    opacity: 0;
+    animation: fade 0.3s ease-out 0.6s forwards;
+}
+
+@keyframes fade {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}

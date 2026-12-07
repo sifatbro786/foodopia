@@ -4,10 +4,13 @@ import SiteHeader from "@/components/store/SiteHeader";
 import SiteFooter from "@/components/store/SiteFooter";
 import MobileCartBar from "@/components/store/MobileCartBar";
 import CartDrawer from "@/components/store/cart/CartDrawer";
+import StoreIntro from "@/components/store/intro/StoreIntro";
 
 export default function StoreLayout({ children }) {
     return (
         <div className={`${storeFontVariables} flex min-h-full flex-1 flex-col pb-20 font-body text-ink md:pb-0`}>
+            {/* Opening animation, once per tab session. Not in (landing): ad visitors see the product at once. */}
+            <StoreIntro />
             <a href="#main" className="skip-link">
                 মূল অংশে যান
             </a>
