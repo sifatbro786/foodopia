@@ -15,6 +15,14 @@ import { SITE } from "@/lib/config/site";
 import { formatTaka } from "@/lib/format";
 import { imageSource } from "@/lib/images";
 
+// Preview-only order number (FDP-YYMMDD-XXXX, Dhaka date). Module scope on purpose: the React
+// Compiler purity rule forbids random values inside a component. Phase 3 makes it on the server.
+function previewOrderNo() {
+    const [date] = dhakaDayKey().split("|");
+    const suffix = 1000 + (crypto.getRandomValues(new Uint16Array(1))[0] % 9000);
+    return `FDP-${date.slice(2).replaceAll("-", "")}-${suffix}`;
+}
+
 const PAYMENT_HELP = {
     cod: "পণ্য হাতে পেয়ে টাকা দেবেন।",
     bkash: `বিকাশে ${SITE.phone.display} নম্বরে Send Money করে Transaction ID লিখুন।`,
@@ -101,9 +109,7 @@ export default function CheckoutView({ zones, cutoffTime }) {
                 return;
             }
             // Phase 1C preview: no order is stored yet. Keep a copy for the success page only.
-            const now = new Date();
-            const ymd = `${String(now.getFullYear()).slice(2)}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
-            const orderNo = `FDP-${ymd}-${Math.floor(1000 + Math.random() * 9000)}`;
+            const orderNo = previewOrderNo();
             try {
                 window.sessionStorage.setItem("foodopia.lastOrder", JSON.stringify({ orderNo, ...json.data }));
             } catch {
