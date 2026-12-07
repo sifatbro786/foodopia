@@ -39,17 +39,25 @@ app/
   globals.css            Tailwind 4 @theme tokens
   (store)/layout.js      store fonts wrapper + TopBar, SiteHeader, SiteFooter, MobileCartBar
   (store)/page.js        homepage (Phase 1A)
+  (store)/shop, category/[slug], product/[slug], cart   catalogue + cart (Phase 1B)
+  api/cart/resolve/      POST: prices a guest cart from catalogue data
+  icon.svg, favicon.ico, apple-icon.png   app icons
   (store)/styleguide/    design review page (noindex)
 components/
   store/                 storefront pieces (shell, ProductCard, AddToCartButton)
   store/home/            homepage sections
+  store/cart/            drawer, cart page, line list, summary
+  store/product/         Gallery, BuyBox
+  store/shop/            ShopResults (URL filters), GridSkeleton
   ui/                    primitives (Button, Tag, Field, Placeholder, Icons, FoodIcons, Container)
 lib/
   config/site.js         store identity: name, phones, address, socials, delivery copy
   data/                  async READ functions ("use cache"); the only door to data
   mock/                  mock docs shaped like future Mongo documents
   fonts/store.js         next/font definitions for the storefront
-  cart/store.js          guest cart store: useCartCount, addToCart (variant-keyed)
+  cart/store.js          guest cart (client): useCartLines, useResolvedCart, addToCart, setLineQty, removeLine, openCart
+  cart/resolve.js        server: parseCartInput + resolveCartLines (reuse at checkout)
+  api/response.js        ok() / fail() envelope helpers
   format.js              money, weight, clock helpers (Bangla digits)
   images.js              imageSource(): next/image props for local or Unsplash URLs
 design-src/              source files not served (logo auto-trace)
@@ -133,3 +141,17 @@ out fetching them (504). Local paths are untouched. Use it for every image field
 Prices, packs, storage, delivery charges and copy are industry estimates (DECISIONS D12). Do not
 treat them as client facts; `docs/CONTENT-NEEDED.md` lists what to confirm. Nutrition and diet
 tags are never estimated.
+
+### 13. Digits in display text
+Alkatra's Bangla digits are hard to read. Wrap numbers inside `font-display` text in
+`<span className="num">` (Hind Siliguri). Prices, charges, counts and times always use `num`.
+
+### 14. Params and pathname under cacheComponents
+Dynamic pages: `generateStaticParams` + a non-async default export that awaits `params` inside
+`<Suspense>` (see `app/(store)/product/[slug]/page.js`). `searchParams` only inside `<Suspense>`.
+Client components using `usePathname` / `useSearchParams` in layouts need a `<Suspense>` with a
+same-markup fallback (see `CategoryNav`). Check the Next dev "Insights" badge after any route change.
+
+### 15. Cart prices
+Never read or send a price from the client. Lines are `{ productId, variantId, qty }`; prices come
+from `POST /api/cart/resolve`. Checkout must call the same `resolveCartLines`.

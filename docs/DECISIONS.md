@@ -122,3 +122,39 @@ Categories carry an `icon` key; `lib/data/products` populates `category.icon`.
 
 **D23. Homepage product shelf is a client component with category pills** (`ProductShelf`),
 state only; `/shop` gets URL filters in 1B. `ProductCard` stays pure so it renders in both.
+
+## Phase 1B (2026-12-07)
+
+**D24. Numbers render in Hind Siliguri (`num` utility).** Alkatra's Bangla digits are brush shapes
+(১ reads like a hook, Sifat flagged it). Any number inside display text goes in a child
+`<span className="num">`: prices, charges, counts, times. A child span is used because inheritance
+beats the parent's `font-display` utility without layer-order tricks.
+
+**D25. Favicon.** Default `app/favicon.ico` replaced. `app/icon.svg` (roti stack on spinach green) for
+tabs, `favicon.ico` (16/32/48) generated from the same art for old browsers, `app/apple-icon.png`
+(180 px) is the real logo badge on cream. The full logo is unreadable at 16 to 32 px.
+
+**D26. Dynamic routes: `generateStaticParams` + params awaited inside `<Suspense>`.**
+`/product/[slug]` and `/category/[slug]` prerender every known slug. The default export is not
+async; content awaits `params` inside `<Suspense fallback={<PageSkeleton/>}>` (Next's "URL data
+outside of Suspense" insight). `dynamicParams` does not exist with cacheComponents; unknown slugs
+render at request time and call `notFound()`. `/shop` reads `searchParams` inside `<Suspense>`.
+
+**D27. Header category nav is a client component in `<Suspense>`.** `usePathname` suspends on routes
+with a param not covered by `generateStaticParams`; the fallback is the same list without the
+active state (`CategoryNavList`), so no layout shift.
+
+**D28. Cart is priced on the server.** localStorage keeps `{ productId, variantId, qty }` only.
+`POST /api/cart/resolve` (`lib/cart/resolve.js`) validates input (24-hex ids, integer qty, merge
+duplicates, cap 20 per pack, max 50 lines, 16 KB body), looks variants up via cached
+`getVariantsByIds`, and returns lines + subtotal + `hasDhakaOnly`. Any client price is ignored.
+Checkout (Phase 3) must reuse `resolveCartLines`. Rate limit + Origin check come in Phase 3.
+
+**D29. Cart drawer = native `<dialog>` + `showModal()`.** Focus trap, Esc and inert background for free.
+Opens on every add (`addToCart` dispatches `foodopia:cart-open`); header and mobile cart buttons open
+it too, but keep `href="/cart"` so they work without JS. `/cart` page shows the same priced lines.
+Subtotal only; delivery is calculated at checkout.
+
+**D30. Shop filters are links in the URL** (`?q=&category=&storage=&sort=`), normalised to known
+values server-side (unknown values dropped, `q` capped at 60 chars). Diet tag filter skipped: no
+confirmed tags exist yet.

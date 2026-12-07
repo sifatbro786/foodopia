@@ -37,11 +37,15 @@ One chat per phase. Each phase ends with a `docs/HANDOVER.md` update and a
 
 ## Phase 1B: Catalogue (gate: Sifat review)
 
-- [ ] `/shop` with filters (category, storage, diet tag) in the URL
-- [ ] `/category/[slug]`
-- [ ] `/product/[slug]`: pack selector, specs, storage and heating, delivery scope notice, related
-- [ ] Cart drawer + `/cart` (subtotal only), update / remove on the existing `foodopia.cart.v1` store
-- [ ] Header search wired to `/shop?q=`
+- [x] Readable Bangla digits (`num`), new favicon / app icons
+- [x] `/shop` with URL filters (category, storage, search BN/EN, sort), empty state, skeleton
+- [x] `/category/[slug]` (static params, header band, category switcher)
+- [x] `/product/[slug]`: gallery, pack selector + qty (`BuyBox`), tags, ingredients + allergens, storage and heating, delivery notice, health note, related
+- [x] Cart: drawer (`<dialog>`) + `/cart`, update qty / remove, server-priced via `POST /api/cart/resolve`
+- [x] Header cart + mobile bar open the drawer; active category in header nav
+- [x] Diet tag filter: skipped until tags are confirmed (D30)
+- [ ] `npm run lint` + `npm run build` on Windows after Phase 1B
+- [ ] **Sifat approves catalogue + cart**
 
 ## Phase 1C: Checkout & pages (gate: Sifat review)
 
