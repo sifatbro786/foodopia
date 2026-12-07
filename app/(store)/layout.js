@@ -3,6 +3,7 @@ import TopBar from "@/components/store/TopBar";
 import SiteHeader from "@/components/store/SiteHeader";
 import SiteFooter from "@/components/store/SiteFooter";
 import MobileCartBar from "@/components/store/MobileCartBar";
+import CartDrawer from "@/components/store/cart/CartDrawer";
 
 export default function StoreLayout({ children }) {
     return (
@@ -18,6 +19,7 @@ export default function StoreLayout({ children }) {
             </main>
             <SiteFooter />
             <MobileCartBar />
+            <CartDrawer />
         </div>
     );
 }

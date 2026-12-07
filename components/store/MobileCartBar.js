@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { BagIcon, ChatIcon } from "@/components/ui/Icons";
 import { buttonClasses } from "@/components/ui/Button";
-import { useCartCount } from "@/lib/cart/store";
+import { openCart, useCartCount } from "@/lib/cart/store";
 import { SITE, whatsappLink } from "@/lib/config/site";
 import { formatNumberBn } from "@/lib/format";
 
@@ -26,6 +26,10 @@ export default function MobileCartBar() {
                 </a>
                 <Link
                     href="/cart"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        openCart();
+                    }}
                     className={buttonClasses({ variant: "primary", size: "md", className: "flex-1" })}
                     aria-label={count > 0 ? `কার্ট দেখুন, ${formatNumberBn(count)}টি আইটেম` : "কার্ট দেখুন, খালি"}
                 >
