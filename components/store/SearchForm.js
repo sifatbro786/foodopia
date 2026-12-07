@@ -1,0 +1,28 @@
+import { SearchIcon } from "@/components/ui/Icons";
+
+// Plain GET form to /shop?q=. Works without JS. /shop arrives in Phase 1B.
+// `id` must be unique per page (the header renders a desktop and a mobile copy).
+export default function SearchForm({ id, className = "" }) {
+    return (
+        <form action="/shop" method="get" role="search" className={`relative ${className}`}>
+            <label htmlFor={id} className="sr-only">
+                খাবার খুঁজুন
+            </label>
+            <input
+                id={id}
+                type="search"
+                name="q"
+                autoComplete="off"
+                placeholder="রুটি, পাউরুটি, কুকিজ খুঁজুন"
+                className="h-11 w-full rounded-[3px] border border-line-strong bg-white pr-12 pl-3.5 text-[0.9375rem] text-ink placeholder:text-ink-soft focus:outline-2 focus:outline-offset-1 focus:outline-maroon"
+            />
+            <button
+                type="submit"
+                className="absolute top-1 right-1 inline-flex h-9 w-9 items-center justify-center rounded-[2px] text-ink-soft hover:bg-paper-deep hover:text-ink"
+            >
+                <SearchIcon size={19} />
+                <span className="sr-only">খুঁজুন</span>
+            </button>
+        </form>
+    );
+}
