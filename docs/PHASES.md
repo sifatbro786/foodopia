@@ -56,7 +56,8 @@ One chat per phase. Each phase ends with a `docs/HANDOVER.md` update and a
 - [x] About, contact, FAQ, policies (`/policies/[slug]`), store 404 (D34, D36)
 - [x] `/offer/[slug]` ad landing template (D35)
 - [x] Browser check 1280 / 375: checkout flow, validation, pages, 404, no horizontal overflow
-- [ ] `npm run lint` + `npm run build` on Windows after Phase 1C
+- [x] Opening animation (D37), related products gap above footer, lint fix (purity)
+- [x] `npm run build` on Windows after Phase 1C (lint re-run after purity fix pending)
 - [ ] **Sifat approves checkout + pages**
 
 ## Phase 1D: Polish & preview (gate: **client approves design**)

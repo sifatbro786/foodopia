@@ -32,10 +32,10 @@ pages. Then a new chat for Phase 1D.
 | Landing | `app/(landing)/layout.js`, `app/(landing)/offer/[slug]/page.js`, `lib/mock/offers.js`, `lib/data/offers.js` |
 | Fixes | English digits (`lib/format.js`), `SortSelect.js`, `data-scroll-behavior`, hero image parent `relative` |
 
-## Decisions this phase (D31 to D36)
+## Decisions this phase (D31 to D37)
 
 English digits; no underline + sort dropdown; checkout preview API; not-found pattern; `(landing)`
-group; content in `lib/content`.
+group; content in `lib/content`; opening animation once per session (D37).
 
 ## Known issues / traps
 
@@ -56,6 +56,7 @@ group; content in `lib/content`.
 4. Metadata per page (title template, descriptions in Bangla), OG image (logo + product photo, no
    claims), `robots` noindex on `/styleguide`, `/checkout`, `/order/*`, `/track`.
 5. Lighthouse (mobile) on home, product, checkout: fix LCP image (`preload`), CLS, unused JS.
+   Run once with the intro playing (fresh session) and once without; the intro must not hurt LCP.
 6. Vercel preview deploy (Sifat links the repo; env vars from `.env.example`), share URL with client.
 7. esbuild, lint/build on Windows, screenshots, handover.
 

@@ -186,3 +186,11 @@ WhatsApp), no search or category nav, the same BuyBox and cart drawer. Offers li
 charges and cutoffs never drift from checkout. Policies (delivery, returns, privacy, terms) are plain
 Bangla, estimates listed in CONTENT-NEEDED. Admin-editable in Phase 6.
 
+**D37. Opening animation (Sifat asked for one, 3 to 4 s).** `components/store/intro/StoreIntro.js`:
+a roti rolled out on a board, toasted spots + steam, "Foodopia" wordmark, then cream and crimson
+panels lift away (~3.3 s). Pure CSS keyframes (CSS module), no animation library, so it plays
+before hydration and ends without JS. Once per tab session (`sessionStorage foodopia.intro.v1`),
+tap or Esc skips, off for `prefers-reduced-motion`. An inline gate script (`components/ui/InlineScript.js`,
+Next guide "preventing flash before hydration") sets `<html data-intro>` before first paint, so
+returning pages never flash it; `<html>` has `suppressHydrationWarning`. Not in `(landing)`: ad
+visitors must see the product at once. Lighthouse in 1D must confirm LCP is not hurt.

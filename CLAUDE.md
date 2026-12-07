@@ -37,7 +37,7 @@ mkdir -p ~/.tools && cd ~/.tools && npm i esbuild
 app/
   layout.js              root: <html lang="bn">, globals.css, metadata
   globals.css            Tailwind 4 @theme tokens
-  (store)/layout.js      store fonts wrapper + TopBar, SiteHeader, SiteFooter, MobileCartBar
+  (store)/layout.js      store fonts wrapper + StoreIntro, TopBar, SiteHeader, SiteFooter, MobileCartBar
   (store)/page.js        homepage (Phase 1A)
   (store)/shop, category/[slug], product/[slug], cart   catalogue + cart (Phase 1B)
   (store)/checkout, order/success, track   checkout UI + success + track form (Phase 1C)
@@ -55,6 +55,7 @@ components/
   store/product/         Gallery, BuyBox
   store/shop/            ShopResults (URL filters), SortSelect, GridSkeleton
   store/checkout/        CheckoutView, OrderSuccessView, TrackForm
+  store/intro/           StoreIntro (opening animation, D37)
   ui/                    primitives (Button, Tag, Field, Placeholder, Icons, FoodIcons, Container)
 lib/
   config/site.js         store identity: name, phones, address, socials, delivery copy
@@ -180,3 +181,11 @@ Files open in the editor or being written can end up full of NUL bytes. Check wi
 `lib/checkout/rules.js` is shared by client and server for messages only. Totals shown on checkout
 come from `POST /api/checkout/preview`. Phase 3's order create must call `previewCheckout` again,
 never accept totals from the form.
+
+### 19. Impure values in client components
+`react-hooks/purity` (lint) rejects `Math.random()` / `new Date()` inside a component, even in an
+event handler. Put them in a module-level helper (see `previewOrderNo` in `CheckoutView.js`).
+
+### 20. Opening animation gate
+`StoreIntro` relies on the inline script setting `html[data-intro]` before paint. Do not remove
+`suppressHydrationWarning` from `<html>` in `app/layout.js`. To replay locally: clear sessionStorage.
