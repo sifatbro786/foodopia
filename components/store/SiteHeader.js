@@ -1,9 +1,10 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { PhoneIcon } from "@/components/ui/Icons";
-import { CategoryIcon } from "@/components/ui/FoodIcons";
 import CartButton from "@/components/store/CartButton";
+import CategoryNav, { CategoryNavList } from "@/components/store/CategoryNav";
 import SearchForm from "@/components/store/SearchForm";
 import { SITE, telLink } from "@/lib/config/site";
 import { getCategories } from "@/lib/data/categories";
@@ -43,28 +44,9 @@ export default async function SiteHeader() {
                 <SearchForm id="search-mobile" />
             </Container>
 
-            <nav aria-label="খাবারের ধরন" className="border-t border-line">
-                <Container>
-                    <ul className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto py-2 text-[0.9375rem]">
-                        <li>
-                            <Link href="/shop" className="flex items-center rounded-full bg-spinach px-4 py-1.5 font-semibold whitespace-nowrap text-white hover:bg-spinach-deep">
-                                সব খাবার
-                            </Link>
-                        </li>
-                        {categories.map((c) => (
-                            <li key={c._id}>
-                                <Link
-                                    href={`/category/${c.slug}`}
-                                    className="flex items-center gap-1.5 rounded-full py-1.5 pr-3.5 pl-2 font-medium whitespace-nowrap hover:bg-wheat"
-                                >
-                                    <CategoryIcon name={c.icon} size={24} />
-                                    {c.name.bn}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </Container>
-            </nav>
+            <Suspense fallback={<CategoryNavList categories={categories} />}>
+                <CategoryNav categories={categories} />
+            </Suspense>
         </header>
     );
 }
