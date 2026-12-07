@@ -5,6 +5,7 @@ import GridSkeleton from "@/components/store/shop/GridSkeleton";
 import ShopResults from "@/components/store/shop/ShopResults";
 
 export const metadata = {
+    alternates: { canonical: "/shop" },
     title: "সব খাবার",
     description: "বিটরুট, পালংশাক, ওটস, লাল আটা আর লাল চালের রুটি ও পাউরুটি, কুকিজ, কাবাব, মিষ্টি আর মধু ও বাদাম।",
 };

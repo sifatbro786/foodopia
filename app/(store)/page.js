@@ -12,6 +12,11 @@ import { getCategories } from "@/lib/data/categories";
 import { getDeliveryInfo } from "@/lib/data/delivery";
 import { getProducts } from "@/lib/data/products";
 
+// Title and description come from the root layout (title.default).
+export const metadata = {
+    alternates: { canonical: "/" },
+};
+
 // Products shown in the hero grid, in slot order (tall, small, small, wide).
 // Real photos first. Becomes a homepage setting in admin (Phase 6).
 const HERO_PRODUCT_SLUGS = ["spinach-flatbread", "beetroot-bread", "oat-cookies", "egg-kebab"];

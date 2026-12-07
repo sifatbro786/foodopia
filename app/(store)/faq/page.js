@@ -8,6 +8,7 @@ import { buildFaq } from "@/lib/content/faq";
 import { getDeliveryInfo } from "@/lib/data/delivery";
 
 export const metadata = {
+    alternates: { canonical: "/faq" },
     title: "সাধারণ প্রশ্ন",
     description: "ফ্রোজেন রুটি রাখা ও গরম করা, ডেলিভারি, পেমেন্ট আর রিটার্ন নিয়ে প্রশ্নের উত্তর।",
 };

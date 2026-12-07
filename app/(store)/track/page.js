@@ -4,6 +4,7 @@ import TrackForm from "@/components/store/checkout/TrackForm";
 
 export const metadata = {
     title: "অর্ডার ট্র্যাক",
+    description: "অর্ডার নম্বর আর ফোন নম্বর দিয়ে অর্ডারের খবর জানুন।",
     robots: { index: false, follow: true },
 };
 

@@ -13,6 +13,7 @@ import { getDeliveryInfo } from "@/lib/data/delivery";
 import { getOfferBySlug, getOfferSlugs } from "@/lib/data/offers";
 import { getProductBySlug } from "@/lib/data/products";
 import { formatClockBn, formatTaka, storageLabel } from "@/lib/format";
+import { localImage, openGraph } from "@/lib/seo";
 
 export async function generateStaticParams() {
     const slugs = await getOfferSlugs();
@@ -22,7 +23,15 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
     const { slug } = await params;
     const offer = await getOfferBySlug(slug);
-    return offer ? { title: offer.headline.bn, description: offer.sub.bn } : { title: "অফার পাওয়া যায়নি" };
+    if (!offer) return { title: "অফার পাওয়া যায়নি" };
+    const product = await getProductBySlug(offer.productSlug);
+    return {
+        title: offer.headline.bn,
+        description: offer.sub.bn,
+        // Ad landing = a second door to a product page: shared on Facebook, kept out of search (D38).
+        robots: { index: false, follow: true },
+        openGraph: openGraph({ url: `/offer/${slug}`, images: localImage(product?.images[0], offer.headline.bn) }),
+    };
 }
 
 async function OfferContent({ params }) {

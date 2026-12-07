@@ -7,6 +7,7 @@ import { CookieIcon, FlourIcon, RotiIcon } from "@/components/ui/FoodIcons";
 import { SITE } from "@/lib/config/site";
 
 export const metadata = {
+    alternates: { canonical: "/about" },
     title: "আমাদের কথা",
     description: SITE.tagline.bn,
 };

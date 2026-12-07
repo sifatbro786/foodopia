@@ -5,6 +5,7 @@ import { ChatIcon, MailIcon, PhoneIcon, PinIcon } from "@/components/ui/Icons";
 import { SITE, telLink, whatsappLink } from "@/lib/config/site";
 
 export const metadata = {
+    alternates: { canonical: "/contact" },
     title: "যোগাযোগ",
     description: `${SITE.address.bn} · ${SITE.phone.display}`,
 };

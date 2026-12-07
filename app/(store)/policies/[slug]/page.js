@@ -15,7 +15,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
     const { slug } = await params;
     const policy = POLICIES[slug];
-    return { title: policy ? policy.title : "নীতিমালা" };
+    if (!policy) return { title: "নীতিমালা" };
+    return { title: policy.title, description: policy.intro, alternates: { canonical: `/policies/${slug}` } };
 }
 
 async function PolicyContent({ params }) {
@@ -36,7 +37,7 @@ async function PolicyContent({ params }) {
                                     <Link
                                         href={`/policies/${s}`}
                                         aria-current={s === slug ? "page" : undefined}
-                                        className={`block rounded-full px-4 py-2 text-sm font-semibold ${s === slug ? "bg-spinach text-white" : "bg-white ring-1 ring-line hover:ring-spinach"}`}
+                                        className={`tap block rounded-full px-4 py-2 text-sm font-semibold ${s === slug ? "bg-spinach text-white" : "bg-white ring-1 ring-line hover:ring-spinach"}`}
                                     >
                                         {POLICIES[s].title}
                                     </Link>

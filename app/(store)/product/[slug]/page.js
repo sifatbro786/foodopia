@@ -11,6 +11,7 @@ import BuyBox from "@/components/store/product/BuyBox";
 import Gallery from "@/components/store/product/Gallery";
 import { SITE } from "@/lib/config/site";
 import { getDeliveryInfo } from "@/lib/data/delivery";
+import { localImage, openGraph } from "@/lib/seo";
 import { getProductBySlug, getProductSlugs, getProducts } from "@/lib/data/products";
 import { formatClockBn, formatNumberBn, storageLabel } from "@/lib/format";
 
@@ -25,10 +26,12 @@ export async function generateMetadata({ params }) {
     const { slug } = await params;
     const product = await getProductBySlug(slug);
     if (!product) return { title: "খাবার পাওয়া যায়নি" };
+    const title = `${product.name.bn} (${product.name.en})`;
     return {
-        title: `${product.name.bn} (${product.name.en})`,
+        title,
         description: product.description?.bn || SITE.tagline.bn,
-        openGraph: product.images[0] && !product.images[0].startsWith("http") ? { images: [product.images[0]] } : undefined,
+        alternates: { canonical: `/product/${product.slug}` },
+        openGraph: openGraph({ url: `/product/${product.slug}`, images: localImage(product.images[0], title) }),
     };
 }
 
