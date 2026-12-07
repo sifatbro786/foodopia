@@ -1,0 +1,17 @@
+# Normalise line endings to LF in the repo. Windows checkouts still work because
+# editors and Node handle LF fine, and this stops CRLF noise in diffs.
+* text=auto eol=lf
+
+# Binary assets: never touch line endings, never diff as text.
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.avif binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
