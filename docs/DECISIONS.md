@@ -233,3 +233,14 @@ client still wants the claim, it needs their written OK and proof; not built.
 https://foodopia-beta.vercel.app (noindex, URLs absolute on that host, checked). Sifat: the Vercel
 copy is short-lived, so Lighthouse is skipped; performance is checked on the VPS at launch (Phase 8).
 
+**D42. Bare 404 (supersedes the layout part of D34).** Sifat: the 404 showed two headers and two
+footers on `/offer/*` (root not-found wrapped StoreLayout inside the landing layout) and the 404
+does not need header or footer at all. `NotFoundContent` now renders its own logo row, search,
+the category list and the phone, and carries `data-bare-page`. Every chrome piece (TopBar,
+SiteHeader, SiteFooter, MobileCartBar, StoreIntro, landing header / footer) has `.site-chrome`;
+`:root:has([data-bare-page]) .site-chrome { display: none }` hides them whichever layout the
+not-found renders in. `app/not-found.js` no longer imports the store layout, only the font
+wrapper. Known: unknown product / category / offer / policy slugs return HTTP 200 with a noindex
+tag (notFound() runs inside Suspense after the shell streamed); unmatched URLs return 404.
+Revisit in Phase 7 (SEO) if it matters.
+

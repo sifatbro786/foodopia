@@ -40,12 +40,13 @@ design**. Client feedback goes to Phase 2 (new chat).
 ## Late 1D additions
 
 - Product page: bottom padding when there are no related items (health note touched the footer).
-- Home: `SharedTable` section after the product shelf (D40), health note moved into it.
+- Home: `SharedTable` section after the product shelf (D40), health note moved into it; white ticks.
+- Bare 404 with search + categories, no header / footer (D42). Unknown slugs still answer 200 + noindex.
 
 ## Decisions this phase
 
 D38 (metadata, share cards, noindex gate, robots/sitemap), D39 (touch areas, cart bar, focus ring),
-D40 ("one table" section, no disease claim), D41 (Vercel review copy, no Lighthouse).
+D40 ("one table" section, no disease claim), D41 (Vercel review copy, no Lighthouse), D42 (bare 404).
 
 ## Known issues / traps
 
@@ -53,7 +54,8 @@ D40 ("one table" section, no disease claim), D41 (Vercel review copy, no Lightho
 - Product name links in cards are 29 px tall (text links; the photo is the big target). Footer
   inline "ম্যাপে দেখুন" is inline text. Both are allowed exceptions; left as is.
 - Offer 404 prints two robots tags (Next's not-found + ours). Harmless.
-- New traps in CLAUDE.md: 21 (openGraph replaces), 22 (indexing gate), 23 (`tap` + absolute), 24 (cart bar CSS).
+- New traps in CLAUDE.md: 21 (openGraph replaces), 22 (indexing gate), 23 (`tap` + absolute), 24 (cart bar CSS), 25 (`.site-chrome`).
+- Offer pages for ads: /offer/spinach-roti, /offer/oat-cookies (no link from the store on purpose).
 - From earlier: no order saved, `/track` is a form only, no rate limit on `/api/*` (Phase 3).
 
 ## Vercel deploy (Sifat)

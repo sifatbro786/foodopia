@@ -207,3 +207,7 @@ with another `::after` on the same element. Stacked text links use `min-h-11`, n
 ### 24. Mobile cart bar visibility is CSS
 Add `data-hide-cart-bar=""` to a page's top element to hide the bar there (globals.css, D39).
 
+### 25. New page chrome needs `.site-chrome`
+Any new header, footer, bar or overlay in a layout gets the `site-chrome` class, or it will show on
+the bare 404 (D42).
+
