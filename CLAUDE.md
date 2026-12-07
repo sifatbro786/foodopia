@@ -100,9 +100,10 @@ It would also ignore `.env.example`, so `!.env.example` is added under it. Keep 
 the top of the ring. Light backgrounds only. Replace when the original file arrives.
 
 ### 6. Git from the device shell
-Needs delete permission on the repo (git removes its lock files) and has no identity:
-commit with `GIT_AUTHOR_NAME/EMAIL` and `GIT_COMMITTER_NAME/EMAIL` set to the repo author.
-If a commit dies midway, check for `.git/*.lock` before retrying.
+Needs delete permission on the repo (git removes its lock files). Each chat's Linux shell is
+fresh, so `--global` config there does not persist. Run `git config user.name` inside the repo:
+if it prints nothing, commit with `GIT_AUTHOR_NAME/EMAIL` and `GIT_COMMITTER_NAME/EMAIL` set to
+the repo author. If a commit dies midway, check for `.git/*.lock` before retrying.
 
 ### 7. Variants have ids
 Every variant has its own `_id` and `sku` (pack size level). Never match a cart line to a
@@ -115,3 +116,7 @@ were in `public/` at build). Uploads cannot work on Vercel.
 ### 9. Routes linked but not built yet
 Header and footer link to `/shop`, `/category/[slug]`, `/cart`, `/policies/*`, `/about`,
 `/contact`, `/faq`, `/track`. They 404 until Phases 1B / 1C.
+
+### 10. Fixed mobile cart bar
+The bottom padding that keeps the fixed bar off the footer is on the `(store)` wrapper
+(`pb-20 md:pb-0`), not on `<main>`. Moving it to `<main>` hides the footer's last line.

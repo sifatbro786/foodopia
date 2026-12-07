@@ -16,7 +16,8 @@ One chat per phase. Each phase ends with a `docs/HANDOVER.md` update and a
 - [x] Fonts via `next/font` (Bangla subsets), Tailwind 4 `@theme` tokens, contrast checked, `<html lang="bn">`
 - [x] Store shell: top bar, header (logo, search, categories, cart count), footer, mobile sticky cart bar
 - [x] `/styleguide` (colours, type, buttons, product card, stickers, form input)
-- [ ] Sifat runs `npm run lint` + `npm run build` on Windows, screenshots approved
+- [x] `npm run lint` + `npm run build` pass on Windows, desktop + mobile screenshots checked
+- [ ] **Sifat approves the look** (gate for Phase 1A)
 
 ## Phase 1A: Home page (gate: Sifat review)
 
