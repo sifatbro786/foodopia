@@ -57,7 +57,8 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
 
 ### Delivery (`lib/mock/delivery.js`)
 
-- [ ] Dhaka city ৳70, next day. Dhaka suburbs (Savar, Keraniganj, Tongi, Gazipur, Narayanganj) ৳110, 1 to 2 days. Outside Dhaka courier ৳130, 2 to 4 days.
+- [ ] Dhaka city ৳70, next day. Dhaka suburbs (Savar, Keraniganj, Tongi, Gazipur, Narayanganj) ৳110, 1 to 2 days. Outside Dhaka 2 to 4 days (time still an estimate).
+- [x] Outside Dhaka charge: ৳250 by SA Paribahan, their current minimum rate (client, 2026-12-07).
 - [ ] Perishables (roti, bread, kebab, sweets) Dhaka city only. Suburbs get non-perishables only.
 - [ ] Order cutoff 8 PM for next-day delivery; delivery 10 AM to 8 PM, every day incl. Friday.
 - [ ] Outside Dhaka: delivery charge paid in advance by bKash / Nagad.

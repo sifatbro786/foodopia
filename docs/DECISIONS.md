@@ -244,3 +244,10 @@ wrapper. Known: unknown product / category / offer / policy slugs return HTTP 20
 tag (notFound() runs inside Suspense after the shell streamed); unmatched URLs return 404.
 Revisit in Phase 7 (SEO) if it matters.
 
+**D43. Outside Dhaka = SA Paribahan, ৳250 (client confirmed, 2026-12-07).** First client fact in
+the delivery data. `outside-dhaka` zone: charge 250 (their current minimum rate), name and areas
+note name SA Paribahan, new `courier` field used by the FAQ. Checkout, delivery band, FAQ, policy
+table and the advance payment line all read the zone, so no copy elsewhere changed. Delivery time
+(2 to 4 days) is still an estimate. Heavier parcels may cost more than the minimum; not modelled
+until the client gives the weight slabs (Phase 3 DeliveryZone can get `slabs`).
+
