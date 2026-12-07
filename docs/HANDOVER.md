@@ -1,64 +1,70 @@
 # Handover
 
-**Last phase done:** Phase 1C, Checkout & pages (2026-12-07).
-**Gate:** Sifat reviews checkout, success, track, FAQ, about, contact, policies, 404 and the offer
-pages. Then a new chat for Phase 1D.
+**Last phase done:** Phase 1D, Polish & preview (2026-12-07), code part.
+**Gate:** lint + build on Windows, Vercel deploy, Lighthouse on that deploy, then the **client
+approves the design**. Client feedback goes to Phase 2 (new chat).
 
 ## Where things are
 
-- Phases 0, 1A, 1B approved by Sifat (1B fixes requested and done: sort dropdown, pill ring clip,
-  hero underline removed, English digits).
-- Phase 1C built and checked in the built-in browser at 1280 and 375 px:
-  - outside Dhaka + spinach roti: line marked "এই এলাকায় পাঠানো যায় না", pay-now = delivery charge, submit disabled;
-  - Dhaka city COD: bad phone shows field error + focus; `+880 1712-345678` normalises; success page
-    shows name, order no `FDP-YYMMDD-XXXX`, preview banner, totals; cart cleared;
-  - `/track` validation, `/faq` (10 items), `/about`, `/contact`, `/policies/*`, `/offer/*`;
-  - unmatched URL → 404 status with store header/footer; `/product/nope` → store 404;
-  - no horizontal overflow on mobile (offer header overflow fixed, CLAUDE.md trap 16).
-- `npm run lint` / `npm run build` after 1C: **ask Sifat to run them**.
-- Content is industry **estimates** (D12), all listed in `docs/CONTENT-NEEDED.md`.
+- Phases 0 to 1C built; 0, 1A, 1B approved by Sifat; 1C taken as approved when 1D started.
+- 1D checked in the built-in browser (dev server):
+  - metadata on home, shop, category, product, checkout, track, offer 404: titles, Bangla
+    descriptions, canonicals, `og:*` + `twitter:*`, `robots` noindex everywhere (gate off);
+  - `/robots.txt` and `/sitemap.xml` render (sitemap: 6 categories, all products, info pages);
+  - contrast script (text vs effective background, AA) on 12 routes at 375 px: 0 failures except
+    one swatch label on `/styleguide` (internal, noindex);
+  - no horizontal overflow at 360 and 414 on 13 routes;
+  - checkout at 375: cart bar hidden, wrapper padding 0; drawer stepper usable;
+  - keyboard: focus ring turmeric on the green hero, crimson elsewhere; no console errors.
+- **Not run yet:** `npm run lint`, `npm run build`, Lighthouse (needs a production build; the
+  device shell cannot run Next, see CLAUDE.md).
+- Content is still industry **estimates** (D12), see `docs/CONTENT-NEEDED.md`.
 
-## What was built in 1C
+## What was built in 1D
 
 | Area | Files |
 |---|---|
-| Rules | `lib/checkout/rules.js` (PAYMENT_METHODS, normalizeBdPhone, needsTrxId, validateCheckout), `dates.js`, `preview.js` |
-| API | `app/api/checkout/preview/route.js` (POST, totals + optional validation, nothing saved) |
-| Checkout | `app/(store)/checkout/page.js`, `components/store/checkout/CheckoutView.js` |
-| Success / track | `app/(store)/order/success/page.js` + `OrderSuccessView.js` (sessionStorage), `app/(store)/track/page.js` + `TrackForm.js` |
-| Pages | `faq`, `about`, `contact`, `policies/[slug]`; `components/store/PageHeader.js`, `FaqList.js`, `NotFoundContent.js` |
-| Content | `lib/content/faq.js` (`buildFaq`), `lib/content/policies.js` |
-| 404 | `app/(store)/not-found.js`, `app/not-found.js` (wraps StoreLayout) |
-| Landing | `app/(landing)/layout.js`, `app/(landing)/offer/[slug]/page.js`, `lib/mock/offers.js`, `lib/data/offers.js` |
-| Fixes | English digits (`lib/format.js`), `SortSelect.js`, `data-scroll-behavior`, hero image parent `relative` |
+| SEO helpers | `lib/seo.js` (`openGraph`, `localImage`, `INDEXABLE`, `NO_INDEX`, `DEFAULT_OG_IMAGE`) |
+| Site URL | `lib/config/site.js` `siteUrl()` (env, then Vercel host), `logoWidth()` |
+| Root metadata | `app/layout.js` (description, openGraph, twitter card, noindex gate, themeColor = cream) |
+| Page metadata | product, category, policies, offer (`generateMetadata`); canonicals on home, shop, about, contact, faq; track description |
+| Crawlers | `app/robots.js`, `app/sitemap.js` |
+| Share card | `public/images/brand/og-default.jpg`, source `design-src/og-default.html` |
+| Touch / mobile | `tap` utility + cart-bar rules in `app/globals.css`; `tap` on Button `sm`, QtyStepper `sm`, AddToCartButton, search submits, pills (CategoryNav, ProductShelf, ShopResults, category, policies), SectionHeading, HomeFaq, footer socials; footer links `min-h-11`; drawer close 44 px |
+| Cart bar | `.store-shell` on the store wrapper, `.mobile-cart-bar`, `data-hide-cart-bar` on `/cart`, `/checkout` |
+| a11y | turmeric focus ring in dark blocks; checkout total `aria-live`, blocked-items note `role=status` |
+| Perf | header / landing logo sized to display height + `loading="eager"` (no preload); footer logo `sizes`; Gallery preloads only the first photo |
+| Env | `SITE_INDEXABLE=false` in `.env` and `.env.example` |
 
-## Decisions this phase (D31 to D37)
+## Decisions this phase
 
-English digits; no underline + sort dropdown; checkout preview API; not-found pattern; `(landing)`
-group; content in `lib/content`; opening animation once per session (D37).
+D38 (metadata, share cards, noindex gate, robots/sitemap), D39 (touch areas, cart bar, focus ring).
 
 ## Known issues / traps
 
-- No order is saved. Success page is a preview; Phase 3 creates orders (re-run `previewCheckout`
-  on the server, never trust form totals).
-- `/api/*` has no rate limit or Origin check yet (Phase 3, Mongo TTL).
-- bKash / Nagad number shown = main phone until the client gives a payment number.
-- `/track` only validates the form; real lookup in Phase 3.
-- Dev: "caches disabled" log comes from DevTools "Disable cache" / hard reload, not code.
-- CLAUDE.md traps 13 (digits), 16 (button `hidden`), 17 (power cut NUL files), 18 (checkout totals).
+- Lighthouse not measured. Check LCP on home with the intro playing (fresh tab) and without; D37
+  says the intro must not hurt LCP. If it does: start the overlay later or render it after LCP.
+- Product name links in cards are 29 px tall (text links; the photo is the big target). Footer
+  inline "ম্যাপে দেখুন" is inline text. Both are allowed exceptions; left as is.
+- Offer 404 prints two robots tags (Next's not-found + ours). Harmless.
+- New traps in CLAUDE.md: 21 (openGraph replaces), 22 (indexing gate), 23 (`tap` + absolute), 24 (cart bar CSS).
+- From earlier: no order saved, `/track` is a form only, no rate limit on `/api/*` (Phase 3).
 
-## Next phase: 1D Polish & preview (exact tasks)
+## Vercel deploy (Sifat)
 
-1. Read `node_modules/next/dist/docs/` for metadata, `opengraph-image`, `sitemap`/`robots` before using them.
-2. Mobile pass on every page at 360 / 375 / 414; tap targets ≥ 44 px; sticky bar vs drawer vs keyboard on checkout.
-3. a11y: contrast of every text pair, focus rings, keyboard through header → drawer → checkout,
-   form errors announced (`aria-describedby`, `aria-invalid`), `<dialog>` labelled, skip link.
-4. Metadata per page (title template, descriptions in Bangla), OG image (logo + product photo, no
-   claims), `robots` noindex on `/styleguide`, `/checkout`, `/order/*`, `/track`.
-5. Lighthouse (mobile) on home, product, checkout: fix LCP image (`preload`), CLS, unused JS.
-   Run once with the intro playing (fresh session) and once without; the intro must not hurt LCP.
-6. Vercel preview deploy (Sifat links the repo; env vars from `.env.example`), share URL with client.
-7. esbuild, lint/build on Windows, screenshots, handover.
+1. Vercel: New Project → import the GitHub repo → framework Next.js, build `npm run build`.
+2. Env vars: `NEXT_PUBLIC_SITE_URL=https://<project>.vercel.app`, `SITE_INDEXABLE=false`.
+3. Deploy, open `/`, `/product/spinach-flatbread`, `/checkout` on a phone.
+4. Paste the URL in a WhatsApp / Messenger chat to check the share card.
+5. Chrome DevTools → Lighthouse → Mobile on home, product, checkout (once in a fresh incognito
+   window so the intro plays, once after reload). Send the scores; fix in this phase or Phase 2.
+
+## Next phase: 2 Client revisions (after client review)
+
+1. Collect client feedback (screenshots / voice notes) into `docs/CLIENT-FEEDBACK.md`.
+2. Swap confirmed content: prices, packs, photos, copy, payment number, hours (CONTENT-NEEDED).
+3. Fix any Lighthouse issues found on the deploy.
+4. Re-run the contrast script and overflow sweep (same approach as 1D: iframe per route).
 
 ## Commands
 
@@ -74,7 +80,7 @@ mkdir -p ~/.tools && cd ~/.tools && npm i esbuild
 git config user.name   # set in repo .git/config (sifatbro786)
 ```
 
-## Needed from the client (when reachable)
+## Needed from the client
 
-Confirm the "Estimated" items in `docs/CONTENT-NEEDED.md` (now incl. hours, returns window, payment
-number, offer copy), nutrition values if any, real reviews, watermark-free photos, domain.
+OK on the share card; domain; everything still open in `docs/CONTENT-NEEDED.md` (prices, packs,
+hours, returns window, payment number, offer copy, real reviews, watermark-free photos).

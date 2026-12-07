@@ -17,6 +17,9 @@ Labels:
 | `public/images/brand/logo-badge.png` | derived from the PNG in Phase 0 | Transparent, trimmed to 494x424. Flood-filled background removal, soft edge. **Stopgap.** The source crops the top of the gingham ring, so a few edge squares are missing; fine on `paper`, visible on dark backgrounds. Use only on light backgrounds until the original logo file arrives. |
 | `design-src/logo-autotrace.svg` | client (`public/logo.svg`) | VTracer auto-trace, 128 KB, includes a background rect. Not a real vector. Kept out of `public/` so it is never served. |
 
+| `public/images/brand/og-default.jpg` | built in Phase 1D from `design-src/og-default.html` | 1200x630 share card (Facebook, WhatsApp, Messenger). Client's real photos only (red roti stack, spinach roti, oat cookies cropped past the watermark), logo badge, Bangla line, no prices / claims / phone. Rebuild from the HTML if the logo or photos change. |
+| `design-src/og-default.html` | Phase 1D | Source of the share card. Needs `@fontsource/alkatra` + `@fontsource/hind-siliguri` under `design-src/fonts` to render; not served. |
+
 A transparent logo **is** needed (header sits on cream paper, footer on `paper-deep`). Asked in `CONTENT-NEEDED.md`: original logo file (AI / PDF / SVG made in a design tool, or a PNG with transparency at 1000 px+).
 
 ## Product photos: old name to new name

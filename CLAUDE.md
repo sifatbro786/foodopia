@@ -46,6 +46,7 @@ app/
   (landing)/offer/[slug] ad landing pages (own slim layout, same cart)
   api/cart/resolve/      POST: prices a guest cart from catalogue data
   api/checkout/preview/  POST: server totals + validation; no order saved until Phase 3
+  robots.js, sitemap.js  noindex gate + public URLs (D38)
   icon.svg, favicon.ico, apple-icon.png   app icons
   (store)/styleguide/    design review page (noindex)
 components/
@@ -70,6 +71,7 @@ lib/
   checkout/dates.js      Dhaka-day delivery date options
   content/faq.js, policies.js   FAQ + policy copy built from delivery data
   format.js              money, weight, clock helpers (English digits, D31)
+  seo.js                 openGraph(), localImage(), INDEXABLE, NO_INDEX (D38)
   images.js              imageSource(): next/image props for local or Unsplash URLs
 design-src/              source files not served (logo auto-trace)
 docs/                    HANDOVER, PHASES, DECISIONS, ASSETS, CONTENT-NEEDED
@@ -189,3 +191,19 @@ event handler. Put them in a module-level helper (see `previewOrderNo` in `Check
 ### 20. Opening animation gate
 `StoreIntro` relies on the inline script setting `html[data-intro]` before paint. Do not remove
 `suppressHydrationWarning` from `<html>` in `app/layout.js`. To replay locally: clear sessionStorage.
+
+### 21. Metadata `openGraph` replaces, it does not merge
+A page that sets `openGraph` drops the root's siteName, locale and share image. Always build it with
+`openGraph({...})` from `lib/seo.js`. Never put `alternates.canonical` in a layout (children inherit it).
+
+### 22. Indexing is off by default
+`SITE_INDEXABLE` must stay `false` on Vercel previews and the client-review deploy. Set it `true` only
+on the live domain. Do not add `Disallow: /` to `app/robots.js` (hides the noindex tag from crawlers).
+
+### 23. `tap` sets `position: relative`
+On an absolutely positioned control use `absolute!` with it (see `SearchForm`). Never combine `tap`
+with another `::after` on the same element. Stacked text links use `min-h-11`, not `tap`.
+
+### 24. Mobile cart bar visibility is CSS
+Add `data-hide-cart-bar=""` to a page's top element to hide the bar there (globals.css, D39).
+

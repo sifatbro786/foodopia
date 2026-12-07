@@ -194,3 +194,28 @@ tap or Esc skips, off for `prefers-reduced-motion`. An inline gate script (`comp
 Next guide "preventing flash before hydration") sets `<html data-intro>` before first paint, so
 returning pages never flash it; `<html>` has `suppressHydrationWarning`. Not in `(landing)`: ad
 visitors must see the product at once. Lighthouse in 1D must confirm LCP is not hurt.
+
+**D38. Metadata, share cards, indexing gate.** `lib/seo.js` holds `openGraph()` (siteName, `bn_BD`,
+default card), `localImage()` and `NO_INDEX`. Metadata merges shallowly, so every page that sets
+`openGraph` builds it with `openGraph()` or loses siteName and the card. Root: title template,
+Bangla description, `twitter.card = summary_large_image` (Next fills twitter from openGraph),
+`metadataBase` from `SITE.url` (`NEXT_PUBLIC_SITE_URL`, else Vercel's production / deployment host).
+Share card = `public/images/brand/og-default.jpg` (static file, not `opengraph-image.js`: Satori
+does not shape Bangla conjuncts). Product / category / offer cards use their own local photo;
+Unsplash URLs never become a share image. **The whole site is noindex until `SITE_INDEXABLE=true`**
+(live domain only): the review deploy shows estimated prices. robots.txt never disallows `/` (a
+blocked crawler cannot see the noindex tag); it keeps `/api/ /cart /checkout /order/ /styleguide`
+out and lists the sitemap only when indexable. `/offer/*` stays noindex,follow even after launch
+(second door to a product page). `app/sitemap.js`: `use cache` + `cacheLife("days")`, public pages
+only, no `lastModified` until Phase 3 has `updatedAt`. Canonicals on home, shop (drops filters),
+category, product, policies, about, contact, faq.
+
+**D39. Mobile: touch areas and the fixed cart bar.** `tap` utility (globals.css): invisible `::after`
+of at least 44 x 44 px centred on the control, so compact controls (drawer stepper, card add button,
+pills, small buttons via `size: "sm"`) keep their look but get a 44 px target. Footer links got
+`min-h-11` instead (stacked links would overlap). The mobile cart bar hides on pages marked
+`data-hide-cart-bar` (cart, checkout: it covered the order button) and while a text field has focus
+on a phone (it rode up on the keyboard). Pure CSS with `:has()`, unlayered so it beats `pb-20`; no
+`usePathname` (trap 14). Focus ring turns turmeric inside green / crimson / ink blocks (crimson there
+was 1.1:1). Header and landing logos are sized to their display height (served 96 px instead of 640).
+

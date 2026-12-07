@@ -83,6 +83,12 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
 - [ ] Offer page headlines and lines (`lib/mock/offers.js`: spinach roti, oat cookies). No discount shown.
 - [ ] About page story (kitchen in Kalshi, made after order) is written from the poster; confirm.
 
+### Phase 1D
+
+- [ ] Share card (`public/images/brand/og-default.jpg`): client OK with the photos and the line
+      "ঘরে বানানো রুটি, পাউরুটি, কুকিজ আর কাবাব"?
+- [ ] Domain name (needed for `NEXT_PUBLIC_SITE_URL`, canonicals and sitemap before launch).
+
 ## Still unknown (not estimated on purpose)
 
 - Nutrition values. Never estimated: a wrong number on a food for diabetics is a real risk.

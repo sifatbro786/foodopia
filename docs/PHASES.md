@@ -62,9 +62,15 @@ One chat per phase. Each phase ends with a `docs/HANDOVER.md` update and a
 
 ## Phase 1D: Polish & preview (gate: **client approves design**)
 
-- [ ] Mobile pass, a11y (contrast, focus, keyboard)
-- [ ] Metadata, OG images, Lighthouse
-- [ ] Vercel preview deploy for the client
+- [x] Mobile pass at 360 / 375 / 414: no horizontal overflow on 13 routes, 44 px touch areas (`tap`, D39)
+- [x] Cart bar hidden on cart / checkout and while typing on phones (D39)
+- [x] a11y: contrast script on 12 routes (0 failures on store pages), turmeric focus ring on dark blocks, live total at checkout
+- [x] Metadata: Bangla descriptions, canonicals, share card `og-default.jpg`, product / category / offer cards, `robots.js`, `sitemap.js`, noindex gate `SITE_INDEXABLE` (D38)
+- [x] Logo served at display size (96 px file instead of 640)
+- [ ] `npm run lint` + `npm run build` on Windows after Phase 1D
+- [ ] Lighthouse (mobile) on the Vercel deploy: home, product, checkout; with and without the intro
+- [ ] Vercel deploy for the client (Sifat links the repo, env from `.env.example`)
+- [ ] **Client approves design**
 
 ## Phase 2: Client revisions (gate: client sign-off)
 
