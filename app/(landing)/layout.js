@@ -22,9 +22,9 @@ export default function LandingLayout({ children }) {
                         <span className="font-display text-[1.375rem] text-crimson">{SITE.name}</span>
                     </Link>
                     <div className="flex items-center gap-2">
-                        <a href={telLink()} className={buttonClasses({ variant: "secondary", size: "sm", className: "hidden sm:inline-flex" })}>
+                        <a href={telLink()} aria-label={`কল করুন ${SITE.phone.display}`} className={buttonClasses({ variant: "secondary", size: "sm" })}>
                             <PhoneIcon size={16} />
-                            <span className="num">{SITE.phone.display}</span>
+                            <span className="num hidden sm:inline">{SITE.phone.display}</span>
                         </a>
                         <a href={whatsappLink(`হ্যালো ${SITE.name}, অর্ডার করতে চাই।`)} target="_blank" rel="noopener noreferrer" className={buttonClasses({ variant: "spinach", size: "sm" })}>
                             <ChatIcon size={16} />
