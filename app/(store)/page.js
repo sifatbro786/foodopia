@@ -4,10 +4,10 @@ import HomeHero from "@/components/store/home/HomeHero";
 import CategoryRow from "@/components/store/home/CategoryRow";
 import ProductShelf from "@/components/store/home/ProductShelf";
 import HowWeMake from "@/components/store/home/HowWeMake";
+import SharedTable from "@/components/store/home/SharedTable";
 import DeliveryBand from "@/components/store/home/DeliveryBand";
 import HomeFaq from "@/components/store/home/HomeFaq";
 import OrderCta from "@/components/store/home/OrderCta";
-import { SITE } from "@/lib/config/site";
 import { getCategories } from "@/lib/data/categories";
 import { getDeliveryInfo } from "@/lib/data/delivery";
 import { getProducts } from "@/lib/data/products";
@@ -21,6 +21,9 @@ export const metadata = {
 // Real photos first. Becomes a homepage setting in admin (Phase 6).
 const HERO_PRODUCT_SLUGS = ["spinach-flatbread", "beetroot-bread", "oat-cookies", "egg-kebab"];
 
+// Ingredient labels in the "one table" section (D40): real photos, one with allergens shown.
+const LABEL_PRODUCT_SLUGS = ["spinach-flatbread", "beetroot-flatbread", "oat-cookies"];
+
 export default async function HomePage() {
     // All cached ("use cache") reads, so the page still prerenders.
     const [products, categories, delivery] = await Promise.all([getProducts(), getCategories(), getDeliveryInfo()]);
@@ -30,6 +33,7 @@ export default async function HomePage() {
     for (const p of products) {
         if (p.category) counts[p.category._id] = (counts[p.category._id] || 0) + 1;
     }
+    const labelProducts = LABEL_PRODUCT_SLUGS.map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
     const nationwide = products.filter((p) => p.deliveryScope === "nationwide");
 
     // Sections intentionally absent until real data exists: combo / weekly packs, reviews.
@@ -43,9 +47,11 @@ export default async function HomePage() {
                 <Container>
                     <SectionHeading id="home-products" eyebrow="আজ কী নেবেন?" title="আমাদের সব খাবার" href="/shop" linkLabel="দোকানে দেখুন" />
                     <ProductShelf products={products} categories={categories} />
-                    <p className="mt-6 max-w-3xl text-caption text-ink-soft">{SITE.healthNote.bn}</p>
                 </Container>
             </section>
+
+            {/* Health note moved into this section: it sits where the health topic is. */}
+            <SharedTable products={labelProducts} />
 
             <HowWeMake />
 
