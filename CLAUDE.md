@@ -36,14 +36,14 @@ mkdir -p ~/.tools && cd ~/.tools && npm i esbuild
 ```
 app/
   layout.js              root: <html lang="bn">, globals.css, metadata
-  globals.css            Tailwind 4 @theme tokens, paper texture, gingham, stitch
+  globals.css            Tailwind 4 @theme tokens
   (store)/layout.js      store fonts wrapper + TopBar, SiteHeader, SiteFooter, MobileCartBar
   (store)/page.js        homepage (Phase 1A)
   (store)/styleguide/    design review page (noindex)
 components/
   store/                 storefront pieces (shell, ProductCard, AddToCartButton)
   store/home/            homepage sections
-  ui/                    primitives (Button, Sticker, Field, Placeholder, Icons, Container)
+  ui/                    primitives (Button, Tag, Field, Placeholder, Icons, FoodIcons, Container)
 lib/
   config/site.js         store identity: name, phones, address, socials, delivery copy
   data/                  async READ functions ("use cache"); the only door to data
@@ -87,15 +87,17 @@ docs/                    HANDOVER, PHASES, DECISIONS, ASSETS, CONTENT-NEEDED
 
 ### 2. Font variables live on the store wrapper, not `:root`
 Font utilities are in `@theme inline` in `globals.css`. Moving them to a plain `@theme` makes
-`font-display` / `font-body` resolve to nothing. Young Serif has no Bengali glyphs on purpose;
-Bangla falls through to Tiro Bangla in the same stack.
+`font-display` / `font-body` resolve to nothing. Fonts: Alkatra (display), Hind Siliguri (body),
+Galada (accent). `.font-display` sets weight 600 in the base layer.
 
 ### 3. `.gitignore` has `.env*`
 It would also ignore `.env.example`, so `!.env.example` is added under it. Keep that line.
 
 ### 4. Colour rules
-`sage` (2.5:1) never carries text. `line` is for decorative dividers only; form controls use
-`line-strong`. Check any new text/background pair for 4.5:1.
+Tokens: cream, wheat, ink, ink-soft, line, line-strong, crimson, spinach, turmeric (+ -deep / -tint), sage.
+`sage` never carries text. `turmeric` text only on `spinach` at large sizes (4.6:1). Inputs use
+`line-strong`. Check any new text/background pair for 4.5:1. No paper texture, gingham, stitch,
+tape, notebook or tilted stickers (Sifat rejected them as AI slop, DECISIONS D21).
 
 ### 5. Logo
 `public/images/brand/logo-badge.png` is derived from a white-background PNG and the source crops

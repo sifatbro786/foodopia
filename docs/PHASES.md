@@ -22,12 +22,13 @@ One chat per phase. Each phase ends with a `docs/HANDOVER.md` update and a
 ## Phase 1A: Home page (gate: Sifat review)
 
 - [x] Estimated content in place of placeholders (DECISIONS D12, CONTENT-NEEDED.md)
-- [x] Asymmetric hero: real product photo (7/12) + buy box (5/12) with pack, qty, Add to cart, WhatsApp order
-- [x] "ধরন অনুযায়ী কিনুন" category photo tiles with counts
-- [x] Delivery notebook card: cutoff, days, window, zone charges, outside-Dhaka list, payments, pickup
-- [x] Product grid from `getProducts()`, health note under it
+- [x] Redesign after review (D19 to D23): new fonts, food palette, flat food icons, range hero
+- [x] Category icon cards with counts
+- [x] Delivery block: cutoff, days, window, zone charges, outside-Dhaka list, payments, pickup
+- [x] Product shelf with category pills, health note under it
 - [x] Combo / weekly pack block: hidden (no real combos)
-- [x] Kitchen story block with the client's real photos only
+- [x] "How we make it" block with the client's real photos + step icons
+- [x] Order call-out (WhatsApp / call)
 - [x] Reviews section not rendered (no real reviews)
 - [x] FAQ teaser (native details) built from delivery data
 - [x] Responsive check at 1280 and 375, add-to-cart tested

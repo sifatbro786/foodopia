@@ -83,8 +83,8 @@ URLs are stored without query params. `lib/images.js imageSource()` adds `?w=&q=
 
 Both are under the free Unsplash License (not Unsplash+). Both verified rendering in the browser (Phase 1A).
 
-## Homepage usage (Phase 1A)
+## Homepage usage (Phase 1A, after redesign)
 
-- Hero: `roti-spinach.jpg` (real).
-- Kitchen story: `bread-mixed-sliced.jpg`, `roti-plain-stack.jpg`, `oat-cookies-01.jpg` (all real).
-- Category tiles: category `image` fields in `lib/mock/categories.js`.
+- Hero grid: `roti-spinach.jpg` (real), `bread-red-loaf-01.jpg` (real), `oat-cookies-01.jpg` (real), `kebab-egg-ai.jpg` (ai).
+- How we make it: `bread-mixed-sliced.jpg`, `roti-red-stack.jpg`, `oat-cookies-01.jpg` (all real).
+- All icons and background patterns are hand-written SVG in `components/ui/FoodIcons.js` (no third-party assets).

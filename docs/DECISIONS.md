@@ -94,3 +94,31 @@ shop term and makes no disease claim; the poster name stays off the site.
 
 **D18. Health note is a fixed disclaimer in `site.js` (`healthNote`)**, shown in the footer and
 under the homepage grid. No treat / cure / control wording anywhere.
+
+## Phase 1A redesign (2026-12-07, after Sifat's review)
+
+Sifat's feedback on the first homepage: lifeless, Bangla fonts look machine-made, colours weak,
+hero sells only one product, and tape / notebook / dashed-stitch details read as AI slop.
+
+**D19. Fonts: Alkatra (headings, Bangla + Latin) + Hind Siliguri (body) + Galada (rare accents).**
+Picked after rendering Alkatra, Baloo Da 2, Atma, Noto Serif Bengali and Tiro Bangla side by side
+in the browser. Tiro Bangla / Anek Bangla / Young Serif removed. Supersedes D3.
+
+**D20. New palette from the food: spinach green, beetroot crimson, turmeric, wheat, cream.**
+Tokens: cream, wheat, ink, ink-soft, line, line-strong, crimson(-deep/-tint), spinach(-deep/-tint),
+turmeric(-deep/-tint), sage (decor). AA checked: ink/cream 15.2, white/crimson 7.7, white/spinach 8.6,
+ink/turmeric 8.5, turmeric/spinach 4.6 (large text only). Old tokens (paper, maroon, leaf, oat) are gone.
+Supersedes D4.
+
+**D21. Visual language: colour-blocked rounded sections + custom flat food icons.**
+`components/ui/FoodIcons.js`: bread, roti, cookie, kebab, sweets, honey, flour, rolling pin, snowflake,
+scooter, check, plus `FoodPattern` (tiled outline food pattern for coloured blocks) and `BrushUnderline`.
+Removed: paper texture, gingham, stitch outlines, tape, notebook card, tilted stickers, doodles.
+Categories carry an `icon` key; `lib/data/products` populates `category.icon`.
+
+**D22. Hero shows the range.** Green block: promise + CTAs + facts on the left, a 4-photo grid
+(spinach roti, beetroot bread, oat cookies, egg kebab) with "৳ থেকে" prices on the right.
+`HERO_PRODUCT_SLUGS` in `app/(store)/page.js` until the Phase 6 setting. Supersedes D16.
+
+**D23. Homepage product shelf is a client component with category pills** (`ProductShelf`),
+state only; `/shop` gets URL filters in 1B. `ProductCard` stays pure so it renders in both.
