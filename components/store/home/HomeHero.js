@@ -3,7 +3,7 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { buttonClasses } from "@/components/ui/Button";
 import { ChatIcon } from "@/components/ui/Icons";
-import { BrushUnderline, CheckIcon, FoodPattern } from "@/components/ui/FoodIcons";
+import { CheckIcon, FoodPattern } from "@/components/ui/FoodIcons";
 import { whatsappLink } from "@/lib/config/site";
 import { formatClockBn, formatTaka } from "@/lib/format";
 import { imageSource } from "@/lib/images";
@@ -45,10 +45,7 @@ export default function HomeHero({ products, settings }) {
                         </p>
                         <h1 id="home-title" className="mt-5 font-display text-[2.25rem] leading-[1.2] text-white md:text-[3.25rem] md:leading-[1.15]">
                             সবজির রঙে{" "}
-                            <span className="relative inline-block text-turmeric">
-                                রঙিন রুটি
-                                <BrushUnderline className="text-turmeric/35" />
-                            </span>
+                            <span className="text-turmeric">রঙিন রুটি</span>
                             , মিরপুরের রান্নাঘর থেকে
                         </h1>
                         <p className="mt-5 max-w-xl text-[1.0625rem] text-cream/85">
@@ -84,7 +81,7 @@ export default function HomeHero({ products, settings }) {
                             const from = lowestPrice(p);
                             return (
                                 <li key={p._id} className={`relative overflow-hidden rounded-2xl bg-spinach-deep ${SLOTS[i]}`}>
-                                    <Link href={`/product/${p.slug}`} className="group block h-full w-full">
+                                    <Link href={`/product/${p.slug}`} className="group relative block h-full w-full">
                                         {image ? (
                                             <Image
                                                 {...imageSource(image, { width: 800 })}

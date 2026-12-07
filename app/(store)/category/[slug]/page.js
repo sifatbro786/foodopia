@@ -46,7 +46,7 @@ async function CategoryContent({ params }) {
                 </div>
             </header>
 
-            <div className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="অন্য ধরন">
+            <div className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 py-1.5" aria-label="অন্য ধরন">
                 {categories.map((c) => (
                     <Link
                         key={c._id}

@@ -249,18 +249,3 @@ export function FoodPattern({ id, className = "" }) {
         </svg>
     );
 }
-
-// Brush stroke under a highlighted word in a heading. Parent must be `relative inline-block`.
-export function BrushUnderline({ className = "" }) {
-    return (
-        <svg
-            viewBox="0 0 200 18"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-            focusable="false"
-            className={`pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full md:h-4 ${className}`}
-        >
-            <path d="M3 11C40 4 92 3 197 6l-1 7C130 11 64 12 5 17z" fill="currentColor" />
-        </svg>
-    );
-}

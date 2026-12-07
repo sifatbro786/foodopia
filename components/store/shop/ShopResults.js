@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ProductCard from "@/components/store/ProductCard";
+import SortSelect from "@/components/store/shop/SortSelect";
 import { CategoryIcon, CookieIcon } from "@/components/ui/FoodIcons";
 import { SearchIcon } from "@/components/ui/Icons";
 import { buttonClasses } from "@/components/ui/Button";
@@ -86,7 +87,7 @@ export default async function ShopResults({ searchParams }) {
             </form>
 
             <div className="mt-5 space-y-3">
-                <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="ধরন">
+                <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1.5" aria-label="ধরন">
                     <Pill href={hrefWith(f, { category: undefined })} active={!f.category}>
                         সব ধরন
                     </Pill>
@@ -97,7 +98,7 @@ export default async function ShopResults({ searchParams }) {
                         </Pill>
                     ))}
                 </div>
-                <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="রাখার ধরন">
+                <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1.5" aria-label="রাখার ধরন">
                     <Pill href={hrefWith(f, { storage: undefined })} active={!f.storage}>
                         সব
                     </Pill>
@@ -127,19 +128,7 @@ export default async function ShopResults({ searchParams }) {
                         </>
                     ) : null}
                 </p>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label="সাজান">
-                    {SORTS.map((s) => (
-                        <Link
-                            key={s}
-                            href={hrefWith(f, { sort: s })}
-                            scroll={false}
-                            aria-current={f.sort === s ? "true" : undefined}
-                            className={f.sort === s ? "font-semibold text-spinach underline underline-offset-4" : "text-ink-soft hover:text-ink"}
-                        >
-                            {SORT_LABELS[s]}
-                        </Link>
-                    ))}
-                </div>
+                <SortSelect value={f.sort} options={SORTS.map((s) => ({ value: s, label: SORT_LABELS[s], href: hrefWith(f, { sort: s }) }))} />
             </div>
 
             {products.length ? (

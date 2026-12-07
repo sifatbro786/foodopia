@@ -20,7 +20,7 @@ export default function ProductShelf({ products, categories }) {
 
     return (
         <>
-            <div className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="ধরন দিয়ে বাছুন">
+            <div className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 py-1.5" role="group" aria-label="ধরন দিয়ে বাছুন">
                 {tabs.map((t) => {
                     const on = t.slug === active;
                     return (

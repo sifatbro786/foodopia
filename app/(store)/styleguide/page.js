@@ -172,7 +172,7 @@ export default async function StyleguidePage() {
                 <form className="grid max-w-2xl gap-5 sm:grid-cols-2" action="#">
                     <TextField id="sg-name" label="আপনার নাম" placeholder="যেমন: রহিমা খাতুন" required autoComplete="name" />
                     <TextField id="sg-phone" label="মোবাইল নম্বর" prefix="+88" inputMode="numeric" placeholder="01XXXXXXXXX" hint="ডেলিভারির আগে এই নম্বরে ফোন যাবে" required autoComplete="tel-national" />
-                    <TextField id="sg-phone-error" label="মোবাইল নম্বর (ভুল অবস্থা)" prefix="+88" defaultValue="0134" error="১১ সংখ্যার সঠিক মোবাইল নম্বর দিন" />
+                    <TextField id="sg-phone-error" label="মোবাইল নম্বর (ভুল অবস্থা)" prefix="+88" defaultValue="0134" error="11 সংখ্যার সঠিক মোবাইল নম্বর দিন" />
                     <SelectField
                         id="sg-area"
                         label="এলাকা"

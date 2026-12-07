@@ -19,7 +19,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
     return (
-        <html lang="bn" className="h-full antialiased">
+        <html lang="bn" data-scroll-behavior="smooth" className="h-full antialiased">
             <body className="flex min-h-full flex-col" suppressHydrationWarning>
                 {children}
             </body>

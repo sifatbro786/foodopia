@@ -51,7 +51,7 @@ export default function HowWeMake() {
                                     <span className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white shadow-[0_6px_16px_-10px_rgb(28_36_29/0.35)]">
                                         <Icon size={44} />
                                         <span className="absolute -top-2 -left-2 flex h-6 w-6 items-center justify-center rounded-full bg-crimson text-xs font-bold text-white">
-                                            {["১", "২", "৩"][i]}
+                                            {["1", "2", "3"][i]}
                                         </span>
                                     </span>
                                     <span>
