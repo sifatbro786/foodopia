@@ -122,7 +122,7 @@ async function ProductContent({ params }) {
             </Container>
 
             {related.length ? (
-                <section aria-labelledby="related-title" className="pt-14 pb-4 md:pt-20">
+                <section aria-labelledby="related-title" className="pt-14 pb-16 md:pt-20 md:pb-24">
                     <Container>
                         <SectionHeading
                             id="related-title"
