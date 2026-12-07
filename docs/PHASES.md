@@ -68,8 +68,10 @@ One chat per phase. Each phase ends with a `docs/HANDOVER.md` update and a
 - [x] Metadata: Bangla descriptions, canonicals, share card `og-default.jpg`, product / category / offer cards, `robots.js`, `sitemap.js`, noindex gate `SITE_INDEXABLE` (D38)
 - [x] Logo served at display size (96 px file instead of 640)
 - [ ] `npm run lint` + `npm run build` on Windows after Phase 1D
-- [ ] Lighthouse (mobile) on the Vercel deploy: home, product, checkout; with and without the intro
-- [ ] Vercel deploy for the client (Sifat links the repo, env from `.env.example`)
+- [x] ~~Lighthouse on Vercel~~ skipped, short-lived deploy (D41); check on the VPS in Phase 8
+- [x] Vercel deploy: https://foodopia-beta.vercel.app (noindex, absolute URLs verified)
+- [x] Product page gap above footer when there are no related items
+- [x] Home "পরিবারের সবার জন্য" section with real ingredient labels (D40)
 - [ ] **Client approves design**
 
 ## Phase 2: Client revisions (gate: client sign-off)

@@ -1,8 +1,9 @@
 # Handover
 
-**Last phase done:** Phase 1D, Polish & preview (2026-12-07), code part.
-**Gate:** lint + build on Windows, Vercel deploy, Lighthouse on that deploy, then the **client
-approves the design**. Client feedback goes to Phase 2 (new chat).
+**Last phase done:** Phase 1D, Polish & preview (2026-12-07).
+**Live for review:** https://foodopia-beta.vercel.app (noindex). Lighthouse skipped (D41).
+**Gate:** lint + build on Windows after the last 1D commits, then the **client approves the
+design**. Client feedback goes to Phase 2 (new chat).
 
 ## Where things are
 
@@ -36,14 +37,19 @@ approves the design**. Client feedback goes to Phase 2 (new chat).
 | Perf | header / landing logo sized to display height + `loading="eager"` (no preload); footer logo `sizes`; Gallery preloads only the first photo |
 | Env | `SITE_INDEXABLE=false` in `.env` and `.env.example` |
 
+## Late 1D additions
+
+- Product page: bottom padding when there are no related items (health note touched the footer).
+- Home: `SharedTable` section after the product shelf (D40), health note moved into it.
+
 ## Decisions this phase
 
-D38 (metadata, share cards, noindex gate, robots/sitemap), D39 (touch areas, cart bar, focus ring).
+D38 (metadata, share cards, noindex gate, robots/sitemap), D39 (touch areas, cart bar, focus ring),
+D40 ("one table" section, no disease claim), D41 (Vercel review copy, no Lighthouse).
 
 ## Known issues / traps
 
-- Lighthouse not measured. Check LCP on home with the intro playing (fresh tab) and without; D37
-  says the intro must not hurt LCP. If it does: start the overlay later or render it after LCP.
+- Lighthouse not measured (D41). Measure on the VPS in Phase 8, with and without the intro (D37).
 - Product name links in cards are 29 px tall (text links; the photo is the big target). Footer
   inline "ম্যাপে দেখুন" is inline text. Both are allowed exceptions; left as is.
 - Offer 404 prints two robots tags (Next's not-found + ours). Harmless.

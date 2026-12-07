@@ -87,6 +87,9 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
 
 - [ ] Share card (`public/images/brand/og-default.jpg`): client OK with the photos and the line
       "ঘরে বানানো রুটি, পাউরুটি, কুকিজ আর কাবাব"?
+- [ ] Home "পরিবারের সবার জন্য" section copy (D40). The site does NOT say the food is made for
+      diabetes / high blood pressure; it says every product lists ingredients to check against a
+      doctor's list. Client OK?
 - [ ] Domain name (needed for `NEXT_PUBLIC_SITE_URL`, canonicals and sitemap before launch).
 
 ## Still unknown (not estimated on purpose)

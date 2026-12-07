@@ -219,3 +219,17 @@ on a phone (it rode up on the keyboard). Pure CSS with `:has()`, unlayered so it
 `usePathname` (trap 14). Focus ring turns turmeric inside green / crimson / ink blocks (crimson there
 was 1.1:1). Header and landing logos are sized to their display height (served 96 px instead of 640).
 
+**D40. "One table" home section instead of a diabetes claim.** Client wanted to say the food is
+mainly for people with diabetes, high blood pressure or other conditions, and anyone can eat it.
+"Made for diabetics" is a suitability / health claim (BD food labelling rules, Meta health ad
+policy; the poster line was already kept off in 1A). `components/store/home/SharedTable.js` says
+what is true: many people follow a doctor's or dietitian's list, every product lists its
+ingredients and allergens, check them against the list; if they fit, the whole family eats the
+same roti. Right side shows three real ingredient labels from catalogue data (spinach roti,
+beetroot roti, oat cookies). The health note moved here from under the product shelf. If the
+client still wants the claim, it needs their written OK and proof; not built.
+
+**D41. Vercel deploy is the client review copy; no Lighthouse.** Live at
+https://foodopia-beta.vercel.app (noindex, URLs absolute on that host, checked). Sifat: the Vercel
+copy is short-lived, so Lighthouse is skipped; performance is checked on the VPS at launch (Phase 8).
+
