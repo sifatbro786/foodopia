@@ -21,7 +21,8 @@ export default async function CheckoutPage() {
     }));
 
     return (
-        <Container className="py-6 md:py-8">
+        // data-hide-cart-bar: the mobile cart bar would cover the order button (globals.css, D39).
+        <Container className="py-6 md:py-8" data-hide-cart-bar="">
             <Breadcrumbs items={[{ href: "/", label: "হোম" }, { href: "/cart", label: "কার্ট" }, { label: "চেকআউট" }]} />
             <h1 className="mt-3 mb-6 font-display text-[2rem] leading-tight md:text-title">চেকআউট</h1>
             <CheckoutView zones={zoneOptions} cutoffTime={settings.cutoffTime} />

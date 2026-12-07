@@ -49,7 +49,7 @@ function Pill({ href, active, children }) {
             href={href}
             scroll={false}
             aria-current={active ? "true" : undefined}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${active ? "bg-spinach text-white" : "bg-white text-ink ring-1 ring-line hover:ring-spinach"}`}
+            className={`tap inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${active ? "bg-spinach text-white" : "bg-white text-ink ring-1 ring-line hover:ring-spinach"}`}
         >
             {children}
         </Link>
@@ -80,7 +80,7 @@ export default async function ShopResults({ searchParams }) {
                 {f.category ? <input type="hidden" name="category" value={f.category} /> : null}
                 {f.storage ? <input type="hidden" name="storage" value={f.storage} /> : null}
                 {f.sort !== "default" ? <input type="hidden" name="sort" value={f.sort} /> : null}
-                <button type="submit" className="absolute top-1.5 right-1.5 flex h-9 w-9 items-center justify-center rounded-full bg-spinach text-white">
+                <button type="submit" className="tap absolute! top-1.5 right-1.5 flex h-9 w-9 items-center justify-center rounded-full bg-spinach text-white">
                     <SearchIcon size={17} />
                     <span className="sr-only">খুঁজুন</span>
                 </button>

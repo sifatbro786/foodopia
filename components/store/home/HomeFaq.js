@@ -22,7 +22,7 @@ export default function HomeFaq({ zones, settings }) {
                             {SITE.phone.display}
                         </a>
                     </p>
-                    <Link href="/faq" className="mt-4 inline-block font-semibold text-spinach underline-offset-4 hover:underline">
+                    <Link href="/faq" className="tap mt-4 inline-block font-semibold text-spinach underline-offset-4 hover:underline">
                         সব প্রশ্ন দেখুন
                     </Link>
                 </div>

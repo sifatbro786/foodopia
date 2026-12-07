@@ -254,7 +254,8 @@ export default function CheckoutView({ zones, cutoffTime }) {
                         </div>
                         <div className="flex items-baseline justify-between border-t border-line pt-3">
                             <dt className="font-semibold">মোট</dt>
-                            <dd className="num text-[1.625rem] text-crimson">{formatTaka(data.total ?? data.subtotal)}</dd>
+                            {/* Polite live region: screen reader users hear the new total after picking an area. */}
+                            <dd aria-live="polite" className="num text-[1.625rem] text-crimson">{formatTaka(data.total ?? data.subtotal)}</dd>
                         </div>
                         {data.payNow ? (
                             <div className="flex justify-between text-sm">
@@ -266,7 +267,7 @@ export default function CheckoutView({ zones, cutoffTime }) {
                 ) : null}
 
                 {blocked.size ? (
-                    <p className="mt-3 rounded-xl bg-crimson-tint px-3.5 py-2.5 text-sm text-crimson">
+                    <p role="status" className="mt-3 rounded-xl bg-crimson-tint px-3.5 py-2.5 text-sm text-crimson">
                         ফ্রোজেন বা তাজা খাবার শুধু ঢাকা শহরে যায়। এগুলো <Link href="/cart" className="font-semibold underline">কার্ট থেকে বাদ দিন</Link> বা এলাকা বদলান।
                     </p>
                 ) : null}

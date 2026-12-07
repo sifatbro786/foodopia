@@ -19,7 +19,7 @@ export default function Gallery({ images, alt, icon, badge }) {
                         {...imageSource(current, { width: 1200 })}
                         alt={alt}
                         fill
-                        preload
+                        preload={index === 0}
                         sizes="(min-width: 1024px) 640px, 100vw"
                         className="object-cover"
                     />

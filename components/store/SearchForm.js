@@ -18,7 +18,7 @@ export default function SearchForm({ id, className = "" }) {
             />
             <button
                 type="submit"
-                className="absolute top-1 right-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-spinach text-white hover:bg-spinach-deep"
+                className="tap absolute! top-1 right-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-spinach text-white hover:bg-spinach-deep"
             >
                 <SearchIcon size={17} />
                 <span className="sr-only">খুঁজুন</span>

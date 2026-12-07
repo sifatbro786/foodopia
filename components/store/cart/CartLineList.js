@@ -52,7 +52,7 @@ export default function CartLineList({ lines, onNavigate, compact = false }) {
                                 <button
                                     type="button"
                                     onClick={() => removeLine(line.variantId)}
-                                    className="text-sm font-semibold text-ink-soft underline-offset-4 hover:text-crimson hover:underline"
+                                    className="tap text-sm font-semibold text-ink-soft underline-offset-4 hover:text-crimson hover:underline"
                                 >
                                     বাদ দিন
                                 </button>
@@ -62,7 +62,7 @@ export default function CartLineList({ lines, onNavigate, compact = false }) {
                 ) : (
                     <li key={line.variantId} className="flex items-center justify-between gap-3 py-4 text-sm">
                         <span className="text-ink-soft">এই খাবারটি এখন পাওয়া যাচ্ছে না।</span>
-                        <button type="button" onClick={() => removeLine(line.variantId)} className="font-semibold text-crimson">
+                        <button type="button" onClick={() => removeLine(line.variantId)} className="tap font-semibold text-crimson">
                             বাদ দিন
                         </button>
                     </li>

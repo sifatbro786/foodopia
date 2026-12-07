@@ -52,7 +52,7 @@ export default function CartDrawer() {
                         type="button"
                         onClick={close}
                         aria-label="কার্ট বন্ধ করুন"
-                        className="flex h-10 w-10 items-center justify-center rounded-full text-2xl leading-none hover:bg-wheat"
+                        className="flex h-11 w-11 items-center justify-center rounded-full text-2xl leading-none hover:bg-wheat"
                     >
                         ×
                     </button>

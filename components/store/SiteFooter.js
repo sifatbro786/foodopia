@@ -34,7 +34,7 @@ export default function SiteFooter() {
                     <div className="flex items-center gap-3">
                         {/* Logo PNG has a white box: sit it on a cream disc so it reads on dark green. */}
                         <span className="flex h-20 w-20 items-center justify-center rounded-full bg-cream p-1.5">
-                            <Image src={SITE.logo.src} width={SITE.logo.width} height={SITE.logo.height} alt={SITE.logo.alt} className="h-auto w-full" />
+                            <Image src={SITE.logo.src} width={SITE.logo.width} height={SITE.logo.height} alt={SITE.logo.alt} sizes="72px" className="h-auto w-full" />
                         </span>
                         <p className="font-display text-[1.75rem] text-white">{SITE.name}</p>
                     </div>
@@ -53,30 +53,30 @@ export default function SiteFooter() {
 
                 <div className="md:col-span-3">
                     <FooterHeading>যোগাযোগ</FooterHeading>
-                    <ul className="space-y-2.5 text-sm">
+                    <ul className="space-y-0.5 text-sm">
                         <li>
-                            <a href={telLink()} className="flex items-center gap-2 hover:text-turmeric">
+                            <a href={telLink()} className="flex min-h-11 items-center gap-2 hover:text-turmeric">
                                 <PhoneIcon size={17} />
                                 {SITE.phone.display}
                             </a>
                         </li>
                         <li>
-                            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-turmeric">
+                            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 hover:text-turmeric">
                                 <ChatIcon size={17} />
                                 WhatsApp {SITE.whatsapp.display}
                             </a>
                         </li>
                         <li>
-                            <a href={`mailto:${SITE.email}`} className="flex items-center gap-2 hover:text-turmeric">
+                            <a href={`mailto:${SITE.email}`} className="flex min-h-11 items-center gap-2 hover:text-turmeric">
                                 <MailIcon size={17} />
                                 {SITE.email}
                             </a>
                         </li>
                         <li className="flex gap-2 pt-2">
-                            <a href={SITE.socials.facebook} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white/10 px-3.5 py-1.5 font-semibold text-white hover:bg-white/20">
+                            <a href={SITE.socials.facebook} target="_blank" rel="noopener noreferrer" className="tap rounded-full bg-white/10 px-3.5 py-1.5 font-semibold text-white hover:bg-white/20">
                                 Facebook
                             </a>
-                            <a href={SITE.socials.messenger} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white/10 px-3.5 py-1.5 font-semibold text-white hover:bg-white/20">
+                            <a href={SITE.socials.messenger} target="_blank" rel="noopener noreferrer" className="tap rounded-full bg-white/10 px-3.5 py-1.5 font-semibold text-white hover:bg-white/20">
                                 Messenger
                             </a>
                         </li>
@@ -85,10 +85,10 @@ export default function SiteFooter() {
 
                 <nav aria-label="কেনাকাটা" className="md:col-span-2">
                     <FooterHeading>কেনাকাটা</FooterHeading>
-                    <ul className="space-y-2.5 text-sm">
+                    <ul className="space-y-0.5 text-sm">
                         {SHOP_LINKS.map((l) => (
                             <li key={l.href}>
-                                <Link href={l.href} className="hover:text-turmeric">
+                                <Link href={l.href} className="inline-flex min-h-11 items-center hover:text-turmeric">
                                     {l.label}
                                 </Link>
                             </li>
@@ -99,10 +99,10 @@ export default function SiteFooter() {
                 <div className="md:col-span-3">
                     <nav aria-label="নীতিমালা">
                         <FooterHeading>নীতিমালা</FooterHeading>
-                        <ul className="space-y-2.5 text-sm">
+                        <ul className="space-y-0.5 text-sm">
                             {POLICY_LINKS.map((l) => (
                                 <li key={l.href}>
-                                    <Link href={l.href} className="hover:text-turmeric">
+                                    <Link href={l.href} className="inline-flex min-h-11 items-center hover:text-turmeric">
                                         {l.label}
                                     </Link>
                                 </li>

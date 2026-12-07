@@ -29,7 +29,7 @@ export default function ProductShelf({ products, categories }) {
                             type="button"
                             aria-pressed={on}
                             onClick={() => setActive(t.slug)}
-                            className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${on ? "bg-spinach text-white" : "bg-white text-ink ring-1 ring-line hover:ring-spinach"}`}
+                            className={`tap shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${on ? "bg-spinach text-white" : "bg-white text-ink ring-1 ring-line hover:ring-spinach"}`}
                         >
                             {t.label}
                             <span className={`ml-1.5 ${on ? "text-white/75" : "text-ink-soft"}`}>{formatNumberBn(t.count)}</span>

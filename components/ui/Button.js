@@ -22,7 +22,8 @@ const VARIANTS = {
 };
 
 const SIZES = {
-    sm: "h-9 px-4 text-sm",
+    // 36 px visual, 44 px touch area (tap utility).
+    sm: "tap h-9 px-4 text-sm",
     md: "h-11 px-5 text-[0.9375rem]",
     lg: "h-12 px-7 text-base",
 };

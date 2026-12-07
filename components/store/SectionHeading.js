@@ -12,7 +12,7 @@ export default function SectionHeading({ id, eyebrow, title, href, linkLabel, cl
                 </h2>
             </div>
             {href ? (
-                <Link href={href} className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-spinach ring-1 ring-line hover:ring-spinach">
+                <Link href={href} className="tap inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-spinach ring-1 ring-line hover:ring-spinach">
                     {linkLabel}
                     <ArrowRightIcon size={16} />
                 </Link>

@@ -78,6 +78,12 @@
         outline-offset: 2px;
     }
 
+    /* Crimson on green / crimson / ink blocks is ~1.1:1, invisible. Turmeric there is 4.1 to 6.8:1.
+       Descendants only: a crimson or green button on cream keeps the crimson ring (7.4:1). */
+    :where(.bg-spinach, .bg-spinach-deep, .bg-crimson, .bg-crimson-deep, .bg-ink) :focus-visible {
+        outline-color: var(--color-turmeric);
+    }
+
     ::selection {
         background-color: var(--color-turmeric);
         color: var(--color-ink);
@@ -118,6 +124,45 @@
     }
 
     .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/*
+ * 44 x 44 px minimum touch area without changing how a small control looks: an invisible
+ * ::after centred on the element. Use on icon buttons, steppers and text buttons under 44 px.
+ * Do not combine with another ::after on the same element.
+ */
+@utility tap {
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 44px);
+        height: max(100%, 44px);
+        transform: translate(-50%, -50%);
+    }
+}
+
+/*
+ * Mobile cart bar (D39). Unlayered on purpose so it beats the wrapper's pb-20 utility.
+ * Hidden on pages that mark themselves with [data-hide-cart-bar] (cart, checkout: they have their
+ * own order button and the bar covered it), and while a text field has focus on a phone, where the
+ * bar would ride up on the keyboard and cover the field being typed in.
+ */
+.store-shell:has([data-hide-cart-bar]) {
+    padding-bottom: 0;
+}
+
+.store-shell:has([data-hide-cart-bar]) .mobile-cart-bar {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .store-shell:has(:is(input:not([type="radio"], [type="checkbox"]), textarea, select):focus) .mobile-cart-bar {
         display: none;
     }
 }

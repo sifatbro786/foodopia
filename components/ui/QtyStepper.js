@@ -4,7 +4,8 @@ import { formatNumberBn } from "@/lib/format";
 
 // Quantity control. Controlled: parent owns the value.
 export default function QtyStepper({ value, onChange, min = 1, max = 20, size = "md", label = "পরিমাণ", className = "" }) {
-    const box = size === "sm" ? "h-9 w-9 text-base" : "h-11 w-11 text-lg";
+    // sm keeps the compact look in the drawer; `tap` still gives a 44 px touch area.
+    const box = size === "sm" ? "tap h-9 w-9 text-base" : "h-11 w-11 text-lg";
     return (
         <div role="group" aria-label={label} className={`inline-flex items-center rounded-full bg-white ring-1 ring-line-strong/60 ${className}`}>
             <button

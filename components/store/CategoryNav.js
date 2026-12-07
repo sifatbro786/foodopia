@@ -18,7 +18,7 @@ export function CategoryNavList({ categories, pathname = null }) {
                         <Link
                             href="/shop"
                             aria-current={pathname === "/shop" ? "page" : undefined}
-                            className="flex items-center rounded-full bg-spinach px-4 py-1.5 font-semibold whitespace-nowrap text-white hover:bg-spinach-deep"
+                            className="tap flex items-center rounded-full bg-spinach px-4 py-1.5 font-semibold whitespace-nowrap text-white hover:bg-spinach-deep"
                         >
                             সব খাবার
                         </Link>
@@ -31,7 +31,7 @@ export function CategoryNavList({ categories, pathname = null }) {
                                 <Link
                                     href={href}
                                     aria-current={active ? "page" : undefined}
-                                    className={`flex items-center gap-1.5 rounded-full py-1.5 pr-3.5 pl-2 font-medium whitespace-nowrap ${active ? "bg-spinach-tint text-spinach" : "hover:bg-wheat"}`}
+                                    className={`tap flex items-center gap-1.5 rounded-full py-1.5 pr-3.5 pl-2 font-medium whitespace-nowrap ${active ? "bg-spinach-tint text-spinach" : "hover:bg-wheat"}`}
                                 >
                                     <CategoryIcon name={c.icon} size={24} />
                                     {c.name.bn}

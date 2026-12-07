@@ -5,7 +5,7 @@ import { buttonClasses } from "@/components/ui/Button";
 import { ChatIcon, PhoneIcon } from "@/components/ui/Icons";
 import CartDrawer from "@/components/store/cart/CartDrawer";
 import { storeFontVariables } from "@/lib/fonts/store";
-import { SITE, telLink, whatsappLink } from "@/lib/config/site";
+import { SITE, logoWidth, telLink, whatsappLink } from "@/lib/config/site";
 
 // Ad landing layout: no category nav or search, so a visitor from an ad sees one product
 // and two ways to order (cart or WhatsApp). Same fonts, tokens and cart as the store.
@@ -18,7 +18,7 @@ export default function LandingLayout({ children }) {
             <header className="border-b border-line bg-white">
                 <Container className="flex items-center justify-between gap-3 py-3">
                     <Link href="/" className="flex items-center gap-2.5" aria-label={`${SITE.name}, হোম`}>
-                        <Image src={SITE.logo.src} width={SITE.logo.width} height={SITE.logo.height} alt="" preload className="h-11 w-auto" />
+                        <Image src={SITE.logo.src} width={logoWidth(44)} height={44} alt="" loading="eager" className="h-11 w-auto" />
                         <span className="font-display text-[1.375rem] text-crimson">{SITE.name}</span>
                     </Link>
                     <div className="flex items-center gap-2">

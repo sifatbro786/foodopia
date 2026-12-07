@@ -8,7 +8,7 @@ import StoreIntro from "@/components/store/intro/StoreIntro";
 
 export default function StoreLayout({ children }) {
     return (
-        <div className={`${storeFontVariables} flex min-h-full flex-1 flex-col pb-20 font-body text-ink md:pb-0`}>
+        <div className={`${storeFontVariables} store-shell flex min-h-full flex-1 flex-col pb-20 font-body text-ink md:pb-0`}>
             {/* Opening animation, once per tab session. Not in (landing): ad visitors see the product at once. */}
             <StoreIntro />
             <a href="#main" className="skip-link">

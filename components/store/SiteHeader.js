@@ -6,7 +6,7 @@ import { PhoneIcon } from "@/components/ui/Icons";
 import CartButton from "@/components/store/CartButton";
 import CategoryNav, { CategoryNavList } from "@/components/store/CategoryNav";
 import SearchForm from "@/components/store/SearchForm";
-import { SITE, telLink } from "@/lib/config/site";
+import { SITE, logoWidth, telLink } from "@/lib/config/site";
 import { getCategories } from "@/lib/data/categories";
 
 export default async function SiteHeader() {
@@ -17,7 +17,9 @@ export default async function SiteHeader() {
         <header className="border-b border-line bg-white">
             <Container className="flex items-center gap-4 py-3 md:gap-8">
                 <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${SITE.name}, হোম`}>
-                    <Image src={SITE.logo.src} width={SITE.logo.width} height={SITE.logo.height} alt="" preload className="h-12 w-auto md:h-14" />
+                    {/* Width/height = displayed size (56 px tall), so the srcset serves ~66/132 px files instead of
+                        the 494 px source. Eager, not preload: the logo is never the LCP element. */}
+                    <Image src={SITE.logo.src} width={logoWidth(56)} height={56} alt="" loading="eager" className="h-12 w-auto md:h-14" />
                     <span className="flex flex-col leading-none">
                         <span className="font-display text-[1.5rem] text-crimson md:text-[1.75rem]">{SITE.name}</span>
                         <span className="mt-1 text-[0.75rem] font-medium text-ink-soft md:text-caption">ঘরে বানানো রুটি ও পাউরুটি</span>
