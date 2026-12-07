@@ -58,7 +58,9 @@ async function ProductContent({ params }) {
 
     return (
         <>
-            <Container className="pt-6 md:pt-8">
+            {/* Bottom space comes from the related section; without related items (only product in
+                its category) this container needs it, or the health note touches the footer. */}
+            <Container className={`pt-6 md:pt-8 ${related.length ? "" : "pb-16 md:pb-24"}`}>
                 <Breadcrumbs
                     items={[
                         { href: "/", label: "হোম" },
