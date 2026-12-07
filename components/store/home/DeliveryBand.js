@@ -15,7 +15,7 @@ export default function DeliveryBand({ zones, settings, nationwideProducts }) {
                         <ScooterIcon size={72} />
                         <p className="mt-4 text-sm font-semibold text-spinach">ডেলিভারি</p>
                         <h2 id="home-delivery" className="font-display text-[1.75rem] leading-tight md:text-title">
-                            {formatClockBn(settings.cutoffTime)}র মধ্যে অর্ডার, পরদিন বাসায়
+                            <span className="num">{formatClockBn(settings.cutoffTime)}</span>র মধ্যে অর্ডার, পরদিন বাসায়
                         </h2>
                         <p className="mt-3 text-ink-soft">
                             {settings.deliveryDays.bn}, {settings.deliveryWindow.bn}। যাওয়ার আগে ফোন করে নিই।
@@ -41,7 +41,7 @@ export default function DeliveryBand({ zones, settings, nationwideProducts }) {
                                         <p className="text-caption text-ink-soft">{z.areasNote.bn}</p>
                                         <p className="mt-1 text-sm text-spinach">{z.etaText.bn}</p>
                                     </div>
-                                    <p className="text-right font-display text-[1.75rem] leading-none text-crimson">
+                                    <p className="num text-right text-[1.75rem] leading-none text-crimson">
                                         {formatTaka(z.charge)}
                                     </p>
                                 </li>

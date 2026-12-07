@@ -55,7 +55,7 @@ export default function ProductCard({ product, sizes = "(min-width: 1280px) 280p
                     <p className="leading-none">
                         {price ? (
                             <>
-                                <span className="font-display text-[1.25rem] text-crimson sm:text-[1.375rem]">{price}</span>
+                                <span className="num text-[1.25rem] text-crimson sm:text-[1.375rem]">{price}</span>
                                 {multiplePacks ? <span className="ml-1 text-caption text-ink-soft">থেকে</span> : null}
                             </>
                         ) : (

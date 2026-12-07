@@ -121,3 +121,15 @@
         display: none;
     }
 }
+
+/*
+ * Alkatra's Bangla digits are brush shapes (১ reads like a hook). Numbers inside display
+ * text go in a child <span className="num"> so digits render in Hind Siliguri.
+ * Use on prices, charges, counts and times. (Child span: inheritance beats the parent's
+ * font-display utility without any ordering tricks.)
+ */
+@utility num {
+    font-family: var(--font-hind-siliguri), "Noto Sans Bengali", system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}

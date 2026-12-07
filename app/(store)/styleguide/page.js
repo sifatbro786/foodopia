@@ -101,7 +101,7 @@ export default async function StyleguidePage() {
                         আমাদের রুটি আর পাউরুটি মিরপুরের রান্নাঘরে ঘরে বানানো। Beetroot, Spinach আর Oats দিয়ে আলাদা আলাদা রুটি হয়। কোন রুটি কতদিন রাখা যায় আর কীভাবে গরম করবেন, প্রতিটা খাবারের পাতায় লেখা থাকবে।
                     </p>
                     <p className="text-caption text-ink-soft">ক্যাপশন: অর্ডার নিশ্চিত হলে আমরা ফোন করে সময় জানাব।</p>
-                    <p className="font-display text-heading text-crimson">{formatTaka(1250)} <span className="text-caption text-ink-soft">(ফরম্যাট নমুনা)</span></p>
+                    <p className="text-heading text-crimson"><span className="num">{formatTaka(1250)}</span> <span className="text-caption text-ink-soft">(ফরম্যাট নমুনা)</span></p>
                 </div>
             </Section>
 
