@@ -6,14 +6,14 @@ import MobileCartBar from "@/components/store/MobileCartBar";
 
 export default function StoreLayout({ children }) {
     return (
-        <div className={`${storeFontVariables} paper-texture flex min-h-full flex-1 flex-col font-body text-ink`}>
+        <div className={`${storeFontVariables} paper-texture flex min-h-full flex-1 flex-col pb-20 font-body text-ink md:pb-0`}>
             <a href="#main" className="skip-link">
                 মূল অংশে যান
             </a>
             <TopBar />
             <SiteHeader />
-            {/* Bottom padding on mobile so the fixed cart bar never covers the footer. */}
-            <main id="main" className="flex-1 pb-24 md:pb-0">
+            {/* pb-20 on the wrapper (not main) so the fixed mobile cart bar never covers the footer. */}
+            <main id="main" className="flex-1">
                 {children}
             </main>
             <SiteFooter />
