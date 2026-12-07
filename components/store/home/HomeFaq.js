@@ -1,10 +1,9 @@
-import Link from "next/link";
 import Container from "@/components/ui/Container";
-import { SITE } from "@/lib/config/site";
+import { SITE, telLink } from "@/lib/config/site";
 import { formatClockBn, formatTaka } from "@/lib/format";
 
-// Short FAQ teaser. Native <details> so it works without JS and is keyboard friendly.
-// Answers read the same delivery data the notebook uses, so numbers never disagree.
+// Native <details>: works without JS and with the keyboard.
+// Answers read the same delivery data as DeliveryBand, so numbers never disagree.
 export default function HomeFaq({ zones, settings }) {
     const city = zones.find((z) => z.slug === "dhaka-city");
     const outside = zones.find((z) => z.slug === "outside-dhaka");
@@ -13,7 +12,7 @@ export default function HomeFaq({ zones, settings }) {
     const items = [
         {
             q: "ফ্রোজেন রুটি কীভাবে রাখব আর গরম করব?",
-            a: "ফ্রিজারে রাখুন, ৩০ দিন পর্যন্ত ভালো থাকে। খাওয়ার সময় বরফ গলানোর দরকার নেই, সরাসরি গরম তাওয়ায় দুই পাশে ৩০ থেকে ৪০ সেকেন্ড সেঁকুন।",
+            a: "ফ্রিজারে রাখুন, ৩০ দিন পর্যন্ত ভালো থাকে। বরফ গলানোর দরকার নেই, সরাসরি গরম তাওয়ায় দুই পাশে ৩০ থেকে ৪০ সেকেন্ড সেঁকুন। তেল লাগে না।",
         },
         {
             q: "পাউরুটি কতদিন ভালো থাকে?",
@@ -33,41 +32,40 @@ export default function HomeFaq({ zones, settings }) {
         },
         {
             q: "খাবারে কী কী থাকে?",
-            a: "প্রতিটা খাবারের পাতায় উপকরণ আর কোন খাবারে গম, ডিম, দুধ, সয়া বা বাদাম আছে তা লেখা থাকে। অ্যালার্জি থাকলে অর্ডারের আগে ফোনে জিজ্ঞেস করুন।",
+            a: "প্রতিটা খাবারের পাতায় উপকরণ লেখা থাকে, কোনটায় গম, ডিম, দুধ, সয়া বা বাদাম আছে তাও। অ্যালার্জি থাকলে অর্ডারের আগে ফোনে জিজ্ঞেস করুন।",
         },
     ];
 
     return (
-        <section aria-labelledby="home-faq" className="border-t border-line py-12 md:py-16">
+        <section aria-labelledby="home-faq" className="pt-14 md:pt-20">
             <Container className="grid gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-4">
-                    <p className="font-hand text-subheading text-leaf">যা সবাই জিজ্ঞেস করেন</p>
-                    <h2 id="home-faq" className="font-display text-heading md:text-title">
-                        সাধারণ প্রশ্ন
+                    <p className="text-sm font-semibold text-spinach">প্রশ্ন ও উত্তর</p>
+                    <h2 id="home-faq" className="font-display text-[1.75rem] leading-tight md:text-title">
+                        যা সবাই জানতে চান
                     </h2>
-                    <p className="mt-3 text-sm text-ink-soft">
-                        উত্তর না পেলে{" "}
-                        <a href={`tel:${SITE.phone.e164}`} className="font-semibold text-leaf underline underline-offset-4">
+                    <p className="mt-3 text-ink-soft">
+                        উত্তর না পেলে ফোন করুন:{" "}
+                        <a href={telLink()} className="font-semibold text-crimson underline underline-offset-4">
                             {SITE.phone.display}
-                        </a>{" "}
-                        নম্বরে ফোন করুন।
+                        </a>
                     </p>
                 </div>
-                <div className="lg:col-span-8">
+                <div className="space-y-3 lg:col-span-8">
                     {items.map((item) => (
-                        <details key={item.q} className="group border-b border-dashed border-line-strong/60 py-1">
-                            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 font-semibold [&::-webkit-details-marker]:hidden">
+                        <details key={item.q} className="group rounded-2xl bg-white px-5 ring-1 ring-line open:ring-spinach/40">
+                            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">
                                 {item.q}
-                                <span aria-hidden="true" className="font-display text-heading leading-none text-maroon transition-transform group-open:rotate-45">
+                                <span
+                                    aria-hidden="true"
+                                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-spinach-tint text-lg leading-none text-spinach transition-transform group-open:rotate-45"
+                                >
                                     +
                                 </span>
                             </summary>
-                            <p className="pb-4 text-ink-soft">{item.a}</p>
+                            <p className="pb-5 text-ink-soft">{item.a}</p>
                         </details>
                     ))}
-                    <Link href="/faq" className="mt-5 inline-block font-semibold text-leaf underline-offset-4 hover:underline">
-                        সব প্রশ্ন দেখুন
-                    </Link>
                 </div>
             </Container>
         </section>

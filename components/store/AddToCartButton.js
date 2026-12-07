@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import { PlusIcon } from "@/components/ui/Icons";
-import { buttonClasses } from "@/components/ui/Button";
 import { addToCart } from "@/lib/cart/store";
 
-// Adds one pack to the guest cart and confirms in place for a moment.
-// The confirmation is also announced to screen readers via the live region.
-export default function AddToCartButton({ productId, variantId, qty = 1, label = "কার্টে যোগ", productName, size = "sm", className = "" }) {
+// Add button for cards (round + on phones, pill with label from sm). Adds one default pack and confirms in place for a moment;
+// the confirmation is announced through the live region.
+export default function AddToCartButton({ productId, variantId, qty = 1, productName }) {
     const [added, setAdded] = useState(false);
 
     function handleClick() {
@@ -21,11 +20,14 @@ export default function AddToCartButton({ productId, variantId, qty = 1, label =
             type="button"
             onClick={handleClick}
             disabled={!variantId}
-            aria-label={productName ? `${productName} কার্টে যোগ করুন` : undefined}
-            className={buttonClasses({ variant: "primary", size, className })}
+            aria-label={productName ? `${productName} কার্টে যোগ করুন` : "কার্টে যোগ করুন"}
+            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center gap-1.5 rounded-full text-sm font-semibold transition-colors disabled:opacity-50 sm:w-auto sm:px-3.5 ${added ? "bg-spinach text-white" : "bg-crimson text-white hover:bg-crimson-deep"}`}
         >
-            <PlusIcon size={16} />
-            <span aria-live="polite">{added ? "যোগ হয়েছে" : label}</span>
+            <PlusIcon size={18} />
+            {/* Icon-only on phones (two-column grid is narrow); label from sm up. */}
+            <span aria-live="polite" className="hidden sm:inline">
+                {added ? "যোগ হয়েছে" : "যোগ করুন"}
+            </span>
         </button>
     );
 }
