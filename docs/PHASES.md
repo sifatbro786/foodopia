@@ -49,10 +49,15 @@ One chat per phase. Each phase ends with a `docs/HANDOVER.md` update and a
 
 ## Phase 1C: Checkout & pages (gate: Sifat review)
 
-- [ ] Checkout UI: guest, BD phone, district/area, delivery date, payment choice
-- [ ] Order success, track order
-- [ ] About, contact, FAQ, policies (`/policies/[slug]`), 404
-- [ ] `/offer/[slug]` ad landing template
+- [x] English digits site-wide, sort dropdown, unclipped pills, hero underline removed (D31, D32)
+- [x] Checkout UI: guest, BD phone, zone/area/address, delivery date, COD / bKash / Nagad + TrxID, server totals (D33)
+- [x] Dhaka-only items blocked outside Dhaka city; outside Dhaka pays delivery charge first
+- [x] Order success (preview, sessionStorage), track order form
+- [x] About, contact, FAQ, policies (`/policies/[slug]`), store 404 (D34, D36)
+- [x] `/offer/[slug]` ad landing template (D35)
+- [x] Browser check 1280 / 375: checkout flow, validation, pages, 404, no horizontal overflow
+- [ ] `npm run lint` + `npm run build` on Windows after Phase 1C
+- [ ] **Sifat approves checkout + pages**
 
 ## Phase 1D: Polish & preview (gate: **client approves design**)
 

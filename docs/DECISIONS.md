@@ -158,3 +158,31 @@ Subtotal only; delivery is calculated at checkout.
 **D30. Shop filters are links in the URL** (`?q=&category=&storage=&sort=`), normalised to known
 values server-side (unknown values dropped, `q` capped at 60 chars). Diet tag filter skipped: no
 confirmed tags exist yet.
+
+**D31. English digits everywhere (supersedes D5 and the digit part of D24).** Sifat still could not
+tell ১ from ৯ / ০ in Hind Siliguri. Prices, weights, dates, counts, phone numbers and validation
+messages use English digits; `lib/format.js` formats with `en-US`. Bangla words stay Bangla.
+
+**D32. No hero underline; sort is a dropdown.** The yellow brush underline read as AI slop and was
+removed (`BrushUnderline` deleted). Shop sort is a native `<select>` (`SortSelect`) that updates the
+URL; filter pills got vertical padding so the focus/active ring is not clipped by `overflow-x`.
+
+**D33. Checkout preview API.** `POST /api/checkout/preview` takes `{ lines, zoneSlug, customer? }`,
+resolves prices with `resolveCartLines`, returns subtotal, delivery charge, total, `payNow`
+(outside Dhaka: delivery charge in advance) and blocked lines (Dhaka-only items for other zones).
+With `customer` it also validates via `validateCheckout` and returns field errors. No order is
+saved: the success page uses `sessionStorage` and a preview banner until Phase 3/4. Order number
+format `FDP-YYMMDD-XXXX`.
+
+**D34. Not-found.** `app/(store)/not-found.js` renders the store 404; `app/not-found.js` (unmatched
+URLs outside any segment) wraps the same content in the store layout so the header and footer show.
+Unknown product / category / policy / offer slugs call `notFound()`.
+
+**D35. Ad landings in a `(landing)` route group.** `/offer/[slug]` has a slim header (logo, call,
+WhatsApp), no search or category nav, the same BuyBox and cart drawer. Offers live in
+`lib/mock/offers.js` behind `getOfferBySlug` / `getOfferSlugs`.
+
+**D36. Static content in `lib/content`.** FAQ items are built from delivery data (`buildFaq`), so
+charges and cutoffs never drift from checkout. Policies (delivery, returns, privacy, terms) are plain
+Bangla, estimates listed in CONTENT-NEEDED. Admin-editable in Phase 6.
+

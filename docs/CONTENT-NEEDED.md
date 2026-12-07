@@ -73,6 +73,16 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
       date on every pack).
 - [ ] FAQ answers on the homepage (built from the delivery data above).
 
+### Phase 1C pages
+
+- [ ] Order line hours: every day 9 AM to 9 PM (`site.js` `hours`).
+- [ ] Returns: report a problem within 24 hours with photos; refund or replacement; frozen food not
+      returnable once thawed by the customer (`lib/content/policies.js`).
+- [ ] Privacy and terms wording (plain-language estimates, not legal review).
+- [ ] bKash / Nagad personal or merchant number for "send money + TrxID" (checkout shows the main phone for now).
+- [ ] Offer page headlines and lines (`lib/mock/offers.js`: spinach roti, oat cookies). No discount shown.
+- [ ] About page story (kitchen in Kalshi, made after order) is written from the poster; confirm.
+
 ## Still unknown (not estimated on purpose)
 
 - Nutrition values. Never estimated: a wrong number on a food for diabetics is a real risk.

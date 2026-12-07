@@ -1,57 +1,63 @@
 # Handover
 
-**Last phase done:** Phase 1B, Catalogue + cart (2026-12-07).
-**Gate:** Sifat reviews `/shop`, a category, a product page and the cart. Then a new chat for Phase 1C.
+**Last phase done:** Phase 1C, Checkout & pages (2026-12-07).
+**Gate:** Sifat reviews checkout, success, track, FAQ, about, contact, policies, 404 and the offer
+pages. Then a new chat for Phase 1D.
 
 ## Where things are
 
-- Phases 0 and 1A approved (1A after a full redesign: DECISIONS D19 to D23).
-- Phase 1B built and checked in the built-in browser (1280 px and 375 px): shop filters and search
-  (BN + EN), sort, category pages, product pages, unknown slug 404, pack + qty add to cart, drawer,
-  `/cart` qty / remove, server pricing, no horizontal overflow, no Next dev insights.
-- `npm run lint` / `npm run build` after 1B: **ask Sifat to run them** (last confirmed after Phase 0).
-- Content is industry **estimates** (D12), listed in `docs/CONTENT-NEEDED.md`.
+- Phases 0, 1A, 1B approved by Sifat (1B fixes requested and done: sort dropdown, pill ring clip,
+  hero underline removed, English digits).
+- Phase 1C built and checked in the built-in browser at 1280 and 375 px:
+  - outside Dhaka + spinach roti: line marked "এই এলাকায় পাঠানো যায় না", pay-now = delivery charge, submit disabled;
+  - Dhaka city COD: bad phone shows field error + focus; `+880 1712-345678` normalises; success page
+    shows name, order no `FDP-YYMMDD-XXXX`, preview banner, totals; cart cleared;
+  - `/track` validation, `/faq` (10 items), `/about`, `/contact`, `/policies/*`, `/offer/*`;
+  - unmatched URL → 404 status with store header/footer; `/product/nope` → store 404;
+  - no horizontal overflow on mobile (offer header overflow fixed, CLAUDE.md trap 16).
+- `npm run lint` / `npm run build` after 1C: **ask Sifat to run them**.
+- Content is industry **estimates** (D12), all listed in `docs/CONTENT-NEEDED.md`.
 
-## What was built in 1B
+## What was built in 1C
 
 | Area | Files |
 |---|---|
-| Digits | `num` utility in `app/globals.css` (Hind Siliguri for numbers in display text, D24) |
-| Icons | `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` (D25) |
-| Data | `lib/data/products.js`: `getProducts({ categorySlug, storage, q, sort, featured, excludeSlug, limit })`, `getProductSlugs`, `getVariantsByIds`, `STORAGE_TYPES`, `SORTS`. `lib/data/categories.js`: `getCategorySlugs` |
-| API | `lib/api/response.js` (`ok` / `fail`), `lib/cart/resolve.js` (`parseCartInput`, `resolveCartLines`), `app/api/cart/resolve/route.js` |
-| Cart client | `lib/cart/store.js` (`useCartLines`, `useCartCount`, `useResolvedCart`, `addToCart`, `setLineQty`, `removeLine`, `openCart`, `onCartOpen`), `components/ui/QtyStepper.js`, `components/store/cart/*` (Drawer, PageView, LineList, Summary, Empty) |
-| Pages | `app/(store)/shop/page.js` + `components/store/shop/ShopResults.js`, `GridSkeleton.js`; `app/(store)/category/[slug]/page.js`; `app/(store)/product/[slug]/page.js` + `components/store/product/Gallery.js`, `BuyBox.js`; `app/(store)/cart/page.js`; `components/store/Breadcrumbs.js`, `PageSkeleton.js` |
-| Header | `components/store/CategoryNav.js` (active state, in Suspense), cart buttons open the drawer |
+| Rules | `lib/checkout/rules.js` (PAYMENT_METHODS, normalizeBdPhone, needsTrxId, validateCheckout), `dates.js`, `preview.js` |
+| API | `app/api/checkout/preview/route.js` (POST, totals + optional validation, nothing saved) |
+| Checkout | `app/(store)/checkout/page.js`, `components/store/checkout/CheckoutView.js` |
+| Success / track | `app/(store)/order/success/page.js` + `OrderSuccessView.js` (sessionStorage), `app/(store)/track/page.js` + `TrackForm.js` |
+| Pages | `faq`, `about`, `contact`, `policies/[slug]`; `components/store/PageHeader.js`, `FaqList.js`, `NotFoundContent.js` |
+| Content | `lib/content/faq.js` (`buildFaq`), `lib/content/policies.js` |
+| 404 | `app/(store)/not-found.js`, `app/not-found.js` (wraps StoreLayout) |
+| Landing | `app/(landing)/layout.js`, `app/(landing)/offer/[slug]/page.js`, `lib/mock/offers.js`, `lib/data/offers.js` |
+| Fixes | English digits (`lib/format.js`), `SortSelect.js`, `data-scroll-behavior`, hero image parent `relative` |
 
-## Decisions this phase (D24 to D30)
+## Decisions this phase (D31 to D36)
 
-Readable digits; new app icons; static params + params awaited in Suspense; pathname nav in
-Suspense; cart priced only on the server; `<dialog>` drawer; URL-based shop filters.
+English digits; no underline + sort dropdown; checkout preview API; not-found pattern; `(landing)`
+group; content in `lib/content`.
 
 ## Known issues / traps
 
-- Routes still missing (404): `/checkout` (drawer and cart link to it), `/about`, `/contact`, `/faq`,
-  `/track`, `/policies/*`, `/offer/*`. The 404 page is Next's default (custom one in 1C).
-- `/api/cart/resolve` has no rate limit or Origin check yet (Phase 3, Mongo TTL).
-- Smooth scrolling is on (`html { scroll-behavior: smooth }`): screenshot tools can catch mid-scroll frames.
-- CLAUDE.md traps 13 to 15 (digits, params / pathname under cacheComponents, cart prices).
+- No order is saved. Success page is a preview; Phase 3 creates orders (re-run `previewCheckout`
+  on the server, never trust form totals).
+- `/api/*` has no rate limit or Origin check yet (Phase 3, Mongo TTL).
+- bKash / Nagad number shown = main phone until the client gives a payment number.
+- `/track` only validates the form; real lookup in Phase 3.
+- Dev: "caches disabled" log comes from DevTools "Disable cache" / hard reload, not code.
+- CLAUDE.md traps 13 (digits), 16 (button `hidden`), 17 (power cut NUL files), 18 (checkout totals).
 
-## Next phase: 1C Checkout & pages (exact tasks)
+## Next phase: 1D Polish & preview (exact tasks)
 
-1. Read `node_modules/next/dist/docs/` for Server Actions / forms (`useActionState`), `not-found.js`,
-   and anything new used. Check the dev Insights badge after each route.
-2. `/checkout` (UI only, no order saved yet): guest form (name, BD mobile `01XXXXXXXXX` validation,
-   delivery zone select from `getDeliveryInfo`, area / address, note), delivery date (next day after
-   cutoff, skip none), payment choice (COD, bKash, Nagad with "send money + TrxID" instructions,
-   outside Dhaka = delivery charge in advance). Order summary from `useResolvedCart` + the zone charge.
-   Block Dhaka-only items for suburb / outside-Dhaka zones with a clear message.
-3. Order success page `/order/[orderNo]` (mock data) and `/track` (order no + phone form).
-4. `/about`, `/contact` (map link, phones, WhatsApp), `/faq` (reuse HomeFaq items, move to `lib/content`),
-   `/policies/[slug]` (delivery, returns for perishables, privacy, terms) in plain Bangla.
-5. `app/(store)/not-found.js` in the new design.
-6. `/offer/[slug]` ad landing template (one product focus, WhatsApp + add to cart, no header nav clutter).
-7. esbuild, lint/build on Windows, screenshots 375 / 1280, handover.
+1. Read `node_modules/next/dist/docs/` for metadata, `opengraph-image`, `sitemap`/`robots` before using them.
+2. Mobile pass on every page at 360 / 375 / 414; tap targets ≥ 44 px; sticky bar vs drawer vs keyboard on checkout.
+3. a11y: contrast of every text pair, focus rings, keyboard through header → drawer → checkout,
+   form errors announced (`aria-describedby`, `aria-invalid`), `<dialog>` labelled, skip link.
+4. Metadata per page (title template, descriptions in Bangla), OG image (logo + product photo, no
+   claims), `robots` noindex on `/styleguide`, `/checkout`, `/order/*`, `/track`.
+5. Lighthouse (mobile) on home, product, checkout: fix LCP image (`preload`), CLS, unused JS.
+6. Vercel preview deploy (Sifat links the repo; env vars from `.env.example`), share URL with client.
+7. esbuild, lint/build on Windows, screenshots, handover.
 
 ## Commands
 
@@ -64,10 +70,10 @@ npm run build
 # device shell
 mkdir -p ~/.tools && cd ~/.tools && npm i esbuild
 ~/.tools/node_modules/.bin/esbuild --loader:.js=jsx --jsx=automatic --log-level=error <file> > /dev/null
-git config user.name   # set in repo .git/config (sifatbro786); plain git commit works
+git config user.name   # set in repo .git/config (sifatbro786)
 ```
 
 ## Needed from the client (when reachable)
 
-Confirm the "Estimated" items in `docs/CONTENT-NEEDED.md`, plus nutrition values if they have them,
-real reviews, watermark-free photos, domain.
+Confirm the "Estimated" items in `docs/CONTENT-NEEDED.md` (now incl. hours, returns window, payment
+number, offer copy), nutrition values if any, real reviews, watermark-free photos, domain.

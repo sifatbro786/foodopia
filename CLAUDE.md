@@ -40,7 +40,12 @@ app/
   (store)/layout.js      store fonts wrapper + TopBar, SiteHeader, SiteFooter, MobileCartBar
   (store)/page.js        homepage (Phase 1A)
   (store)/shop, category/[slug], product/[slug], cart   catalogue + cart (Phase 1B)
+  (store)/checkout, order/success, track   checkout UI + success + track form (Phase 1C)
+  (store)/faq, about, contact, policies/[slug]   info pages (Phase 1C)
+  (store)/not-found.js   store 404; root not-found.js wraps it in the store layout
+  (landing)/offer/[slug] ad landing pages (own slim layout, same cart)
   api/cart/resolve/      POST: prices a guest cart from catalogue data
+  api/checkout/preview/  POST: server totals + validation; no order saved until Phase 3
   icon.svg, favicon.ico, apple-icon.png   app icons
   (store)/styleguide/    design review page (noindex)
 components/
@@ -48,7 +53,8 @@ components/
   store/home/            homepage sections
   store/cart/            drawer, cart page, line list, summary
   store/product/         Gallery, BuyBox
-  store/shop/            ShopResults (URL filters), GridSkeleton
+  store/shop/            ShopResults (URL filters), SortSelect, GridSkeleton
+  store/checkout/        CheckoutView, OrderSuccessView, TrackForm
   ui/                    primitives (Button, Tag, Field, Placeholder, Icons, FoodIcons, Container)
 lib/
   config/site.js         store identity: name, phones, address, socials, delivery copy
@@ -58,7 +64,11 @@ lib/
   cart/store.js          guest cart (client): useCartLines, useResolvedCart, addToCart, setLineQty, removeLine, openCart
   cart/resolve.js        server: parseCartInput + resolveCartLines (reuse at checkout)
   api/response.js        ok() / fail() envelope helpers
-  format.js              money, weight, clock helpers (Bangla digits)
+  checkout/rules.js      shared pure rules (client + server): phone normalise, TrxID need, validateCheckout
+  checkout/preview.js    server: previewCheckout (subtotal, delivery, total, payNow, blocked lines)
+  checkout/dates.js      Dhaka-day delivery date options
+  content/faq.js, policies.js   FAQ + policy copy built from delivery data
+  format.js              money, weight, clock helpers (English digits, D31)
   images.js              imageSource(): next/image props for local or Unsplash URLs
 design-src/              source files not served (logo auto-trace)
 docs/                    HANDOVER, PHASES, DECISIONS, ASSETS, CONTENT-NEEDED
@@ -125,9 +135,9 @@ variant by its label. Footpath matched by option text and silently skipped stock
 Saved to `UPLOAD_DIR` outside the repo and outside `public/` (`next start` only serves files that
 were in `public/` at build). Uploads cannot work on Vercel.
 
-### 9. Routes linked but not built yet
-Header and footer link to `/shop`, `/category/[slug]`, `/cart`, `/policies/*`, `/about`,
-`/contact`, `/faq`, `/track`. They 404 until Phases 1B / 1C.
+### 9. Order flow is a preview
+`/checkout` validates and prices on the server but saves nothing. The success page reads the last
+order from `sessionStorage` and shows a "preview" banner. Remove both in Phase 3/4.
 
 ### 10. Fixed mobile cart bar
 The bottom padding that keeps the fixed bar off the footer is on the `(store)` wrapper
@@ -142,9 +152,10 @@ Prices, packs, storage, delivery charges and copy are industry estimates (DECISI
 treat them as client facts; `docs/CONTENT-NEEDED.md` lists what to confirm. Nutrition and diet
 tags are never estimated.
 
-### 13. Digits in display text
-Alkatra's Bangla digits are hard to read. Wrap numbers inside `font-display` text in
-`<span className="num">` (Hind Siliguri). Prices, charges, counts and times always use `num`.
+### 13. Digits: English everywhere
+Bangla digits (১ vs ৯ vs ০) were unreadable in both fonts, so all numbers render with English
+digits (D31): `lib/format.js` uses `en-US`, copy and validation messages too. Still wrap numbers in
+display text with `<span className="num">` (Hind Siliguri, bold).
 
 ### 14. Params and pathname under cacheComponents
 Dynamic pages: `generateStaticParams` + a non-async default export that awaits `params` inside
@@ -155,3 +166,17 @@ same-markup fallback (see `CategoryNav`). Check the Next dev "Insights" badge af
 ### 15. Cart prices
 Never read or send a price from the client. Lines are `{ productId, variantId, qty }`; prices come
 from `POST /api/cart/resolve`. Checkout must call the same `resolveCartLines`.
+
+### 16. Button classes and `hidden`
+`buttonClasses()` always adds `inline-flex`, which wins over a passed `hidden` in CSS order. To hide a
+button on mobile, hide its text span (`hidden sm:inline`) or wrap the button, never pass `hidden`.
+
+### 17. After a power cut / crash
+Files open in the editor or being written can end up full of NUL bytes. Check with
+`grep -lP '\x00' -r app components lib docs` and restore from `git show HEAD:<file>`; run
+`git fsck` and remove stale `.git/*.lock` before committing.
+
+### 18. Checkout totals
+`lib/checkout/rules.js` is shared by client and server for messages only. Totals shown on checkout
+come from `POST /api/checkout/preview`. Phase 3's order create must call `previewCheckout` again,
+never accept totals from the form.
