@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
-import Placeholder from "@/components/ui/Placeholder";
+import Tag from "@/components/ui/Tag";
 import { ChatIcon, MailIcon, PhoneIcon, PinIcon } from "@/components/ui/Icons";
 import { SITE, telLink, whatsappLink } from "@/lib/config/site";
 
@@ -124,14 +124,20 @@ export default function SiteFooter() {
                         </ul>
                     </nav>
                     <p className="mt-6 mb-2 text-sm font-semibold">পেমেন্ট</p>
-                    <Placeholder>পেমেন্ট মাধ্যম (COD / bKash / SSLCommerz)</Placeholder>
+                    <ul className="flex flex-wrap gap-2">
+                        {SITE.payments.map((p) => (
+                            <li key={p.id}>
+                                <Tag>{p.bn}</Tag>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </Container>
 
             <div className="border-t border-line">
-                <Container className="flex flex-col gap-3 py-5 text-caption text-ink-soft md:flex-row md:items-center md:justify-between">
-                    <p>© {SITE.name}। সব অধিকার সংরক্ষিত।</p>
-                    <Placeholder>approved health wording</Placeholder>
+                <Container className="flex flex-col gap-3 py-5 text-caption text-ink-soft md:flex-row md:items-start md:justify-between md:gap-10">
+                    <p className="shrink-0">© {SITE.name}। সব অধিকার সংরক্ষিত।</p>
+                    <p className="max-w-2xl md:text-right">{SITE.healthNote.bn}</p>
                 </Container>
             </div>
         </footer>
