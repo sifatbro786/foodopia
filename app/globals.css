@@ -1,30 +1,38 @@
 @import "tailwindcss";
 
 /*
- * Foodopia storefront tokens. Colours come from the logo: maroon ribbon, sage gingham,
- * cream centre. Contrast ratios are in docs/DECISIONS.md (D4).
- * - sage is decoration only (2.5:1 on paper), never text.
- * - line is for dividers only; form controls use line-strong (3:1+).
+ * Foodopia storefront tokens (DECISIONS D20). Colours come from the food itself:
+ * spinach green, beetroot crimson, wheat / turmeric, on a warm cream page.
+ * Text pairs checked for WCAG AA (ratios in DECISIONS):
+ *   ink/cream 15.2 · ink-soft/cream 6.7 · crimson/cream 7.4 · white/crimson 7.7
+ *   white/spinach 8.6 · ink/turmeric 8.5 · spinach/spinach-tint 7.4 · turmeric/spinach 4.6 (large text only)
+ * sage is decoration only. line is for dividers; inputs use line-strong (3.7:1).
  */
 @theme {
-    --color-paper: #f6f3ea;
-    --color-paper-deep: #ede6d3;
-    --color-ink: #221c18;
-    --color-ink-soft: #5a514a;
-    --color-line: #ded6c3;
-    --color-line-strong: #857a68;
-    --color-maroon: #8e1c1f;
-    --color-maroon-deep: #6e1417;
-    --color-maroon-tint: #f3e3df;
-    --color-leaf: #3e5b2b;
-    --color-leaf-deep: #2f4720;
-    --color-leaf-tint: #e6ebd9;
-    --color-sage: #93a35a;
-    --color-oat: #e7d9b8;
+    --color-cream: #fff9ee;
+    --color-wheat: #f7ead0;
+    --color-ink: #1c241d;
+    --color-ink-soft: #525c53;
+    --color-line: #ece3d0;
+    --color-line-strong: #8c8472;
+
+    --color-crimson: #a3172f;
+    --color-crimson-deep: #7e0f22;
+    --color-crimson-tint: #fce6e8;
+
+    --color-spinach: #1e5631;
+    --color-spinach-deep: #123a20;
+    --color-spinach-tint: #e4f0e2;
+
+    --color-turmeric: #f2b233;
+    --color-turmeric-deep: #d99a1b;
+    --color-turmeric-tint: #fdf0cf;
+
+    --color-sage: #8db26b;
 
     /* Type scale. Bangla needs more leading than Latin for its vowel signs. */
     --text-display: 3.25rem;
-    --text-display--line-height: 1.12;
+    --text-display--line-height: 1.15;
     --text-title: 2.25rem;
     --text-title--line-height: 1.2;
     --text-heading: 1.5rem;
@@ -34,7 +42,7 @@
     --text-caption: 0.8125rem;
     --text-caption--line-height: 1.5;
 
-    --radius-tag: 3px;
+    --radius-block: 28px;
 }
 
 /*
@@ -42,80 +50,69 @@
  * (store) wrapper div, not :root. A plain @theme would resolve them at :root (undefined).
  */
 @theme inline {
-    --font-display: var(--font-young-serif), var(--font-tiro-bangla), "Noto Serif Bengali", serif;
-    --font-bangla-display: var(--font-tiro-bangla), "Noto Serif Bengali", serif;
-    --font-body: var(--font-anek-bangla), "Noto Sans Bengali", system-ui, sans-serif;
-    --font-sans: var(--font-anek-bangla), "Noto Sans Bengali", system-ui, sans-serif;
-    --font-hand: var(--font-galada), var(--font-tiro-bangla), cursive;
+    --font-display: var(--font-alkatra), "Noto Serif Bengali", serif;
+    --font-body: var(--font-hind-siliguri), "Noto Sans Bengali", system-ui, sans-serif;
+    --font-sans: var(--font-hind-siliguri), "Noto Sans Bengali", system-ui, sans-serif;
+    --font-hand: var(--font-galada), var(--font-alkatra), cursive;
 }
 
 @layer base {
     html {
         -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
     }
 
     body {
-        background-color: var(--color-paper);
+        background-color: var(--color-cream);
         color: var(--color-ink);
         line-height: 1.65;
     }
 
+    /* Alkatra is a brush face: headings get weight, body copy stays regular. */
+    .font-display {
+        font-weight: 600;
+    }
+
     :focus-visible {
-        outline: 2px solid var(--color-maroon);
+        outline: 2px solid var(--color-crimson);
         outline-offset: 2px;
     }
 
     ::selection {
-        background-color: var(--color-oat);
+        background-color: var(--color-turmeric);
         color: var(--color-ink);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            transition-duration: 0.01ms !important;
+        }
     }
 }
 
 @layer components {
-    /* Fine paper grain. Inline SVG noise, about 0.5 KB, no image request. */
-    .paper-texture {
-        background-color: var(--color-paper);
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .11 0 0 0 0 .09 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    /* The logo's sage gingham. Use sparingly: footer band, sticker edges, empty photo tiles. */
-    .gingham {
-        background-color: var(--color-paper);
-        background-image:
-            linear-gradient(90deg, rgb(147 163 90 / 0.38) 50%, transparent 50%),
-            linear-gradient(rgb(147 163 90 / 0.38) 50%, transparent 50%);
-        background-size: 14px 14px;
-    }
-
-    .gingham-soft {
-        background-color: var(--color-paper-deep);
-        background-image:
-            linear-gradient(90deg, rgb(147 163 90 / 0.16) 50%, transparent 50%),
-            linear-gradient(rgb(147 163 90 / 0.16) 50%, transparent 50%);
-        background-size: 22px 22px;
-    }
-
-    /* Dashed inner stitch, like the stitching on the logo's ring and ribbon. */
-    .stitch {
-        outline: 1.5px dashed currentColor;
-        outline-offset: -5px;
-    }
-
     .skip-link {
         position: absolute;
         left: 0.75rem;
         top: -4rem;
         z-index: 60;
         padding: 0.5rem 0.875rem;
+        border-radius: 9999px;
         background: var(--color-ink);
-        color: var(--color-paper);
+        color: var(--color-cream);
     }
 
     .skip-link:focus {
         top: 0.75rem;
     }
 
-    /* Hide the horizontal scrollbar on the category strip, keep it scrollable. */
+    /* Horizontal scrollers (category strip): keep scrollable, hide the bar. */
     .no-scrollbar {
         scrollbar-width: none;
     }

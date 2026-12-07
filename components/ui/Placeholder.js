@@ -4,7 +4,7 @@
 export default function Placeholder({ className = "", children }) {
     return (
         <span
-            className={`inline-block rounded-[2px] border border-dashed border-maroon/50 bg-maroon-tint px-1.5 py-0.5 font-body text-caption font-medium text-maroon ${className}`}
+            className={`inline-block rounded-[2px] border border-dotted border-crimson/40 bg-crimson-tint px-1.5 py-0.5 font-body text-caption font-medium text-crimson ${className}`}
         >
             [PLACEHOLDER: {children}]
         </span>

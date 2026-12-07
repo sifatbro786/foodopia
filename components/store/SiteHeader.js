@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { PhoneIcon } from "@/components/ui/Icons";
+import { CategoryIcon } from "@/components/ui/FoodIcons";
 import CartButton from "@/components/store/CartButton";
 import SearchForm from "@/components/store/SearchForm";
 import { SITE, telLink } from "@/lib/config/site";
@@ -12,38 +13,26 @@ export default async function SiteHeader() {
     const categories = await getCategories();
 
     return (
-        <header className="border-b border-line bg-paper/95">
-            <Container className="flex items-center gap-4 py-3 md:gap-8 md:py-4">
-                <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={`${SITE.name}, হোম`}>
-                    <Image
-                        src={SITE.logo.src}
-                        width={SITE.logo.width}
-                        height={SITE.logo.height}
-                        alt=""
-                        preload
-                        className="h-14 w-auto md:h-16"
-                    />
+        <header className="border-b border-line bg-white">
+            <Container className="flex items-center gap-4 py-3 md:gap-8">
+                <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${SITE.name}, হোম`}>
+                    <Image src={SITE.logo.src} width={SITE.logo.width} height={SITE.logo.height} alt="" preload className="h-12 w-auto md:h-14" />
                     <span className="flex flex-col leading-none">
-                        <span className="font-display text-[1.625rem] text-maroon md:text-[1.875rem]">
-                            {SITE.name}
-                        </span>
-                        <span className="mt-1.5 font-hand text-[0.9375rem] text-leaf">
-                            মিরপুরের রান্নাঘর থেকে
-                        </span>
+                        <span className="font-display text-[1.5rem] text-crimson md:text-[1.75rem]">{SITE.name}</span>
+                        <span className="mt-1 text-[0.75rem] font-medium text-ink-soft md:text-caption">ঘরে বানানো রুটি ও পাউরুটি</span>
                     </span>
                 </Link>
 
                 <SearchForm id="search-desktop" className="hidden max-w-xl flex-1 md:block" />
 
-                <div className="ml-auto flex items-center gap-3">
-                    <a
-                        href={telLink()}
-                        className="hidden items-center gap-2 text-sm text-ink-soft hover:text-ink lg:flex"
-                    >
-                        <PhoneIcon size={18} />
+                <div className="ml-auto flex items-center gap-4">
+                    <a href={telLink()} className="hidden items-center gap-2.5 lg:flex">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-spinach-tint text-spinach">
+                            <PhoneIcon size={18} />
+                        </span>
                         <span className="flex flex-col leading-tight">
-                            <span className="text-caption">অর্ডার করতে কল</span>
-                            <span className="font-semibold text-ink">{SITE.phone.display}</span>
+                            <span className="text-caption text-ink-soft">অর্ডার করতে কল</span>
+                            <span className="font-semibold">{SITE.phone.display}</span>
                         </span>
                     </a>
                     <CartButton />
@@ -56,12 +45,9 @@ export default async function SiteHeader() {
 
             <nav aria-label="খাবারের ধরন" className="border-t border-line">
                 <Container>
-                    <ul className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto py-1.5 text-[0.9375rem]">
+                    <ul className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto py-2 text-[0.9375rem]">
                         <li>
-                            <Link
-                                href="/shop"
-                                className="block rounded-[2px] px-3 py-2 font-semibold whitespace-nowrap text-maroon hover:bg-maroon-tint"
-                            >
+                            <Link href="/shop" className="flex items-center rounded-full bg-spinach px-4 py-1.5 font-semibold whitespace-nowrap text-white hover:bg-spinach-deep">
                                 সব খাবার
                             </Link>
                         </li>
@@ -69,8 +55,9 @@ export default async function SiteHeader() {
                             <li key={c._id}>
                                 <Link
                                     href={`/category/${c.slug}`}
-                                    className="block rounded-[2px] px-3 py-2 whitespace-nowrap text-ink hover:bg-paper-deep"
+                                    className="flex items-center gap-1.5 rounded-full py-1.5 pr-3.5 pl-2 font-medium whitespace-nowrap hover:bg-wheat"
                                 >
+                                    <CategoryIcon name={c.icon} size={24} />
                                     {c.name.bn}
                                 </Link>
                             </li>

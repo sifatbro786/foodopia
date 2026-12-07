@@ -13,14 +13,11 @@ export default function CartButton() {
         <Link
             href="/cart"
             aria-label={label}
-            className="relative inline-flex h-11 items-center gap-2 rounded-[3px] border border-ink px-3 text-ink hover:bg-ink hover:text-paper"
+            className="relative inline-flex h-11 items-center gap-2 rounded-full bg-crimson pr-2 pl-4 text-white hover:bg-crimson-deep"
         >
-            <BagIcon size={20} />
+            <BagIcon size={19} />
             <span className="hidden text-sm font-semibold sm:inline">কার্ট</span>
-            <span
-                aria-hidden="true"
-                className={`inline-flex min-w-6 items-center justify-center rounded-full px-1.5 text-xs leading-6 font-bold ${count > 0 ? "bg-maroon text-paper" : "bg-paper-deep text-ink-soft"}`}
-            >
+            <span aria-hidden="true" className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-turmeric px-1.5 text-xs font-bold text-ink">
                 {formatNumberBn(count)}
             </span>
         </Link>

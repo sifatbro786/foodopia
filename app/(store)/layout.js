@@ -6,7 +6,7 @@ import MobileCartBar from "@/components/store/MobileCartBar";
 
 export default function StoreLayout({ children }) {
     return (
-        <div className={`${storeFontVariables} paper-texture flex min-h-full flex-1 flex-col pb-20 font-body text-ink md:pb-0`}>
+        <div className={`${storeFontVariables} flex min-h-full flex-1 flex-col pb-20 font-body text-ink md:pb-0`}>
             <a href="#main" className="skip-link">
                 মূল অংশে যান
             </a>

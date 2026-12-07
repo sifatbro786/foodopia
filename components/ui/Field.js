@@ -2,7 +2,7 @@
 // Error text is linked with aria-describedby and the control gets aria-invalid.
 
 const CONTROL =
-    "w-full rounded-[3px] border bg-white px-3 text-ink placeholder:text-ink-soft/80 transition-colors focus:outline-2 focus:outline-offset-1 focus:outline-maroon";
+    "w-full rounded-xl border bg-white px-3 text-ink placeholder:text-ink-soft/80 transition-colors focus:outline-2 focus:outline-offset-1 focus:outline-spinach";
 
 function describedBy(id, hint, error) {
     const ids = [];
@@ -16,7 +16,7 @@ function FieldShell({ id, label, hint, error, required, children }) {
         <div className="flex flex-col gap-1.5">
             <label htmlFor={id} className="text-sm font-semibold text-ink">
                 {label}
-                {required ? <span className="text-maroon"> *</span> : null}
+                {required ? <span className="text-crimson"> *</span> : null}
             </label>
             {children}
             {hint && !error ? (
@@ -25,7 +25,7 @@ function FieldShell({ id, label, hint, error, required, children }) {
                 </p>
             ) : null}
             {error ? (
-                <p id={`${id}-error`} className="text-caption font-medium text-maroon">
+                <p id={`${id}-error`} className="text-caption font-medium text-crimson">
                     {error}
                 </p>
             ) : null}
@@ -34,12 +34,12 @@ function FieldShell({ id, label, hint, error, required, children }) {
 }
 
 export function TextField({ id, label, hint, error, required, prefix, className = "", ...inputProps }) {
-    const border = error ? "border-maroon" : "border-line-strong";
+    const border = error ? "border-crimson" : "border-line-strong";
     return (
         <FieldShell id={id} label={label} hint={hint} error={error} required={required}>
             <div className="flex">
                 {prefix ? (
-                    <span className="inline-flex items-center rounded-l-[3px] border border-r-0 border-line-strong bg-paper-deep px-3 text-sm text-ink-soft">
+                    <span className="inline-flex items-center rounded-l-xl border border-r-0 border-line-strong bg-wheat px-3 text-sm text-ink-soft">
                         {prefix}
                     </span>
                 ) : null}
@@ -57,7 +57,7 @@ export function TextField({ id, label, hint, error, required, prefix, className 
 }
 
 export function TextAreaField({ id, label, hint, error, required, rows = 3, className = "", ...rest }) {
-    const border = error ? "border-maroon" : "border-line-strong";
+    const border = error ? "border-crimson" : "border-line-strong";
     return (
         <FieldShell id={id} label={label} hint={hint} error={error} required={required}>
             <textarea
@@ -74,7 +74,7 @@ export function TextAreaField({ id, label, hint, error, required, rows = 3, clas
 }
 
 export function SelectField({ id, label, hint, error, required, options = [], className = "", ...rest }) {
-    const border = error ? "border-maroon" : "border-line-strong";
+    const border = error ? "border-crimson" : "border-line-strong";
     return (
         <FieldShell id={id} label={label} hint={hint} error={error} required={required}>
             <select
