@@ -32,15 +32,15 @@ export default function SharedTable({ products }) {
 
                         <ul className="mt-6 space-y-3 text-[0.9375rem]">
                             <li className="flex gap-2.5">
-                                <CheckIcon className="mt-1 shrink-0 text-spinach" />
+                                <CheckIcon tick="#FFFFFF" className="mt-1 shrink-0 text-spinach" />
                                 উপকরণের পুরো তালিকা প্রতিটা খাবারের পাতায়, প্যাকেটেও
                             </li>
                             <li className="flex gap-2.5">
-                                <CheckIcon className="mt-1 shrink-0 text-spinach" />
+                                <CheckIcon tick="#FFFFFF" className="mt-1 shrink-0 text-spinach" />
                                 গম, দুধ, ডিম বা সয়া থাকলে আলাদা করে লেখা
                             </li>
                             <li className="flex gap-2.5">
-                                <CheckIcon className="mt-1 shrink-0 text-spinach" />
+                                <CheckIcon tick="#FFFFFF" className="mt-1 shrink-0 text-spinach" />
                                 <span>
                                     কোনো উপকরণ নিয়ে প্রশ্ন থাকলে অর্ডারের আগে{" "}
                                     <a href={whatsappLink(`হ্যালো ${SITE.name}, একটা খাবারের উপকরণ নিয়ে জানতে চাই।`)} target="_blank" rel="noopener noreferrer" className="font-semibold text-spinach underline underline-offset-4">

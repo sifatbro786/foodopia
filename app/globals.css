@@ -161,6 +161,19 @@
     display: none;
 }
 
+/*
+ * Bare pages (404, D42): the page brings its own small header, so the store / landing chrome and
+ * the opening animation are hidden. One CSS rule instead of a third layout, because notFound() can
+ * render inside the (store) or (landing) layout or the root one.
+ */
+:root:has([data-bare-page]) .site-chrome {
+    display: none;
+}
+
+.store-shell:has([data-bare-page]) {
+    padding-bottom: 0;
+}
+
 @media (max-width: 767px) {
     .store-shell:has(:is(input:not([type="radio"], [type="checkbox"]), textarea, select):focus) .mobile-cart-bar {
         display: none;

@@ -4,7 +4,7 @@ import { SITE, whatsappLink } from "@/lib/config/site";
 
 export default function TopBar() {
     return (
-        <div className="bg-spinach-deep text-[0.8125rem] text-cream">
+        <div className="site-chrome bg-spinach-deep text-[0.8125rem] text-cream">
             <Container className="flex items-center justify-between gap-4 py-2">
                 <p className="flex min-w-0 items-center gap-2">
                     <TruckIcon size={16} className="shrink-0 text-turmeric" />

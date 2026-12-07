@@ -27,7 +27,7 @@ function FooterHeading({ children }) {
 
 export default function SiteFooter() {
     return (
-        <footer className="relative overflow-hidden bg-spinach-deep text-cream/85">
+        <footer className="site-chrome relative overflow-hidden bg-spinach-deep text-cream/85">
             <FoodPattern id="footer-pattern" className="text-white/[0.04]" />
             <Container className="relative grid gap-10 py-14 md:grid-cols-12">
                 <div className="md:col-span-4">

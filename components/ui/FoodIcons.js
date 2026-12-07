@@ -167,11 +167,12 @@ export function ScooterIcon(props) {
     );
 }
 
-export function CheckIcon({ size = 18, className = "" }) {
+// `tick`: ink on turmeric circles, white on green ones (white on spinach 8.6:1).
+export function CheckIcon({ size = 18, className = "", tick = "#1C241D" }) {
     return (
         <svg width={size} height={size} viewBox="0 0 20 20" aria-hidden="true" focusable="false" className={`shrink-0 ${className}`}>
             <circle cx="10" cy="10" r="10" fill="currentColor" />
-            <path d="M6 10.3l2.6 2.5L14 7.5" stroke="#1C241D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            <path d="M6 10.3l2.6 2.5L14 7.5" stroke={tick} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
         </svg>
     );
 }

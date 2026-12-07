@@ -15,7 +15,7 @@ export default function LandingLayout({ children }) {
             <a href="#main" className="skip-link">
                 মূল অংশে যান
             </a>
-            <header className="border-b border-line bg-white">
+            <header className="site-chrome border-b border-line bg-white">
                 <Container className="flex items-center justify-between gap-3 py-3">
                     <Link href="/" className="flex items-center gap-2.5" aria-label={`${SITE.name}, হোম`}>
                         <Image src={SITE.logo.src} width={logoWidth(44)} height={44} alt="" loading="eager" className="h-11 w-auto" />
@@ -36,7 +36,7 @@ export default function LandingLayout({ children }) {
             <main id="main" className="flex-1">
                 {children}
             </main>
-            <footer className="bg-spinach-deep py-6 text-caption text-cream/75">
+            <footer className="site-chrome bg-spinach-deep py-6 text-caption text-cream/75">
                 <Container className="flex flex-col gap-2 md:flex-row md:justify-between">
                     <p>
                         © {SITE.name} · {SITE.address.bn}

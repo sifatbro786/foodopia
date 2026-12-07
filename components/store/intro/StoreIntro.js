@@ -57,7 +57,7 @@ export default function StoreIntro() {
         <>
             <InlineScript html={GATE} />
             {active ? (
-                <div className={styles.root} data-state={state} aria-hidden="true">
+                <div className={`${styles.root} site-chrome`} data-state={state} aria-hidden="true">
                     <div className={styles.back} onAnimationEnd={finish} />
                     <div className={styles.panel} onClick={() => setState("skip")}>
                         <div className={styles.stage}>

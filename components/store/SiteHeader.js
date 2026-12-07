@@ -14,7 +14,7 @@ export default async function SiteHeader() {
     const categories = await getCategories();
 
     return (
-        <header className="border-b border-line bg-white">
+        <header className="site-chrome border-b border-line bg-white">
             <Container className="flex items-center gap-4 py-3 md:gap-8">
                 <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${SITE.name}, হোম`}>
                     {/* Width/height = displayed size (56 px tall), so the srcset serves ~66/132 px files instead of
