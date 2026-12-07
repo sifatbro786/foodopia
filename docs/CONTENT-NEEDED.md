@@ -1,45 +1,84 @@
 # Content needed from the client
 
-Everything the site shows as `[PLACEHOLDER: ...]` traces back to a line here.
-When the client answers, update the data, then tick the line with the date.
+The client cannot be reached for now. On 2026-12-07 Sifat asked for industry-standard values
+in place of placeholders. So the site shows **estimates**, listed below. Each must be
+confirmed or corrected before launch (Phase 2). Tick a line with the date when confirmed.
 
-## Contact and identity
+Benchmarks used (Dec 2026): branded frozen atta roti 20 pcs / 1200 g ≈ ৳220 and homemade
+10 pcs ≈ ৳100; brown / multigrain loaves ৳100 to ৳200+ (300 g brown ≈ ৳149); Dhaka courier
+rate cards: same city ৳70, suburbs ৳110, rest of Bangladesh ৳130 (up to 1 kg).
+Foodopia is priced as a premium homemade, specialty-flour product, above branded roti.
 
-- [ ] Primary phone / WhatsApp: the Facebook page says **01348-319618**, the "Diet Food Wraps" ad says **01355-236629**. Which is primary, and is the second one active? (`lib/config/site.js` uses 01348-319618 for now.)
-- [ ] Shop hours / order hours.
-- [ ] Original logo file (AI / PDF / SVG from the designer, or PNG with transparency at 1000 px+). The current transparent badge is derived from a white-background PNG.
-- [ ] Domain name.
-- [ ] Trade licence / BFSA registration number to display (if any).
-- [ ] Curbside pickup from Mirpur (page lists it): offer it at checkout, yes / no?
+## Decided by Sifat (no client input needed)
 
-## Catalogue (per product)
+- [x] Primary phone / WhatsApp: **01348-319618** (first listed). 01355-236629 is not used.
+- [x] Payments: **Cash on delivery, bKash, Nagad**. Merchant accounts unknown, so online payment
+      will be "send money + TrxID" until a gateway exists (Phase 4).
+- [x] Logo: use the current PNG (transparent badge derived from it). No original file expected.
+- [x] Red loaf / roti photos: decided by look. `bread-red-loaf-01` (pinker) = beetroot bread,
+      `bread-red-loaf-02` (darker) = red whole wheat bread, `roti-red-stack` = beetroot roti.
 
-- [ ] Final product list with BN + EN names. Current mock list (16) is from the "Healthy Food Collection" poster, with bread and flatbread split where the poster says "Flatbread & Bread".
-- [ ] Pack sizes (pcs / grams), weights, prices for every product.
-- [ ] Ingredients, allergens (wheat, egg, soy, nuts, milk...), shelf life.
-- [ ] Storage: frozen / chilled / room temperature, and heating steps.
-- [ ] Made to order or kept in stock? Lead time in hours if made to order.
-- [ ] Which products can go by courier outside Dhaka, which are Dhaka only.
-- [ ] Nutrition values only if they can stand behind them (lab or calculated with a source).
-- [ ] Which tags are true per product: diabetic friendly, low sugar / no added sugar, high protein (with numbers), low carb, gluten free. Note: whole wheat products cannot be gluten free.
-- [ ] Sweets: approved product name. The poster calls them "ডায়াবেটিস রোগীদের উপযোগী মিষ্টি", which is a health claim; the mock uses "ঘরে তৈরি মিষ্টি / Homemade Sweets" until approved. What are they made with?
-- [ ] Red loaf photos (`bread-red-loaf-01/02`) and red flatbread stack (`roti-red-stack`): beetroot, red whole wheat or red rice?
-- [ ] Bancoff coffee beans: sell on the site, yes / no?
-- [ ] "Diet Food Wraps": a product, yes / no? Details if yes.
-- [ ] "Frozen roti" (seen on a sticker in an ad): which rotis are sold frozen?
-- [ ] Real photos without watermark, or permission to shoot. Missing entirely: oats flatbread, red whole wheat flatbread, soya kebab, sweets, honey & nuts (their own jar).
-- [ ] Real combo / weekly packs, if any.
+## Estimated, confirm before launch
 
-## Delivery and payment
+### Prices and packs (`lib/mock/products.js`)
 
-- [ ] Delivery areas inside Dhaka, charges, delivery days, order cutoff time.
-- [ ] Courier outside Dhaka: which courier, charge, which products allowed.
-- [ ] Payment methods: COD, bKash merchant / personal, SSLCommerz account?
-- [ ] Advance delivery charge for outside Dhaka orders (common anti fake order rule): yes / no?
+| Product | Pack(s) | Price |
+|---|---|---|
+| Beetroot / Spinach flatbread | 10 pcs (~600 g) / 20 pcs | ৳200 / ৳380 |
+| Oats flatbread | 10 / 20 pcs | ৳210 / ৳400 |
+| Red whole wheat flatbread | 10 / 20 pcs | ৳170 / ৳320 |
+| Classic whole wheat flatbread | 10 / 20 pcs | ৳150 / ৳280 |
+| Red rice flour flatbread | 10 / 20 pcs | ৳220 / ৳420 |
+| Beetroot / Spinach bread | 1 loaf, 400 g | ৳240 |
+| Oats bread | 1 loaf, 400 g | ৳220 |
+| Red whole wheat bread | 1 loaf, 400 g | ৳200 |
+| Classic whole wheat bread | 1 loaf, 400 g | ৳180 |
+| Oat cookies | 250 g / 500 g | ৳280 / ৳540 |
+| Soya chunks kebab | 10 pcs (~500 g) | ৳280 |
+| Egg kebab | 10 pcs (~500 g) | ৳320 |
+| Homemade diet sweets | 500 g / 1 kg | ৳450 / ৳880 |
+| Honey & nuts | 250 g / 500 g | ৳550 / ৳1,050 |
 
-## Policies and copy
+### Storage, shelf life, scope
 
-- [ ] Approved health wording (we may not write treat / cure / control claims). Suggested line for review: "কোনো অসুখ থাকলে খাবার বাছাইয়ে আপনার ডাক্তারের পরামর্শ মেনে চলুন।"
-- [ ] Return / refund policy for fresh and frozen food: damaged or wrong item only, reported within how many hours, with a photo?
-- [ ] About text in the owner's words: who cooks, since when, where.
-- [ ] Real customer reviews with permission (else the reviews section stays hidden).
+- [ ] Rotis: frozen, 30 days, Dhaka only, made to order (24 h lead). Heat on tawa from frozen.
+- [ ] Breads: room temperature 2 days / fridge 5 days, Dhaka only, made to order.
+- [ ] Kebabs: frozen, 30 days, Dhaka only, made to order. Shallow fry or air fry from frozen.
+- [ ] Sweets: chilled, 5 days, Dhaka only, made to order.
+- [ ] Cookies: room temperature, 30 days, nationwide, from stock.
+- [ ] Honey & nuts: room temperature, 180 days, nationwide, from stock.
+
+### Ingredients and allergens
+
+- [ ] Typical recipes assumed per product (atta + vegetable + salt + water; breads add yeast;
+      cookies: oats, atta, butter, jaggery; kebabs: soya or egg with onion, herbs, spices;
+      sweets: milk, chhana, sugar substitute; honey with cashew, almond, walnut).
+- [ ] Red rice flatbread shows no wheat allergen. Confirm no wheat is added.
+
+### Delivery (`lib/mock/delivery.js`)
+
+- [ ] Dhaka city ৳70, next day. Dhaka suburbs (Savar, Keraniganj, Tongi, Gazipur, Narayanganj) ৳110, 1 to 2 days. Outside Dhaka courier ৳130, 2 to 4 days.
+- [ ] Perishables (roti, bread, kebab, sweets) Dhaka city only. Suburbs get non-perishables only.
+- [ ] Order cutoff 8 PM for next-day delivery; delivery 10 AM to 8 PM, every day incl. Friday.
+- [ ] Outside Dhaka: delivery charge paid in advance by bKash / Nagad.
+- [ ] Self pickup from Kalshi Road, call first.
+
+### Copy
+
+- [ ] Sweets name: "ঘরে তৈরি ডায়েট মিষ্টি / Homemade Diet Sweets" (poster's
+      "ডায়াবেটিস রোগীদের উপযোগী মিষ্টি" is a health claim and stays off the site).
+- [ ] Health note (site.js `healthNote`, footer + under the product grid): standard disclaimer
+      that the food is not a medicine and people with a condition should follow their doctor.
+- [ ] Kitchen story lines (made after order, hand rolled, half cooked and frozen, ingredients and
+      date on every pack).
+- [ ] FAQ answers on the homepage (built from the delivery data above).
+
+## Still unknown (not estimated on purpose)
+
+- Nutrition values. Never estimated: a wrong number on a food for diabetics is a real risk.
+- Diet tags (diabetic friendly, low carb, high protein, gluten free). Claims need proof.
+- Reviews, ratings, customer counts, certifications, BFSA / trade licence number.
+- Real combo / weekly packs (section hidden until they exist).
+- Domain name.
+- Coffee (Bancoff) and "Diet Food Wraps": left out of the catalogue.
+- Watermark-free photos; missing photos for oats flatbread, red whole wheat flatbread, soya kebab, sweets, the client's own honey jar.

@@ -1,78 +1,71 @@
 # Handover
 
-**Last phase done:** Phase 0, Foundation (2026-12-07).
-**Gate:** Sifat approves the look on `/styleguide`. Then open a new chat for Phase 1A (homepage).
+**Last phase done:** Phase 1A, Home page (2026-12-07).
+**Gate:** Sifat reviews the homepage at `/`. Then open a new chat for Phase 1B (catalogue).
 
 ## Where things are
 
-- `npm run lint` and `npm run build` pass on Windows. Dev server checked in the built-in
-  browser at 1280px and 375px: no console errors, no horizontal overflow, all images load
-  (including both Unsplash URLs).
-- `/` is a temporary "দোকান সাজানো চলছে" page. `/styleguide` is the review page (noindex).
+- Phase 0 approved. Phase 1A built and checked in the built-in browser at 1280px and 375px:
+  no console errors, no horizontal overflow, no broken images, add to cart works.
+- `npm run lint` / `npm run build` after Phase 1A: **ask Sifat to confirm** (last run was after Phase 0).
+- The client cannot be reached. Content is **industry estimates** (DECISIONS D12), listed in
+  `docs/CONTENT-NEEDED.md`. Nutrition and diet tags are never estimated.
 
-## What was built
+## What was built in 1A
 
 | Area | Files |
 |---|---|
-| Repo hygiene | `CLAUDE.md` (imports `AGENTS.md`), `.gitattributes` (LF, images binary), `.gitignore` now keeps `.env.example` |
-| Docs | `docs/HANDOVER.md`, `PHASES.md`, `DECISIONS.md` (D1 to D11), `ASSETS.md`, `CONTENT-NEEDED.md` |
-| Assets | `public/images/{products,ads,unconfirmed,brand}/`, old to new map in `docs/ASSETS.md`. `brand/logo-badge.png` is a derived transparent stopgap. Auto-trace SVG moved to `design-src/` (not served). |
-| Config | `next.config.mjs`: `images.localPatterns` (`/images/**`, `/uploads/**`), `remotePatterns` for `images.unsplash.com/photo-**`. `.env.example` (`NEXT_PUBLIC_SITE_URL`, future keys commented). `.env` has the same key. |
-| Identity | `lib/config/site.js`: name, tagline, phone, WhatsApp, email, address + map link, socials, delivery line, logo. Helpers `whatsappLink(msg)`, `telLink()`. |
-| Data contract | `lib/mock/{categories,products}.js` (6 categories, 16 products, unknown fields null). `lib/data/categories.js` (`getCategories`, `getCategoryBySlug`), `lib/data/products.js` (`getProducts({categorySlug, featured, limit})`, `getProductBySlug`). All `"use cache"` + `cacheTag`, `server-only`. Returned shape: Product doc with `category` populated `{ _id, slug, name }`. |
-| Helpers | `lib/product.js` (`getDefaultVariant`, `getPrimaryImage`), `lib/format.js` (`formatTaka` Bangla digits, returns null for unknown; `formatNumberBn`; `storageLabel`), `lib/cart/store.js` (`useCartCount`, key `foodopia.cart.v1`, `notifyCartChange`) |
-| Design system | `lib/fonts/store.js` (Young Serif, Tiro Bangla, Anek Bangla, Galada). `app/globals.css`: colour + type tokens in `@theme`, fonts in `@theme inline`, `.paper-texture`, `.gingham`, `.gingham-soft`, `.stitch`, `.skip-link`, `.no-scrollbar` |
-| Layouts | `app/layout.js` (`<html lang="bn">`, metadata template), `app/(store)/layout.js` (font vars, skip link, shell) |
-| UI primitives | `components/ui/`: `Button` (+ `buttonClasses`), `Sticker`, `Tag`, `Placeholder`, `Field` (`TextField` with prefix, `TextAreaField`, `SelectField`), `Container`, `Icons` |
-| Store shell | `components/store/`: `TopBar`, `SiteHeader` (logo, search, phone, cart, category strip), `SearchForm` (GET `/shop?q=`), `CartButton`, `SiteFooter` (gingham band, contact, links, payment + health placeholders), `MobileCartBar`, `ProductCard`, `PhotoComing` |
-| Review page | `app/(store)/styleguide/page.js`: colours with contrast, type scale, buttons, one product card, stickers/tags, form states, imagery + textures |
+| Estimated catalogue | `lib/mock/products.js`: 16 products with packs (variants with `_id` + `sku`), prices, storage, shelf life, heating, delivery scope, made to order / stock, ingredients, allergens, descriptions |
+| Delivery data | `lib/mock/delivery.js` (3 zones: Dhaka city ৳70, suburbs ৳110, outside Dhaka ৳130; settings: cutoff 20:00, window, days, pickup). `lib/data/delivery.js getDeliveryInfo()` (cached, tag `delivery`) |
+| Store identity | `lib/config/site.js`: `payments` (COD, bKash, Nagad), `healthNote` disclaimer, primary phone note |
+| Helpers | `lib/format.js`: `formatWeightBn`, `formatClockBn` ("20:00" to "রাত ৮টা", no Date). `lib/images.js imageSource()` |
+| Cart | `lib/cart/store.js addToCart()` (variant-keyed, max 20 per line, no price), `components/store/AddToCartButton.js` |
+| Homepage | `app/(store)/page.js` + `components/store/home/`: `HomeHero` (h1 + 7/12 photo with stickers + 5/12 `HeroBuyBox` client: pack radios, specs, qty, total, Add to cart, WhatsApp prefilled), `CategoryTiles` (counts), `DeliveryNotebook` (lined-paper card, zone table, outside-Dhaka list, payments, pickup), product grid with `ProductCard`, `KitchenStory` (real photos), `HomeFaq` (native details). `components/store/SectionHeading.js` |
+| Footer | payment tags + health note replace the placeholders |
 
-## Decisions this phase (details in DECISIONS.md)
+## Decisions this phase (DECISIONS D12 to D18)
 
-- One root layout; store fonts scoped to the `(store)` wrapper (no multiple root layouts, no experimental global 404).
-- `lib/data` is cached from day one so Phase 3 only swaps function bodies.
-- Brief fonts kept, all verified in `next/font` data. Palette kept, plus `line-strong`, `maroon-tint`, `leaf-tint`, `leaf-deep`.
-- Prices in Bangla digits, phones in Latin digits.
-- 16 mock products (bread and flatbread split). Coffee and diet wraps left out. Sweets named neutrally.
-- No stock photo stands in for a product; empty products show the "ছবি আসছে" tile.
+- Estimates instead of placeholders; nutrition / diet tags / reviews never invented.
+- Perishables Dhaka city only; cookies and honey & nuts nationwide.
+- Unsplash images bypass the Next optimizer through `imageSource()` (optimizer fetch timed out, 504).
+- Minimal `addToCart` now so review shows a live cart count; drawer and edits stay in 1B.
+- Hero product constant `HERO_PRODUCT_SLUG` until the Phase 6 homepage setting.
+- Sweets named "ঘরে তৈরি ডায়েট মিষ্টি"; fixed health disclaimer in `site.js`.
 
 ## Known issues / traps
 
-- Every price, pack, delivery scope and storage value is a visible `[PLACEHOLDER]` until the client answers `CONTENT-NEEDED.md`.
-- Logo badge is cut at the top ring (source PNG). Light backgrounds only.
-- Header/footer link to routes that do not exist yet (`/shop`, `/category/*`, `/cart`, `/product/*`, `/policies/*`, `/about`, `/faq`, `/contact`, `/track`): 404 until 1B / 1C.
-- `ProductCard` "কার্টে যোগ" button has no handler yet (carries `data-variant-id`).
-- Mobile bottom padding lives on the store wrapper (`pb-20 md:pb-0`), not `<main>`, so the fixed bar clears the footer. Keep it there.
-- Next 16: `priority` on `next/image` is deprecated, use `preload`. No `new Date()` in Server Components.
-- Device shell cannot run `next dev/build`; verify with esbuild, Sifat runs lint/build on Windows.
+- Routes still missing (404): `/shop`, `/category/*`, `/product/*`, `/cart`, `/faq`, `/about`, `/contact`, `/track`, `/policies/*`.
+- `HeroBuyBox` total is display only. Real totals come from the server (Phase 3).
+- Kitchen collage crops `roti-plain-stack.jpg` tightly at square; swap if the client sends better photos.
+- Any image from data must go through `imageSource()` (CLAUDE.md trap 11).
+- Delivery zones are display data; checkout must enforce `dhaka_only` against the chosen zone.
 
-## Next phase: 1A Home page (exact tasks)
+## Next phase: 1B Catalogue (exact tasks)
 
-1. Read `node_modules/next/dist/docs/` for anything new used (e.g. `generateMetadata`, `Suspense` with cacheComponents).
-2. `app/(store)/page.js`: replace the temporary page.
-3. Hero: asymmetric split, 7/12 real photo (`roti-spinach.jpg` or `bread-red-loaf-01.jpg`), 5/12 spec card from `getProducts({ featured: true, limit: 1 })`: BN/EN name, pack, price, storage, delivery area (placeholders where null), qty stepper (UI only), Add to cart, WhatsApp order link via `whatsappLink()`. No slogan banner.
-4. "ধরন অনুযায়ী কিনুন" photo tiles from `getCategories()` (category `image`, `PhotoComing` for null).
-5. Delivery and bake schedule card, notebook style, all `[PLACEHOLDER]`.
-6. Product grid with `ProductCard` from `getProducts()`.
-7. Combo block hidden when no data; kitchen story with real photos only; reviews section not rendered (no real reviews); FAQ teaser (storage, heating, delivery) with placeholder answers.
-8. Health wording line near product content as `[PLACEHOLDER: approved health wording]`.
-9. Responsive check at 375 / 768 / 1280, esbuild, lint/build on Windows, screenshots.
+1. Read `node_modules/next/dist/docs/` for: dynamic routes + `generateStaticParams`, `params` / `searchParams` as promises with cacheComponents (needs `<Suspense>`), `generateMetadata`, `notFound`.
+2. `/shop`: all products, filters in the URL (`?category=&storage=&q=`), search by BN/EN name. Filtering runs in `lib/data` (add args to `getProducts`, keep them plain for the cache key).
+3. `/category/[slug]`: `getCategoryBySlug` + products, `notFound()` for unknown slug, `generateStaticParams` from categories.
+4. `/product/[slug]`: gallery (images[]), pack selector (reuse `HeroBuyBox` logic, extract a shared `BuyBox`), specs (weight, storage, shelf life, made to order), ingredients + allergens, heating instructions, delivery scope notice, health note, related products from the same category.
+5. Cart: drawer (opens after add) and `/cart` page. Lines resolve product + variant through a server action or route handler that reads `lib/data` (prices never from localStorage). Subtotal only, delivery calculated at checkout. Update qty / remove in `lib/cart/store.js`.
+6. Header search submits to `/shop?q=`. Active category link state.
+7. esbuild, lint/build on Windows, screenshots 375 / 768 / 1280.
 
 ## Commands
 
 ```bash
 # Windows
-npm run dev        # http://localhost:3000/styleguide
+npm run dev        # http://localhost:3000  (styleguide: /styleguide)
 npm run lint
 npm run build
 
-# device shell (syntax check)
+# device shell
 mkdir -p ~/.tools && cd ~/.tools && npm i esbuild
 ~/.tools/node_modules/.bin/esbuild --loader:.js=jsx --jsx=automatic --log-level=error <file> > /dev/null
+git config user.name   # set in repo .git/config (sifatbro786); plain git commit works
 ```
 
-## Needed from the client (top items)
+## Needed from the client (when reachable)
 
-Primary phone (01348-319618 vs 01355-236629), prices + pack sizes, storage / shelf life,
-delivery areas + charges + cutoff, payment methods, original logo file, which red bread/roti
-is which, approved sweets name and health wording. Full list: `docs/CONTENT-NEEDED.md`.
+Confirm everything under "Estimated" in `docs/CONTENT-NEEDED.md` (prices, packs, storage,
+delivery charges and cutoff, recipes / allergens, sweets name, health note), plus nutrition
+values if they have them, real reviews, watermark-free photos, domain.

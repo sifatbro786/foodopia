@@ -55,13 +55,13 @@ Photo per mock product (`lib/mock/products.js`). "tile" = the designed "ছব�
 
 | Product | Image now | Confidence |
 |---|---|---|
-| Beetroot bread | `bread-red-loaf-01.jpg` (real) | guess, confirm |
-| Beetroot flatbread | `roti-red-stack.jpg` (real) | guess, confirm |
+| Beetroot bread | `bread-red-loaf-01.jpg` (real) | decided by look (pinker loaf) |
+| Beetroot flatbread | `roti-red-stack.jpg` (real) | decided by look |
 | Spinach bread | `bread-spinach-ai.jpg` (ai) | matches |
 | Spinach flatbread | `roti-spinach.jpg` (real) | matches |
 | Oats bread | `bread-oats-ai.jpg` (ai) | matches |
 | Oats flatbread | tile | no photo |
-| Red whole wheat bread | `bread-red-loaf-02.jpg` (real) | guess, confirm |
+| Red whole wheat bread | `bread-red-loaf-02.jpg` (real) | decided by look (darker loaf) |
 | Red whole wheat flatbread | tile | no photo |
 | Classic whole wheat bread | `bread-whole-wheat-ai.jpg` (ai) | matches |
 | Classic whole wheat flatbread | `roti-whole-wheat-ai.jpg` (ai) | matches. `roti-plain-stack.jpg` may also be this, confirm |
@@ -74,11 +74,17 @@ Photo per mock product (`lib/mock/products.js`). "tile" = the designed "ছব�
 
 ## Unsplash (hotlinked, `images.unsplash.com` allowed in `next.config.mjs`)
 
-URLs are stored without query params; components add `?w=&q=&auto=format` through `next/image`.
+URLs are stored without query params. `lib/images.js imageSource()` adds `?w=&q=75&auto=format&fit=crop` and marks them `unoptimized` (the Next optimizer timed out fetching Unsplash, DECISIONS D14).
 
 | Used for | URL | Photographer | Photo page |
 |---|---|---|---|
 | Honey & nuts product placeholder | `https://images.unsplash.com/photo-1548365329-c628c7005461` | Christina Branco (@starvingartistfoodphotography) | https://unsplash.com/photos/G_xYDS6UuXo |
 | Styleguide imagery sample (ingredient shot) | `https://images.unsplash.com/photo-1543158181-1274e5362710` | Maksim Shutov (@maksimshutov) | https://unsplash.com/photos/pUa1On18Jno |
 
-Both are under the free Unsplash License (not Unsplash+). Photo IDs were read from the photo pages; confirm they render on the styleguide during the visual check.
+Both are under the free Unsplash License (not Unsplash+). Both verified rendering in the browser (Phase 1A).
+
+## Homepage usage (Phase 1A)
+
+- Hero: `roti-spinach.jpg` (real).
+- Kitchen story: `bread-mixed-sliced.jpg`, `roti-plain-stack.jpg`, `oat-cookies-01.jpg` (all real).
+- Category tiles: category `image` fields in `lib/mock/categories.js`.

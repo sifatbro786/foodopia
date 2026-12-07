@@ -64,3 +64,33 @@ The Linux shell has no git identity; commits use the author of the initial commi
 **D11. No year in the footer copyright.**
 `new Date()` in a Server Component breaks prerender under `cacheComponents`, and a cached year
 goes stale. The footer shows "© Foodopia" without a year.
+
+## Phase 1A (2026-12-07)
+
+**D12. Industry-standard estimates replace placeholders (Sifat's call, client unreachable).**
+Prices, packs, storage, shelf life, delivery scope, ingredients, delivery zones and charges,
+cutoff and copy are estimates from Dhaka benchmarks, all listed in `CONTENT-NEEDED.md` to confirm
+in Phase 2. Still never estimated: nutrition values, diet tags, reviews, ratings, certifications.
+`<Placeholder>` stays in the codebase for anything that is null.
+
+**D13. Perishables are Dhaka city only.** Frozen roti, bread, kebab and sweets cannot hold
+temperature through a courier, so `deliveryScope: "dhaka_only"`. Cookies and honey & nuts are
+nationwide. Checkout (Phase 1C / 3) must block a Dhaka-only item from going outside Dhaka.
+
+**D14. Unsplash images bypass the Next optimizer.** `lib/images.js imageSource()` returns
+`unoptimized` + Unsplash CDN params (`w`, `q`, `auto=format`). The optimizer's server-side fetch
+to images.unsplash.com timed out (504 after about 7 s) on the dev machine, and Unsplash resizes
+on its own CDN anyway. Every `<Image>` whose src may be remote goes through `imageSource()`.
+
+**D15. Cart add lands in Phase 1A (small, keyed by variant id).** `addToCart({ productId,
+variantId, qty })` in `lib/cart/store.js`, max 20 per line, no price stored. Hero buy box and
+product cards use it so the header count works in review. Drawer, update and remove stay Phase 1B.
+
+**D16. Hero product is a constant for now.** `HERO_PRODUCT_SLUG = "spinach-flatbread"` in
+`app/(store)/page.js` (real photo, signature item). Becomes a homepage setting in Phase 6.
+
+**D17. Sweets renamed "ঘরে তৈরি ডায়েট মিষ্টি / Homemade Diet Sweets".** "Diet" is the common
+shop term and makes no disease claim; the poster name stays off the site.
+
+**D18. Health note is a fixed disclaimer in `site.js` (`healthNote`)**, shown in the footer and
+under the homepage grid. No treat / cure / control wording anywhere.

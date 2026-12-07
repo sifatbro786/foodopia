@@ -38,18 +38,20 @@ app/
   layout.js              root: <html lang="bn">, globals.css, metadata
   globals.css            Tailwind 4 @theme tokens, paper texture, gingham, stitch
   (store)/layout.js      store fonts wrapper + TopBar, SiteHeader, SiteFooter, MobileCartBar
-  (store)/page.js        temporary until Phase 1A
+  (store)/page.js        homepage (Phase 1A)
   (store)/styleguide/    design review page (noindex)
 components/
-  store/                 storefront pieces (shell, ProductCard)
+  store/                 storefront pieces (shell, ProductCard, AddToCartButton)
+  store/home/            homepage sections
   ui/                    primitives (Button, Sticker, Field, Placeholder, Icons, Container)
 lib/
   config/site.js         store identity: name, phones, address, socials, delivery copy
   data/                  async READ functions ("use cache"); the only door to data
   mock/                  mock docs shaped like future Mongo documents
   fonts/store.js         next/font definitions for the storefront
-  cart/store.js          tiny client cart store (count only in Phase 0)
-  format.js              money / phone helpers
+  cart/store.js          guest cart store: useCartCount, addToCart (variant-keyed)
+  format.js              money, weight, clock helpers (Bangla digits)
+  images.js              imageSource(): next/image props for local or Unsplash URLs
 design-src/              source files not served (logo auto-trace)
 docs/                    HANDOVER, PHASES, DECISIONS, ASSETS, CONTENT-NEEDED
 ```
@@ -120,3 +122,12 @@ Header and footer link to `/shop`, `/category/[slug]`, `/cart`, `/policies/*`, `
 ### 10. Fixed mobile cart bar
 The bottom padding that keeps the fixed bar off the footer is on the `(store)` wrapper
 (`pb-20 md:pb-0`), not on `<main>`. Moving it to `<main>` hides the footer's last line.
+
+### 11. Remote images go through `imageSource()`
+`lib/images.js`. Unsplash URLs must be `unoptimized` with CDN params; the Next optimizer timed
+out fetching them (504). Local paths are untouched. Use it for every image field from data.
+
+### 12. Catalogue values are estimates
+Prices, packs, storage, delivery charges and copy are industry estimates (DECISIONS D12). Do not
+treat them as client facts; `docs/CONTENT-NEEDED.md` lists what to confirm. Nutrition and diet
+tags are never estimated.

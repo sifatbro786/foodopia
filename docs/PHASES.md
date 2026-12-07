@@ -17,27 +17,30 @@ One chat per phase. Each phase ends with a `docs/HANDOVER.md` update and a
 - [x] Store shell: top bar, header (logo, search, categories, cart count), footer, mobile sticky cart bar
 - [x] `/styleguide` (colours, type, buttons, product card, stickers, form input)
 - [x] `npm run lint` + `npm run build` pass on Windows, desktop + mobile screenshots checked
-- [ ] **Sifat approves the look** (gate for Phase 1A)
+- [x] **Sifat approves the look** (gate for Phase 1A, 2026-12-07)
 
 ## Phase 1A: Home page (gate: Sifat review)
 
-- [ ] Asymmetric hero: real product photo (7/12) + spec card (5/12) with qty, Add to cart, WhatsApp order
-- [ ] "ধরন অনুযায়ী কিনুন" category photo tiles
-- [ ] Delivery and bake schedule notebook card (placeholders)
-- [ ] Product grid from `getProducts()`
-- [ ] Combo / weekly pack block (placeholder, hidden if no data)
-- [ ] Kitchen story block (real photos only)
-- [ ] Reviews section hidden until real reviews exist
-- [ ] FAQ teaser
-- [ ] Responsive pass
+- [x] Estimated content in place of placeholders (DECISIONS D12, CONTENT-NEEDED.md)
+- [x] Asymmetric hero: real product photo (7/12) + buy box (5/12) with pack, qty, Add to cart, WhatsApp order
+- [x] "ধরন অনুযায়ী কিনুন" category photo tiles with counts
+- [x] Delivery notebook card: cutoff, days, window, zone charges, outside-Dhaka list, payments, pickup
+- [x] Product grid from `getProducts()`, health note under it
+- [x] Combo / weekly pack block: hidden (no real combos)
+- [x] Kitchen story block with the client's real photos only
+- [x] Reviews section not rendered (no real reviews)
+- [x] FAQ teaser (native details) built from delivery data
+- [x] Responsive check at 1280 and 375, add-to-cart tested
+- [ ] `npm run lint` + `npm run build` on Windows after Phase 1A
+- [ ] **Sifat approves the homepage**
 
 ## Phase 1B: Catalogue (gate: Sifat review)
 
 - [ ] `/shop` with filters (category, storage, diet tag) in the URL
 - [ ] `/category/[slug]`
 - [ ] `/product/[slug]`: pack selector, specs, storage and heating, delivery scope notice, related
-- [ ] Cart store (guest localStorage, `foodopia.cart.v1`), cart drawer + `/cart` (subtotal only)
-- [ ] Wire `AddToCartButton`, header search to `/shop?q=`
+- [ ] Cart drawer + `/cart` (subtotal only), update / remove on the existing `foodopia.cart.v1` store
+- [ ] Header search wired to `/shop?q=`
 
 ## Phase 1C: Checkout & pages (gate: Sifat review)
 
