@@ -5,12 +5,15 @@ import CategoryRow from "@/components/store/home/CategoryRow";
 import ProductShelf from "@/components/store/home/ProductShelf";
 import HowWeMake from "@/components/store/home/HowWeMake";
 import SharedTable from "@/components/store/home/SharedTable";
+import Founders from "@/components/store/home/Founders";
+import Reviews from "@/components/store/home/Reviews";
 import DeliveryBand from "@/components/store/home/DeliveryBand";
 import HomeFaq from "@/components/store/home/HomeFaq";
 import OrderCta from "@/components/store/home/OrderCta";
 import { getCategories } from "@/lib/data/categories";
 import { getDeliveryInfo } from "@/lib/data/delivery";
 import { getProducts } from "@/lib/data/products";
+import { getReviews } from "@/lib/data/reviews";
 
 // Title and description come from the root layout (title.default).
 export const metadata = {
@@ -26,7 +29,7 @@ const LABEL_PRODUCT_SLUGS = ["spinach-flatbread", "beetroot-flatbread", "oat-coo
 
 export default async function HomePage() {
     // All cached ("use cache") reads, so the page still prerenders.
-    const [products, categories, delivery] = await Promise.all([getProducts(), getCategories(), getDeliveryInfo()]);
+    const [products, categories, delivery, reviews] = await Promise.all([getProducts(), getCategories(), getDeliveryInfo(), getReviews({ limit: 7 })]);
 
     const heroProducts = HERO_PRODUCT_SLUGS.map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
     const counts = {};
@@ -36,7 +39,8 @@ export default async function HomePage() {
     const labelProducts = LABEL_PRODUCT_SLUGS.map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
     const nationwide = products.filter((p) => p.deliveryScope === "nationwide");
 
-    // Sections intentionally absent until real data exists: combo / weekly packs, reviews.
+    // Combo / weekly packs stay absent until real ones exist. Reviews are samples on the review
+    // copy and drop out on the live site until real ones are added (D46).
     return (
         <>
             <HomeHero products={heroProducts} settings={delivery.settings} />
@@ -54,6 +58,10 @@ export default async function HomePage() {
             <SharedTable products={labelProducts} />
 
             <HowWeMake />
+
+            <Founders />
+
+            <Reviews reviews={reviews} />
 
             <DeliveryBand zones={delivery.zones} settings={delivery.settings} nationwideProducts={nationwide} />
 
