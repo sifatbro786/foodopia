@@ -207,7 +207,7 @@ export default function CheckoutView({ zones, cutoffTime }) {
                     <p className="mt-3 text-sm text-ink-soft">{PAYMENT_HELP[payment]}</p>
                     {zone?.advanceDeliveryCharge ? (
                         <p className="mt-2 rounded-xl bg-turmeric-tint px-3.5 py-2.5 text-sm">
-                            ঢাকার বাইরের অর্ডারে ডেলিভারি চার্জ <span className="num">{formatTaka(zone.charge)}</span> আগে বিকাশ বা নগদে {SITE.phone.display} নম্বরে পাঠাতে হবে।
+                            ঢাকার বাইরের অর্ডারে ডেলিভারি চার্জ <span className="num">{formatTaka(data?.payNow || zone.charge)}</span> আগে বিকাশ বা নগদে {SITE.phone.display} নম্বরে পাঠাতে হবে।
                         </p>
                     ) : null}
                     {showTrx ? (

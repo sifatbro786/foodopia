@@ -58,7 +58,8 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
 ### Delivery (`lib/mock/delivery.js`)
 
 - [x] Dhaka city: ৳100 up to 1 kg, then ৳15 per extra kg (client, 2026-12-08).
-- [ ] Dhaka suburbs (Savar, Keraniganj, Tongi, Gazipur, Narayanganj) ৳110 flat, 1 to 2 days: same rule as Dhaka city or different? Outside Dhaka 2 to 4 days (time still an estimate).
+- [x] +৳15 per extra kg above 1 kg in every zone (client, 2026-12-08).
+- [ ] Dhaka suburbs (Savar, Keraniganj, Tongi, Gazipur, Narayanganj) base ৳110 up to 1 kg is still an estimate, 1 to 2 days. Outside Dhaka 2 to 4 days (time still an estimate).
 - [ ] Pack weights (`weightGrams` per variant) now set the Dhaka delivery charge; they are estimates.
 - [x] Outside Dhaka charge: ৳250 by SA Paribahan, their current minimum rate (client, 2026-12-07).
 - [ ] Perishables (roti, bread, kebab, sweets) Dhaka city only. Suburbs get non-perishables only.
