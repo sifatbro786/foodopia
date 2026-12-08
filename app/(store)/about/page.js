@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import PageHeader from "@/components/store/PageHeader";
+import FounderProfiles from "@/components/store/about/FounderProfiles";
 import { buttonClasses } from "@/components/ui/Button";
 import { CookieIcon, FlourIcon, RotiIcon } from "@/components/ui/FoodIcons";
 import { SITE } from "@/lib/config/site";
@@ -43,7 +44,9 @@ export default function AboutPage() {
                     </div>
                 </div>
 
-                <ul className="mt-12 grid gap-4 md:grid-cols-3">
+                <FounderProfiles />
+
+                <ul className="mt-14 grid gap-4 md:grid-cols-3 md:mt-20">
                     {POINTS.map(({ Icon, title, text }) => (
                         <li key={title} className="flex gap-4 rounded-[22px] bg-wheat p-5 md:p-6">
                             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white">
