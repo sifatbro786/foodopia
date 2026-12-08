@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
-import { ChatIcon, MailIcon, PhoneIcon, PinIcon } from "@/components/ui/Icons";
+import { ChatIcon, FacebookIcon, InstagramIcon, MailIcon, MessengerIcon, PhoneIcon, PinIcon, YoutubeIcon } from "@/components/ui/Icons";
 import { FoodPattern } from "@/components/ui/FoodIcons";
 import { SITE, telLink, whatsappLink } from "@/lib/config/site";
 
@@ -20,6 +20,16 @@ const POLICY_LINKS = [
     { href: "/policies/privacy", label: "গোপনীয়তা নীতি" },
     { href: "/policies/terms", label: "শর্তাবলি" },
 ];
+
+// Order on screen. URLs come from SITE.socials; an empty one renders the icon without a link.
+const SOCIALS = [
+    { key: "facebook", label: "Facebook", Icon: FacebookIcon },
+    { key: "instagram", label: "Instagram", Icon: InstagramIcon },
+    { key: "youtube", label: "YouTube", Icon: YoutubeIcon },
+    { key: "messenger", label: "Messenger", Icon: MessengerIcon },
+];
+
+const SOCIAL_CLASSES = "flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white";
 
 function FooterHeading({ children }) {
     return <h2 className="mb-4 font-display text-subheading text-white">{children}</h2>;
@@ -72,14 +82,24 @@ export default function SiteFooter() {
                                 {SITE.email}
                             </a>
                         </li>
-                        <li className="flex gap-2 pt-2">
-                            <a href={SITE.socials.facebook} target="_blank" rel="noopener noreferrer" className="tap rounded-full bg-white/10 px-3.5 py-1.5 font-semibold text-white hover:bg-white/20">
-                                Facebook
-                            </a>
-                            <a href={SITE.socials.messenger} target="_blank" rel="noopener noreferrer" className="tap rounded-full bg-white/10 px-3.5 py-1.5 font-semibold text-white hover:bg-white/20">
-                                Messenger
-                            </a>
-                        </li>
+                    </ul>
+                    <ul className="mt-4 flex gap-2.5" aria-label="সোশ্যাল মিডিয়া">
+                        {SOCIALS.map(({ key, label, Icon }) => {
+                            const url = SITE.socials[key];
+                            return (
+                                <li key={key}>
+                                    {url ? (
+                                        <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${SITE.name}, ${label}`} title={label} className={`${SOCIAL_CLASSES} transition-colors hover:bg-turmeric hover:text-ink`}>
+                                            <Icon size={20} />
+                                        </a>
+                                    ) : (
+                                        <span title={label} className={SOCIAL_CLASSES}>
+                                            <Icon size={20} />
+                                        </span>
+                                    )}
+                                </li>
+                            );
+                        })}
                     </ul>
                 </div>
 

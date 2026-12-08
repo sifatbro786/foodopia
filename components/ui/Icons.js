@@ -98,3 +98,44 @@ export function ArrowRightIcon(props) {
         </Svg>
     );
 }
+
+// Social icons (footer). Simple marks drawn in the same 24 px box, not the official SVG files.
+export function FacebookIcon(props) {
+    return (
+        <Svg {...props}>
+            <path
+                fill="currentColor"
+                stroke="none"
+                d="M14.6 8h1.9V4.6c-.4-.1-1.5-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.5V11H7.5v3.6h2.1V21h3.7v-6.4h2.8l.5-3.6h-3.3V9.2c0-.7.4-1.2 1.3-1.2Z"
+            />
+        </Svg>
+    );
+}
+
+export function InstagramIcon(props) {
+    return (
+        <Svg {...props}>
+            <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+            <circle cx="12" cy="12" r="3.8" />
+            <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+        </Svg>
+    );
+}
+
+export function YoutubeIcon(props) {
+    return (
+        <Svg {...props}>
+            <rect x="2.5" y="5.5" width="19" height="13" rx="3.5" />
+            <path d="M10.2 9.3v5.4l4.6-2.7-4.6-2.7Z" fill="currentColor" />
+        </Svg>
+    );
+}
+
+export function MessengerIcon(props) {
+    return (
+        <Svg {...props}>
+            <path d="M12 3.5c-4.8 0-8.5 3.5-8.5 8 0 2.5 1.1 4.6 3 6.1v3l2.8-1.5c.9.3 1.8.4 2.7.4 4.8 0 8.5-3.5 8.5-8s-3.7-8-8.5-8Z" />
+            <path d="m7.8 13.6 2.9-3.1 2.1 1.8 3.4-2.4-2.9 3.1-2.1-1.8-3.4 2.4Z" fill="currentColor" />
+        </Svg>
+    );
+}
