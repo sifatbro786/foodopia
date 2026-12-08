@@ -12,7 +12,8 @@ import { buildFaq } from "@/lib/content/faq";
 import { getDeliveryInfo } from "@/lib/data/delivery";
 import { getOfferBySlug, getOfferSlugs } from "@/lib/data/offers";
 import { getProductBySlug } from "@/lib/data/products";
-import { formatClockBn, formatTaka, storageLabel } from "@/lib/format";
+import { chargeLabel } from "@/lib/checkout/delivery";
+import { formatClockBn, storageLabel } from "@/lib/format";
 import { localImage, openGraph } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -87,7 +88,7 @@ async function OfferContent({ params }) {
                                 <span className="num">{formatClockBn(delivery.settings.cutoffTime)}</span>র মধ্যে অর্ডারে পরদিন ঢাকায় ডেলিভারি
                                 {city ? (
                                     <>
-                                        , চার্জ <span className="num">{formatTaka(city.charge)}</span>
+                                        , চার্জ <span className="num">{chargeLabel(city)}</span>
                                     </>
                                 ) : null}
                                 ।

@@ -3,6 +3,7 @@ import Container from "@/components/ui/Container";
 import Tag from "@/components/ui/Tag";
 import { ScooterIcon } from "@/components/ui/FoodIcons";
 import { SITE } from "@/lib/config/site";
+import { chargeRuleBn } from "@/lib/checkout/delivery";
 import { formatClockBn, formatTaka } from "@/lib/format";
 
 // Delivery rules at a glance. Display only: the real charge is computed on the server at checkout.
@@ -40,9 +41,11 @@ export default function DeliveryBand({ zones, settings, nationwideProducts }) {
                                         <p className="font-display text-subheading">{z.name.bn}</p>
                                         <p className="text-caption text-ink-soft">{z.areasNote.bn}</p>
                                         <p className="mt-1 text-sm text-spinach">{z.etaText.bn}</p>
+                                        {chargeRuleBn(z) ? <p className="mt-1 text-caption text-ink-soft">{chargeRuleBn(z)}</p> : null}
                                     </div>
-                                    <p className="num text-right text-[1.75rem] leading-none text-crimson">
+                                    <p className="num shrink-0 text-right text-[1.75rem] leading-none text-crimson">
                                         {formatTaka(z.charge)}
+                                        {z.weightPricing ? <span className="block pt-1 font-body text-caption font-normal text-ink-soft">থেকে</span> : null}
                                     </p>
                                 </li>
                             ))}

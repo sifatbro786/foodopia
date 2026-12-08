@@ -17,6 +17,7 @@ export default async function CheckoutPage() {
         areasNote: z.areasNote,
         etaText: z.etaText,
         charge: z.charge,
+        weightPricing: z.weightPricing || null,
         advanceDeliveryCharge: Boolean(z.advanceDeliveryCharge),
     }));
 

@@ -12,7 +12,8 @@ import { clearCart, useCartLines } from "@/lib/cart/store";
 import { deliveryDateOptions, dhakaDayKey } from "@/lib/checkout/dates";
 import { needsTrxId, validateCheckout } from "@/lib/checkout/rules";
 import { SITE } from "@/lib/config/site";
-import { formatTaka } from "@/lib/format";
+import { chargeLabel, chargeRuleBn } from "@/lib/checkout/delivery";
+import { formatTaka, formatWeightBn } from "@/lib/format";
 import { imageSource } from "@/lib/images";
 
 // Preview-only order number (FDP-YYMMDD-XXXX, Dhaka date). Module scope on purpose: the React
@@ -159,7 +160,7 @@ export default function CheckoutView({ zones, cutoffTime }) {
                             value={zoneSlug}
                             onChange={(e) => setZoneSlug(e.target.value)}
                             error={errors.zoneSlug}
-                            options={[{ value: "", label: "এলাকা বাছুন" }, ...zones.map((z) => ({ value: z.slug, label: `${z.name.bn} (${formatTaka(z.charge)})` }))]}
+                            options={[{ value: "", label: "এলাকা বাছুন" }, ...zones.map((z) => ({ value: z.slug, label: `${z.name.bn} (${chargeLabel(z)})` }))]}
                         />
                         <TextField id="co-area" name="area" label="থানা / এলাকা" placeholder="যেমন: মিরপুর 10" required error={errors.area} />
                         <div className="sm:col-span-2">
@@ -252,6 +253,11 @@ export default function CheckoutView({ zones, cutoffTime }) {
                             <dt className="text-ink-soft">ডেলিভারি চার্জ</dt>
                             <dd className="num">{data.deliveryCharge === null ? <span className="font-normal text-ink-soft">এলাকা বাছুন</span> : formatTaka(data.deliveryCharge)}</dd>
                         </div>
+                        {zone?.weightPricing && data.shipWeightGrams ? (
+                            <p className="text-caption text-ink-soft">
+                                মোট ওজন প্রায় <span className="num">{formatWeightBn(data.shipWeightGrams)}</span>। {chargeRuleBn(zone)}।
+                            </p>
+                        ) : null}
                         <div className="flex items-baseline justify-between border-t border-line pt-3">
                             <dt className="font-semibold">মোট</dt>
                             {/* Polite live region: screen reader users hear the new total after picking an area. */}

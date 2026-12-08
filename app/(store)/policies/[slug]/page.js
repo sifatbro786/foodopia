@@ -6,7 +6,7 @@ import PageHeader from "@/components/store/PageHeader";
 import PageSkeleton from "@/components/store/PageSkeleton";
 import { POLICIES, POLICY_SLUGS } from "@/lib/content/policies";
 import { getDeliveryInfo } from "@/lib/data/delivery";
-import { formatTaka } from "@/lib/format";
+import { chargeLabel, chargeRuleBn } from "@/lib/checkout/delivery";
 
 export function generateStaticParams() {
     return POLICY_SLUGS.map((slug) => ({ slug }));
@@ -67,8 +67,9 @@ async function PolicyContent({ params }) {
                                                 <span className="block text-caption text-ink-soft">
                                                     {z.areasNote.bn} · {z.etaText.bn}
                                                 </span>
+                                                {chargeRuleBn(z) ? <span className="block text-caption text-ink-soft">{chargeRuleBn(z)}</span> : null}
                                             </span>
-                                            <span className="num text-crimson">{formatTaka(z.charge)}</span>
+                                            <span className="num shrink-0 text-crimson">{chargeLabel(z)}</span>
                                         </li>
                                     ))}
                                 </ul>

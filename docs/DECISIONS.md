@@ -251,3 +251,14 @@ table and the advance payment line all read the zone, so no copy elsewhere chang
 (2 to 4 days) is still an estimate. Heavier parcels may cost more than the minimum; not modelled
 until the client gives the weight slabs (Phase 3 DeliveryZone can get `slabs`).
 
+**D44. Weight-based delivery charge for Dhaka city (client, 2026-12-08).** ৳100 up to 1 kg, then
+৳15 for every started kilogram above it (1.2 kg = ৳115, 2.4 kg = ৳130). Zone field
+`weightPricing: { baseGrams, perExtraKg }`; `charge` stays the base. `lib/checkout/delivery.js`
+(pure) has `deliveryChargeFor(zone, grams)` for the server and `chargeLabel` / `chargeRuleBn` for
+display. `resolveCartLines` now returns `unitWeightGrams` per line and cart `weightGrams`;
+`previewCheckout` charges on the weight of lines that will ship (blocked lines excluded) and returns
+`shipWeightGrams`. Checkout shows the weight and the rule under the charge; select, delivery band,
+policy table, FAQ and offer page show "৳100 থেকে" plus the rule. Started-kg rounding is the usual
+courier rule; confirm with the client. Suburbs (৳110 flat) and outside Dhaka (৳250 flat) unchanged.
+Phase 3: `DeliveryZone.weightPricing` in the schema, admin edits it in Phase 6.
+
