@@ -91,3 +91,10 @@ Both are under the free Unsplash License (not Unsplash+). Both verified renderin
 - Hero grid: `roti-spinach.jpg` (real), `bread-red-loaf-01.jpg` (real), `oat-cookies-01.jpg` (real), `kebab-egg-ai.jpg` (ai).
 - How we make it: `bread-mixed-sliced.jpg`, `roti-red-stack.jpg`, `oat-cookies-01.jpg` (all real).
 - All icons and background patterns are hand-written SVG in `components/ui/FoodIcons.js` (no third-party assets).
+
+## Team (owners)
+
+| File | Source | Notes |
+|---|---|---|
+| `public/images/team/ayman.jpg` | client (`public/Ayman.jpeg`, 2026-12-08) | 960x1200, 4:5 crop of the original, chef's uniform in a kitchen. Original kept in `design-src/team/ayman-original.jpeg`. |
+| `public/images/team/numana.jpg` | client (`public/Numana Koel.jpeg`, 2026-12-08) | 688x860 crop. The original shows her employer's medical form on the desk; the crop stops above its printed name. Original in `design-src/team/numana-original.jpeg`. Ask for a higher resolution portrait. |

@@ -77,6 +77,9 @@ One chat per phase. Each phase ends with a `docs/HANDOVER.md` update and a
 ## Phase 2: Client revisions (gate: client sign-off)
 
 - [ ] Client feedback changes
+- [x] Owners section on home + full bios on about, client's photos and text (D45)
+- [x] Home reviews section with sample reviews, hidden on the live site (D46)
+- [x] Footer social icons: Facebook, Instagram, YouTube, Messenger (D47)
 - [ ] Real content swapped in (prices, packs, photos, copy)
 
 ## Phase 3: Backend core (gate: pricing / delivery tests pass)

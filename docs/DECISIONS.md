@@ -262,3 +262,27 @@ policy table, FAQ and offer page show "৳100 থেকে" plus the rule. Start
 courier rule; confirm with the client. Update same day: the client says +৳15 per extra kg applies to every zone, so suburbs (base ৳150, client confirmed) and outside Dhaka (base ৳250) have `weightPricing` too. Outside Dhaka advance payment = the weight-based charge.
 Phase 3: `DeliveryZone.weightPricing` in the schema, admin edits it in Phase 6.
 
+**D45. Owners on home and about (client bios, 2026-12-08).** `lib/content/founders.js` holds both
+owners (Ayman, chef; Numana, doctor) with their bios split into paragraphs but not rewritten: it is
+their voice, so the store copy rules (banned phrasings like "not just X, but Y") do not apply inside
+a bio. Home `Founders` section after "how we make it": intro + two equal cards, second one dropped
+lower on desktop; pledge lines in the hand font. About `FounderProfiles` (`/about#founders`): photo
+sticky beside the full bio, sides swapped for the second owner. Their English tagline is
+`SITE.motto.en` ("Where Taste Meets Health"), shown without the dash. A doctor on a food site must
+not become a product endorsement: no "doctor approved", no treat / control claims; the health
+note stays on both pages. Titles ("শেফ ও প্রতিষ্ঠাতা", "চিকিৎসক ও সহ-উদ্যোক্তা") are ours; confirm.
+
+**D46. Sample reviews on the review copy only.** Sifat asked for dummy reviews on the home page
+until the client adds their real ones (they have many on Facebook). `lib/mock/reviews.js` is
+shaped like the Phase 3 Review model (product id, name, area, rating, body, images, source,
+isSample, isApproved, isFeatured). Every sample has `isSample: true` and **no rating** (an invented
+star score is a fake rating). `getReviews()` drops samples when `SITE_INDEXABLE=true`, so they
+cannot reach the live site; the section renders nothing when the list is empty, and shows a small
+"নমুনা রিভিউ" line while samples are present. Sample copy is about taste, packing and delivery,
+never health effects. Real reviews with photos come in through admin moderation (Phase 6); the
+Phase 3 query must keep the isSample filter.
+
+**D47. Social icons in the footer.** Facebook, Instagram, YouTube, Messenger as 44 px round icon
+buttons (simple marks in `components/ui/Icons.js`, not official SVG files). URLs live in
+`SITE.socials`; an empty URL (Instagram, YouTube for now) renders the icon without a link instead
+of a dead `#` link.

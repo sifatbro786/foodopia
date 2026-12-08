@@ -5,6 +5,16 @@
 **Gate:** lint + build on Windows after the last 1D commits, then the **client approves the
 design**. Client feedback goes to Phase 2 (new chat).
 
+## Phase 2 progress (2026-12-09)
+
+- Owners: home `Founders` (after HowWeMake), about `FounderProfiles` at `/about#founders`,
+  data `lib/content/founders.js`, photos `public/images/team/` (D45).
+- Reviews: home `Reviews` (crimson-tint block) from `getReviews()` in `lib/data/reviews.js`;
+  6 **sample** reviews in `lib/mock/reviews.js`, dropped when `SITE_INDEXABLE=true` (D46).
+- Footer social icons (D47). Instagram / YouTube URLs empty in `lib/config/site.js` until given.
+- Checked in the built-in browser at 1024 and 375: no overflow, no console errors.
+  `npm run lint` + `npm run build` not run yet for these commits.
+
 ## Where things are
 
 - Phases 0 to 1C built; 0, 1A, 1B approved by Sifat; 1C taken as approved when 1D started.

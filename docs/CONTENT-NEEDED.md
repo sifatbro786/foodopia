@@ -96,11 +96,18 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
       doctor's list. Client OK?
 - [ ] Domain name (needed for `NEXT_PUBLIC_SITE_URL`, canonicals and sitemap before launch).
 
+### Phase 2 (owners, reviews, socials)
+
+- [ ] Owner titles on the site: Ayman "শেফ ও প্রতিষ্ঠাতা", Numana "চিকিৎসক ও সহ-উদ্যোক্তা". English spellings "Ayman", "Numana" (file said "Numana Koel": full name wanted?).
+- [ ] Numana: OK to show her photo at the chamber? A sharper portrait would help (current crop is 688 px wide).
+- [ ] Real reviews: customer name (or first name only), area, product, text, photo, and the customer's OK to publish. Samples in `lib/mock/reviews.js` disappear on the live site.
+- [ ] Instagram and YouTube page URLs (`SITE.socials`; icons show without a link until then).
+
 ## Still unknown (not estimated on purpose)
 
 - Nutrition values. Never estimated: a wrong number on a food for diabetics is a real risk.
 - Diet tags (diabetic friendly, low carb, high protein, gluten free). Claims need proof.
-- Reviews, ratings, customer counts, certifications, BFSA / trade licence number.
+- Ratings, customer counts, certifications, BFSA / trade licence number. (Reviews: samples only, see Phase 2.)
 - Real combo / weekly packs (section hidden until they exist).
 - Domain name.
 - Coffee (Bancoff) and "Diet Food Wraps": left out of the catalogue.
