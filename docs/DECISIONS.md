@@ -259,6 +259,6 @@ display. `resolveCartLines` now returns `unitWeightGrams` per line and cart `wei
 `previewCheckout` charges on the weight of lines that will ship (blocked lines excluded) and returns
 `shipWeightGrams`. Checkout shows the weight and the rule under the charge; select, delivery band,
 policy table, FAQ and offer page show "৳100 থেকে" plus the rule. Started-kg rounding is the usual
-courier rule; confirm with the client. Update same day: the client says +৳15 per extra kg applies to every zone, so suburbs (base ৳110, estimate) and outside Dhaka (base ৳250) have `weightPricing` too. Outside Dhaka advance payment = the weight-based charge.
+courier rule; confirm with the client. Update same day: the client says +৳15 per extra kg applies to every zone, so suburbs (base ৳150, client confirmed) and outside Dhaka (base ৳250) have `weightPricing` too. Outside Dhaka advance payment = the weight-based charge.
 Phase 3: `DeliveryZone.weightPricing` in the schema, admin edits it in Phase 6.
 
