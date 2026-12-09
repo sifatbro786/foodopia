@@ -1,5 +1,6 @@
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/store/SectionHeading";
+import MenuBoard from "@/components/store/MenuBoard";
 import HomeHero from "@/components/store/home/HomeHero";
 import CategoryRow from "@/components/store/home/CategoryRow";
 import ProductShelf from "@/components/store/home/ProductShelf";
@@ -53,6 +54,9 @@ export default async function HomePage() {
                     <ProductShelf products={products} categories={categories} />
                 </Container>
             </section>
+
+            {/* The client's printed menu, prices from the same catalogue (D49). */}
+            <MenuBoard products={products} />
 
             {/* Health note moved into this section: it sits where the health topic is. */}
             <SharedTable products={labelProducts} />

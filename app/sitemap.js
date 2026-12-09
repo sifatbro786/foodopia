@@ -15,6 +15,7 @@ export default async function sitemap() {
     const paths = [
         "/",
         "/shop",
+        "/menu",
         ...categories.map((s) => `/category/${s}`),
         ...products.map((s) => `/product/${s}`),
         "/about",

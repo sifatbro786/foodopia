@@ -8,6 +8,7 @@ import { SITE, telLink, whatsappLink } from "@/lib/config/site";
 // Policy and info routes are built in Phase 1C; links 404 until then.
 const SHOP_LINKS = [
     { href: "/shop", label: "সব খাবার" },
+    { href: "/menu", label: "মেনু ও দাম" },
     { href: "/track", label: "অর্ডার ট্র্যাক করুন" },
     { href: "/about", label: "আমাদের কথা" },
     { href: "/faq", label: "সাধারণ প্রশ্ন" },

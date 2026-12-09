@@ -13,7 +13,7 @@ export default function CategoryRow({ categories, counts }) {
                 <h2 id="home-categories" className="sr-only">
                     ধরন অনুযায়ী কিনুন
                 </h2>
-                <ul className="grid grid-cols-3 gap-2.5 sm:gap-4 lg:grid-cols-6">
+                <ul className="grid grid-cols-3 gap-2.5 sm:gap-4 lg:grid-cols-7">
                     {categories.map((c, i) => (
                         <li key={c._id}>
                             <Link
