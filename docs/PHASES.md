@@ -81,6 +81,7 @@ One chat per phase. Each phase ends with a `docs/HANDOVER.md` update and a
 - [x] Home reviews section with sample reviews, hidden on the live site (D46)
 - [x] Footer social icons: Facebook, Instagram, YouTube, Messenger (D47)
 - [x] Menu prices and packs, flour options, chicken momo, red rice roti hidden (D48)
+- [x] Menu board on home (`#menu`) and `/menu` (D49)
 - [ ] Real content swapped in (photos, copy, weights)
 
 ## Phase 3: Backend core (gate: pricing / delivery tests pass)

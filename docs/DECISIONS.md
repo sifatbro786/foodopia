@@ -302,3 +302,15 @@ values), "Diabetic-Friendly / ডায়াবেটিক-বান্ধব"
 Pack weights for rotis (~60 g each), loaves (400 g) and momo (~30 g each) are still estimates and
 set the delivery charge. Cart key bumped to `foodopia.cart.v2`: variant ids were re-used for new
 packs, so an old cart line could silently become another flour.
+
+**D49. Menu board (client asked for the printed menu on the site, 2026-12-09).** `MenuBoard`
+renders the menu image's structure, not the image: numbered groups (01 to 11), one table per
+vegetable with a row per flour and roti / bread prices side by side, a table for momo wrappers,
+then single items with dotted leaders. Grouping and order live in `lib/content/menu.js`
+(`buildMenu`); names, packs and prices come from `getProducts()`, so the board, product pages and
+checkout cannot disagree, and admin price edits (Phase 6) update it. Real `<table>`s with row and
+column headers for screen readers. Every price links to its product page (pack choice and cart live
+there). On the home page after the product shelf (`#menu`), and on its own page `/menu` (h1,
+canonical, in the sitemap, footer link) so the shop can send one link on WhatsApp. The menu image
+itself is not used: it repeats claims we keep off (D48) and its text is not readable or searchable.
+Category row is now 7 across on desktop (momo added).
