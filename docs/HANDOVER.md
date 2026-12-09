@@ -15,7 +15,7 @@ design**. Client feedback goes to Phase 2 (new chat).
   category, no photo), red rice roti hidden, cart key v2. Checked in the browser (1024, 375).
 - Menu board (D49): home `#menu` after the product shelf, `/menu` page, footer link, sitemap.
 - Client answers applied (D50): weights, oat flour, shelf life, sweeteners, cutoff 9 PM, 24 h orders,
-  video-call returns. Unanswered items listed in CONTENT-NEEDED. Browser check pending (dev server was off).
+  video-call returns. Unanswered items listed in CONTENT-NEEDED. Checked in the browser.
 - Footer social icons (D47). Instagram / YouTube URLs empty in `lib/config/site.js` until given.
 - Checked in the built-in browser at 1024 and 375: no overflow, no console errors.
   `npm run lint` + `npm run build` not run yet for these commits.

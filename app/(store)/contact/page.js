@@ -27,7 +27,7 @@ function Card({ Icon, title, children }) {
 export default function ContactPage() {
     return (
         <>
-            <PageHeader title="যোগাযোগ" intro={`অর্ডার, প্রশ্ন বা অভিযোগ: ${SITE.hours.bn}।`} crumbs={[{ href: "/", label: "হোম" }, { label: "যোগাযোগ" }]} />
+            <PageHeader title="যোগাযোগ" intro={`অর্ডার, প্রশ্ন বা অভিযোগ ফোন বা WhatsApp-এ জানান। ${SITE.hours.bn}।`} crumbs={[{ href: "/", label: "হোম" }, { label: "যোগাযোগ" }]} />
             <Container className="py-8 md:py-12">
                 <div className="grid gap-4 md:grid-cols-2">
                     <Card Icon={PhoneIcon} title="ফোন">
