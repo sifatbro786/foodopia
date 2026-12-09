@@ -7,7 +7,7 @@ import ShopResults from "@/components/store/shop/ShopResults";
 export const metadata = {
     alternates: { canonical: "/shop" },
     title: "সব খাবার",
-    description: "বিটরুট, পালংশাক, ওটস, লাল আটা আর লাল চালের রুটি ও পাউরুটি, কুকিজ, কাবাব, মিষ্টি আর মধু ও বাদাম।",
+    description: "বিটরুট, পালংশাক, ওটস আর লাল আটার রুটি ও পাউরুটি, চিকেন মোমো, কুকিজ, কাবাব, মিষ্টি আর মধু ও বাদাম।",
 };
 
 // Not async: the heading is part of the static shell; filters stream in behind Suspense

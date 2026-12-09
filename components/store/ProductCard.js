@@ -15,6 +15,9 @@ export default function ProductCard({ product, sizes = "(min-width: 1280px) 280p
     const image = getPrimaryImage(product);
     const variant = getDefaultVariant(product);
     const multiplePacks = product.variants.length > 1;
+    // "5 পিস · 3 রকম আটা": the pack, then how many options the product page offers.
+    const optionCount = product.optionName ? product.variants.filter((v) => v.option).length : 0;
+    const packText = (variant?.pack || variant?.label)?.bn;
     const price = formatTaka(variant?.price);
     const storage = storageLabel(product.storage);
 
@@ -47,7 +50,8 @@ export default function ProductCard({ product, sizes = "(min-width: 1280px) 280p
                 </h3>
                 <p className="text-caption text-ink-soft">{product.name.en}</p>
                 <p className="mt-1.5 text-caption text-ink-soft">
-                    {variant?.label ? variant.label.bn : <Placeholder>প্যাক সাইজ</Placeholder>}
+                    {packText ? packText : <Placeholder>প্যাক সাইজ</Placeholder>}
+                    {optionCount > 1 ? ` · ${optionCount} রকম ${product.optionName.bn}` : ""}
                     {product.deliveryScope === "dhaka_only" ? " · শুধু ঢাকা" : product.deliveryScope === "nationwide" ? " · সারা দেশে" : ""}
                 </p>
 

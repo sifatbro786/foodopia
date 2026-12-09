@@ -49,7 +49,7 @@ export default function HomeHero({ products, settings }) {
                             , মিরপুরের রান্নাঘর থেকে
                         </h1>
                         <p className="mt-5 max-w-xl text-[1.0625rem] text-cream/85">
-                            বিটরুট, পালংশাক, ওটস, লাল আটা আর লাল চালের রুটি ও পাউরুটি। সাথে ওটস কুকিজ, কাবাব, মিষ্টি আর মধু ও বাদাম।
+                            বিটরুট, পালংশাক, ওটস আর লাল আটার রুটি ও পাউরুটি। সাথে চিকেন মোমো, ওটস কুকিজ, কাবাব, মিষ্টি আর মধু ও বাদাম।
                         </p>
                         <div className="mt-7 flex flex-wrap gap-3">
                             <Link href="#products" className={buttonClasses({ variant: "accent", size: "lg" })}>

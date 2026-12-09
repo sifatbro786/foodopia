@@ -106,6 +106,19 @@ export function HoneyIcon(props) {
     );
 }
 
+export function MomoIcon(props) {
+    return (
+        <Icon {...props}>
+            <ellipse cx="24" cy="39" rx="20" ry="4" fill="#1E5631" />
+            <path d="M6 33c0-9.4 8-18 18-18s18 8.6 18 18c0 2.8-2.2 4.6-5 4.6H11c-2.8 0-5-1.8-5-4.6z" fill="#F6E7C8" />
+            <path d="M8.5 33.5c4.4 2.6 9.6 3.6 15.5 3.6s11.1-1 15.5-3.6" stroke="#E2CB9C" strokeWidth="2" strokeLinecap="round" fill="none" />
+            <path d="M24 15v9M18.5 17.5c1.4 3 3.2 5 5.5 6.5M29.5 17.5c-1.4 3-3.2 5-5.5 6.5M14 22c2.6 1.8 6 2.6 10 2M34 22c-2.6 1.8-6 2.6-10 2" stroke="#D8BB86" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+            <circle cx="24" cy="14.5" r="2.6" fill="#EAD3A2" />
+            <path d="M16 10c-1.6-1.8 1.6-3 0-6M32 10c-1.6-1.8 1.6-3 0-6" stroke="#C9B89A" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+        </Icon>
+    );
+}
+
 export function FlourIcon(props) {
     return (
         <Icon {...props}>
@@ -185,6 +198,7 @@ export const CATEGORY_ICONS = {
     kebab: KebabIcon,
     sweets: SweetsIcon,
     honey: HoneyIcon,
+    momo: MomoIcon,
 };
 
 export function CategoryIcon({ name, ...props }) {

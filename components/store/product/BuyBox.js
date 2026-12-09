@@ -6,7 +6,7 @@ import { buttonClasses } from "@/components/ui/Button";
 import { ChatIcon, PlusIcon } from "@/components/ui/Icons";
 import { addToCart, MAX_QTY_PER_LINE } from "@/lib/cart/store";
 import { whatsappLink } from "@/lib/config/site";
-import { formatNumberBn, formatTaka, formatWeightBn } from "@/lib/format";
+import { formatNumberBn, formatPerPiece, formatTaka, formatWeightBn } from "@/lib/format";
 
 // Pack selector + quantity + add to cart. Prices are display only; the server prices the
 // cart (/api/cart/resolve) and the order (Phase 3).
@@ -17,16 +17,20 @@ export default function BuyBox({ product }) {
 
     const variant = packs.find((v) => v._id === variantId) || packs[0];
     const total = typeof variant?.price === "number" ? formatTaka(variant.price * qty) : null;
+    // Variants that differ by an option (flour, momo wrapper) show the option as the tile title
+    // and the pack as a caption; plain packs show the pack as the title.
+    const legend = product.optionName ? `${product.optionName.bn} বাছুন` : "প্যাক বাছুন";
     const waMessage = `হ্যালো, আমি ${product.name.bn} (${variant?.label?.bn || ""}) ${formatNumberBn(qty)}টি প্যাক অর্ডার করতে চাই।`;
 
     return (
         <div className="rounded-[22px] bg-white p-5 ring-1 ring-line md:p-6">
             {packs.length > 1 ? (
                 <fieldset>
-                    <legend className="mb-2.5 text-sm font-semibold">প্যাক বাছুন</legend>
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <legend className="mb-2.5 text-sm font-semibold">{legend}</legend>
+                    <div className={`grid grid-cols-2 gap-2.5 ${packs.length === 3 ? "sm:grid-cols-3" : ""}`}>
                         {packs.map((p) => {
                             const on = p._id === variant?._id;
+                            const each = formatPerPiece(p.price, p.pcs);
                             return (
                                 <label
                                     key={p._id}
@@ -40,9 +44,12 @@ export default function BuyBox({ product }) {
                                         onChange={() => setVariantId(p._id)}
                                         className="sr-only"
                                     />
-                                    <span className="font-semibold">{p.label?.bn}</span>
+                                    <span className="font-semibold leading-snug">{(p.option || p.pack || p.label)?.bn}</span>
                                     <span className="num text-crimson">{formatTaka(p.price)}</span>
-                                    {p.weightGrams ? <span className="text-caption text-ink-soft">প্রায় {formatWeightBn(p.weightGrams)}</span> : null}
+                                    <span className="text-caption text-ink-soft">
+                                        {p.option ? p.pack?.bn : p.weightGrams ? `প্রায় ${formatWeightBn(p.weightGrams)}` : null}
+                                        {each ? <span className="block">প্রতি পিস {each}</span> : null}
+                                    </span>
                                 </label>
                             );
                         })}
@@ -52,6 +59,7 @@ export default function BuyBox({ product }) {
                 <p className="text-sm text-ink-soft">
                     প্যাক: <span className="font-semibold text-ink">{variant?.label?.bn}</span>
                     {variant?.weightGrams ? ` · প্রায় ${formatWeightBn(variant.weightGrams)}` : ""}
+                    {formatPerPiece(variant?.price, variant?.pcs) ? ` · প্রতি পিস ${formatPerPiece(variant.price, variant.pcs)}` : ""}
                 </p>
             )}
 
