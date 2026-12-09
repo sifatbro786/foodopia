@@ -13,7 +13,7 @@ import { SITE } from "@/lib/config/site";
 import { getDeliveryInfo } from "@/lib/data/delivery";
 import { localImage, openGraph } from "@/lib/seo";
 import { getProductBySlug, getProductSlugs, getProducts } from "@/lib/data/products";
-import { formatClockBn, formatNumberBn, storageLabel } from "@/lib/format";
+import { formatClockBn, formatShelfLifeBn, storageLabel } from "@/lib/format";
 
 // Known slugs are prerendered. Under cacheComponents `dynamicParams` does not exist:
 // other slugs render at request time and hit notFound() below.
@@ -116,7 +116,7 @@ async function ProductContent({ params }) {
                             <p className="flex items-center gap-2">
                                 {product.storage === "frozen" ? <SnowflakeIcon size={26} /> : null}
                                 <span>
-                                    {storage?.bn} অবস্থায় <span className="num">{formatNumberBn(product.shelfLifeDays)}</span> দিন ভালো থাকে।
+                                    {storage?.bn} অবস্থায় <span className="num">{formatShelfLifeBn(product.shelfLifeDays)}</span> ভালো থাকে।
                                 </span>
                             </p>
                         ) : null}
