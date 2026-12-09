@@ -314,3 +314,5 @@ there). On the home page after the product shelf (`#menu`), and on its own page 
 canonical, in the sitemap, footer link) so the shop can send one link on WhatsApp. The menu image
 itself is not used: it repeats claims we keep off (D48) and its text is not readable or searchable.
 Category row is now 7 across on desktop (momo added).
+Group marks are drawn ingredient icons (beetroot, spinach, oats, golden wheat, red wheat) in
+`FoodIcons` (`CATEGORY_ICONS` keys), not colour dots: Sifat asked for illustrations.

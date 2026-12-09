@@ -44,7 +44,7 @@ function PairGroup({ n, group }) {
     return (
         <div className="break-inside-avoid pb-10">
             <GroupTitle n={n} title={group.title}>
-                <span aria-hidden="true" className="h-4 w-4 shrink-0 rounded-full ring-2 ring-white" style={{ backgroundColor: group.swatch, boxShadow: "0 0 0 1px rgb(28 36 29 / 0.15)" }} />
+                <CategoryIcon name={group.icon} size={32} />
             </GroupTitle>
             <table className="mt-3 w-full text-sm">
                 <thead>
@@ -82,7 +82,7 @@ function OptionsGroup({ n, product }) {
     return (
         <div className="break-inside-avoid pb-10">
             <GroupTitle n={n} title={product.name}>
-                <CategoryIcon name={product.category?.icon} size={28} />
+                <CategoryIcon name={product.category?.icon} size={32} />
             </GroupTitle>
             <table className="mt-3 w-full text-sm">
                 <thead>

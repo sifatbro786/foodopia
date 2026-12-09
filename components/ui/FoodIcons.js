@@ -119,6 +119,92 @@ export function MomoIcon(props) {
     );
 }
 
+// Ingredient icons for the menu board (D49): the vegetable or grain each roti is made with.
+
+export function BeetrootIcon(props) {
+    return (
+        <Icon {...props}>
+            <path d="M22.5 20.5c-3.2-4.2-8-6.2-12.5-5.2 1.2 5.2 5.6 8.2 11 7.2z" fill="#3E7B3A" />
+            <path d="M25.5 20.5c2-5.2 6-9.2 11.5-9.4-.4 5.2-4.2 9.4-10 10.4z" fill="#4E8A3E" />
+            <path d="M24 20.5c-1.8-5.2-1.2-10.4 1.4-14.5 2.6 4.1 2.8 9.3.6 14.5z" fill="#5C9A48" />
+            <path d="M24 22v-7M22.6 22l-6.2-4.4M25.4 22l6.4-6.6" stroke="#A3172F" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M24 21c7.6 0 12 5.1 12 11.4 0 6-5.2 10.2-12 10.2s-12-4.2-12-10.2C12 26.1 16.4 21 24 21z" fill="#A3172F" />
+            <path d="M24 42.4c0 2.2-.6 3.6-1.8 4.6" stroke="#7E0F22" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+            <path d="M17 29c1-2.6 3.2-4.4 6-5" stroke="#D9506A" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+            <path d="M16.5 35.5c4.2 1.8 10.8 1.8 15 0" stroke="#7E0F22" strokeWidth="1.4" strokeLinecap="round" opacity="0.55" fill="none" />
+        </Icon>
+    );
+}
+
+// One leaf, drawn upright from (24, 42); the bunch rotates copies of it.
+const SPINACH_LEAF = "M24 42C13.5 34 13 17 24 5c11 12 10.5 29 0 37z";
+
+export function SpinachIcon(props) {
+    return (
+        <Icon {...props}>
+            {[
+                [-34, "#2F6B33"],
+                [34, "#3E7B3A"],
+                [0, "#1E5631"],
+            ].map(([deg, fill]) => (
+                <g key={deg} transform={`rotate(${deg} 24 42)`}>
+                    <path d={SPINACH_LEAF} fill={fill} />
+                    <path d="M24 40V11M24 30l-5-4M24 30l5-4M24 21l-4-3.5M24 21l4-3.5" stroke="#A9C98A" strokeWidth="1.2" strokeLinecap="round" fill="none" />
+                </g>
+            ))}
+            <rect x="21.5" y="40" width="5" height="6" rx="2" fill="#E8D3A2" />
+        </Icon>
+    );
+}
+
+export function OatsIcon(props) {
+    return (
+        <Icon {...props}>
+            <path d="M24 46c0-12-1.6-24 2-40" stroke="#B98A3E" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+            {[
+                [24.6, 14, 17.5, 15, -32],
+                [25.2, 11, 31.5, 13, 34],
+                [24.2, 22, 16.5, 24.5, -36],
+                [24.6, 20, 32, 22.5, 36],
+                [24, 30, 18, 33.5, -30],
+                [24.2, 28.5, 30.5, 32, 30],
+            ].map(([sx, sy, x, y, deg]) => (
+                <g key={`${x}-${y}`}>
+                    <path d={`M${sx} ${sy}L${x} ${y - 3}`} stroke="#C9A86A" strokeWidth="1.1" strokeLinecap="round" />
+                    <ellipse cx={x} cy={y} rx="2.8" ry="4.6" fill="#EBD6A6" stroke="#C9A86A" strokeWidth="1" transform={`rotate(${deg} ${x} ${y})`} />
+                </g>
+            ))}
+        </Icon>
+    );
+}
+
+// Ear of wheat. `grain` / `dark` colour it: golden for classic atta, brown for red wheat.
+function WheatEar({ grain, dark, ...props }) {
+    const kernels = [12.5, 19.5, 26.5, 33.5];
+    return (
+        <Icon {...props}>
+            <path d="M24 46V11" stroke={dark} strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M24 41c-4.6-.6-8-3.6-9-8.4 4.8.2 8.2 3.4 9 8.4z" fill="#6E8F45" />
+            <ellipse cx="24" cy="7.5" rx="2.9" ry="4.6" fill={grain} stroke={dark} strokeWidth="1" />
+            {kernels.map((y) => (
+                <g key={y}>
+                    <ellipse cx="19.8" cy={y} rx="3" ry="5" fill={grain} stroke={dark} strokeWidth="1" transform={`rotate(-34 19.8 ${y})`} />
+                    <ellipse cx="28.2" cy={y} rx="3" ry="5" fill={grain} stroke={dark} strokeWidth="1" transform={`rotate(34 28.2 ${y})`} />
+                </g>
+            ))}
+            <path d="M16.5 9.5 13 4M31.5 9.5 35 4M15 16.5l-4.5-4M33 16.5l4.5-4" stroke={dark} strokeWidth="1" strokeLinecap="round" opacity="0.7" />
+        </Icon>
+    );
+}
+
+export function WheatIcon(props) {
+    return <WheatEar grain="#E9B45C" dark="#B07A2A" {...props} />;
+}
+
+export function RedWheatIcon(props) {
+    return <WheatEar grain="#A8573A" dark="#6E3320" {...props} />;
+}
+
 export function FlourIcon(props) {
     return (
         <Icon {...props}>
@@ -199,6 +285,12 @@ export const CATEGORY_ICONS = {
     sweets: SweetsIcon,
     honey: HoneyIcon,
     momo: MomoIcon,
+    // Ingredients (menu board); also available to the admin icon picker later.
+    beetroot: BeetrootIcon,
+    spinach: SpinachIcon,
+    oats: OatsIcon,
+    wheat: WheatIcon,
+    "red-wheat": RedWheatIcon,
 };
 
 export function CategoryIcon({ name, ...props }) {
