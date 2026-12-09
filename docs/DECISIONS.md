@@ -316,3 +316,18 @@ itself is not used: it repeats claims we keep off (D48) and its text is not read
 Category row is now 7 across on desktop (momo added).
 Group marks are drawn ingredient icons (beetroot, spinach, oats, golden wheat, red wheat) in
 `FoodIcons` (`CATEGORY_ICONS` keys), not colour dots: Sifat asked for illustrations.
+
+**D50. Client answers (2026-12-09).** Applied: loaf 1 lb (454 g, pack "1টি পাউরুটি (1 পাউন্ড)"),
+5 rotis 200 g; "Oats Wheat" = oat flour ("ওটসের গুঁড়া"); red rice roti suspended (hidden); momo frozen
+raw, steam 15 to 20 minutes (no frying line); frozen items keep 3 months (`shelfLifeDays: 90`, shown
+as "3 মাস" by `formatShelfLifeBn`); cookies 15 days in a jar / 30 in the fridge; honey & nuts 30 days /
+6 months in the fridge; cookie sweeteners honey + a little sugar; sweets made with sugar, as much
+removed as possible, then diet sugar, date jaggery on request (never "sugar free"); soya kebab bound
+with egg white and oat flour (egg and oats added to its allergens); no papers for the menu claims,
+plain names stay; cutoff 9 PM; outside Dhaka only cookies and honey & nuts (may change after their SA
+Paribahan trial); pickup yes; orders 24 hours; problems reported by WhatsApp video call when the
+parcel arrives; owners' photos stay; customers fine with names on reviews. Rule: anything the client
+did not answer stays as it was and is listed as "not answered" in CONTENT-NEEDED (delivery window
+and days, suburbs scope, refund vs replace, payment number type, owner titles, Instagram, domain,
+momo weight and filling, real review screenshots). Variant ids unchanged, so no cart key bump.
+

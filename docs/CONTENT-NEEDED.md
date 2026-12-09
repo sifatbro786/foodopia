@@ -25,40 +25,48 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
 - [x] Prices and packs from the client's menu (2026-12-09, D48): rotis 5 pcs, breads 1 loaf,
       beetroot / spinach in classic, red and oats wheat, momo 10 pcs, cookies 200 g (7 pcs),
       kebabs 420 g (6 pcs), honey & nuts 250 g, sweets 250 g.
-- [ ] Weight of one loaf (estimate 400 g) and of a 5-roti pack (estimate 300 g): they set the delivery charge.
-- [ ] Momo: weight of 10 pcs (estimate 300 g), filling and wrapper ingredients, frozen or fresh, how to cook, a photo.
-- [ ] "Oats Wheat" is oats mixed with wheat flour? Shown as "ওটস মেশানো আটা".
-- [ ] Red rice flour roti is not on the menu. Hidden. Still sold?
-- [ ] Menu claims not shown: "Low-Carb, High-Protein" egg kebab, "Diabetic-Friendly" sweets, "Healthy" cookies.
-      They need lab values / proof; the site uses plain names.
+- [x] Loaf 1 lb (454 g), 5 rotis about 200 g (client, 2026-12-09).
+- [x] Momo is frozen raw, steamed 15 to 20 minutes (client, 2026-12-09).
+- [ ] Momo: weight of 10 pcs (estimate 300 g), filling and wrapper ingredients, a photo. Not answered.
+- [x] "Oats Wheat" = oat flour, shown as "ওটসের গুঁড়া" (client, 2026-12-09).
+- [ ] Oat flour rotis / breads: any wheat atta mixed in? Ingredients still list wheat (safe side for the allergen note).
+- [x] Red rice flour roti: suspended for now, stays hidden (client, 2026-12-09).
+- [x] Menu claims not shown ("Low-Carb, High-Protein", "Diabetic-Friendly", "Healthy"): client has no
+      papers, plain names stay (client, 2026-12-09).
 
 ### Storage, shelf life, scope
 
-- [ ] Rotis: frozen, 30 days, Dhaka only, made to order (24 h lead). Heat on tawa from frozen.
-- [ ] Breads: room temperature 2 days / fridge 5 days, Dhaka only, made to order.
-- [ ] Kebabs: frozen, 30 days, Dhaka only, made to order. Shallow fry or air fry from frozen.
-- [ ] Sweets: chilled, 5 days, Dhaka only, made to order.
-- [ ] Cookies: room temperature, 30 days, nationwide, from stock.
-- [ ] Honey & nuts: room temperature, 180 days, nationwide, from stock.
+- [x] Frozen rotis, kebabs, momo: 3 months in the freezer (client, 2026-12-09).
+- [ ] Rotis: made to order with 24 h lead; heat on tawa from frozen.
+- [x] Breads: room temperature 2 days / fridge 5 days (client, 2026-12-09).
+- [ ] Kebabs: shallow fry or air fry from frozen (how to cook not confirmed).
+- [x] Sweets: fridge 5 days (client, 2026-12-09).
+- [x] Cookies: 15 days in a jar, 30 days in the fridge (client, 2026-12-09). Shelf life on the page = 15 days.
+- [x] Honey & nuts: 30 days room temperature, 6 months in the fridge (client, 2026-12-09).
 
 ### Ingredients and allergens
 
-- [ ] Typical recipes assumed per product (atta + vegetable + salt + water; breads add yeast;
+- [x] Cookies: honey and a little sugar. Sweets: made with sugar, as much removed as possible, then diet
+      sugar; date jaggery on request. Soya kebab binder: egg white and oat flour (client, 2026-12-09).
+- [ ] Rest of the recipes assumed per product (atta + vegetable + salt + water; breads add yeast;
       cookies: oats, atta, butter, jaggery; kebabs: soya or egg with onion, herbs, spices;
       sweets: milk, chhana, sugar substitute; honey with cashew, almond, walnut).
-- [ ] Red rice flatbread shows no wheat allergen. Confirm no wheat is added.
+- [ ] Red rice flatbread (hidden) shows no wheat allergen. Confirm if it comes back.
 
 ### Delivery (`lib/mock/delivery.js`)
 
 - [x] Dhaka city: ৳100 up to 1 kg, then ৳15 per extra kg (client, 2026-12-08).
 - [x] +৳15 per extra kg above 1 kg in every zone (client, 2026-12-08).
 - [x] Dhaka suburbs (Savar, Keraniganj, Tongi, Gazipur, Narayanganj): ৳150 up to 1 kg (client, 2026-12-08). 1 to 2 days is still an estimate. Outside Dhaka 2 to 4 days (time still an estimate).
-- [ ] Pack weights (`weightGrams` per variant) now set the Dhaka delivery charge; they are estimates.
+- [x] Roti and loaf weights from the client (2026-12-09). Momo weight still an estimate.
 - [x] Outside Dhaka charge: ৳250 by SA Paribahan, their current minimum rate (client, 2026-12-07).
-- [ ] Perishables (roti, bread, kebab, sweets) Dhaka city only. Suburbs get non-perishables only.
-- [ ] Order cutoff 8 PM for next-day delivery; delivery 10 AM to 8 PM, every day incl. Friday.
+- [x] Outside Dhaka: cookies and honey & nuts only; the rest Dhaka only (client, 2026-12-09). May change
+      after their SA Paribahan trial.
+- [ ] Dhaka suburbs: non-perishables only? Not answered.
+- [x] Order by 9 PM for next-day delivery (client, 2026-12-09).
+- [ ] Delivery window 10 AM to 8 PM and every day incl. Friday: not answered, still estimates.
 - [ ] Outside Dhaka: delivery charge paid in advance by bKash / Nagad.
-- [ ] Self pickup from Kalshi Road, call first.
+- [x] Self pickup from Kalshi Road (client, 2026-12-09).
 
 ### Copy
 
@@ -72,11 +80,13 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
 
 ### Phase 1C pages
 
-- [ ] Order line hours: every day 9 AM to 9 PM (`site.js` `hours`).
-- [ ] Returns: report a problem within 24 hours with photos; refund or replacement; frozen food not
-      returnable once thawed by the customer (`lib/content/policies.js`).
+- [x] Phone / WhatsApp orders 24 hours (client, 2026-12-09).
+- [x] Returns: video call to the page WhatsApp the moment the parcel arrives (client, 2026-12-09).
+- [ ] Refund or replacement, refund in 3 to 5 working days, thawed frozen food not returnable: not
+      answered, still estimates (`lib/content/policies.js`).
 - [ ] Privacy and terms wording (plain-language estimates, not legal review).
-- [ ] bKash / Nagad personal or merchant number for "send money + TrxID" (checkout shows the main phone for now).
+- [ ] bKash / Nagad: client has both accounts, either works. Which number, personal or merchant: not
+      answered (checkout shows the main phone).
 - [ ] Offer page headlines and lines (`lib/mock/offers.js`: spinach roti, oat cookies). No discount shown.
 - [ ] About page story (kitchen in Kalshi, made after order) is written from the poster; confirm.
 
@@ -91,10 +101,11 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
 
 ### Phase 2 (owners, reviews, socials)
 
-- [ ] Owner titles on the site: Ayman "শেফ ও প্রতিষ্ঠাতা", Numana "চিকিৎসক ও সহ-উদ্যোক্তা". English spellings "Ayman", "Numana" (file said "Numana Koel": full name wanted?).
-- [ ] Numana: OK to show her photo at the chamber? A sharper portrait would help (current crop is 688 px wide).
-- [ ] Real reviews: customer name (or first name only), area, product, text, photo, and the customer's OK to publish. Samples in `lib/mock/reviews.js` disappear on the live site.
-- [ ] Instagram and YouTube page URLs (`SITE.socials`; icons show without a link until then).
+- [ ] Owner titles: Ayman "শেফ ও প্রতিষ্ঠাতা", Numana "চিকিৎসক ও সহ-উদ্যোক্তা". Not answered, kept.
+- [x] Numana: no better photo for now; the current one stays (client, 2026-12-09).
+- [x] Customers are fine with their names shown (client, 2026-12-09).
+- [ ] Real reviews: the screenshots themselves. Samples in `lib/mock/reviews.js` disappear on the live site.
+- [ ] YouTube: none yet, the client adds it later. Instagram: not answered. Icons show without a link.
 
 ## Still unknown (not estimated on purpose)
 
@@ -104,4 +115,5 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
 - Real combo / weekly packs (section hidden until they exist).
 - Domain name.
 - Coffee (Bancoff) and "Diet Food Wraps": left out of the catalogue.
-- Watermark-free photos; missing photos for oats flatbread, red whole wheat flatbread, soya kebab, sweets, the client's own honey jar.
+- Photos for oats flatbread, red whole wheat flatbread, soya kebab, sweets, honey jar, momo: the client will send
+  good ones later (2026-12-09).
