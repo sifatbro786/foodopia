@@ -150,10 +150,12 @@ The bottom padding that keeps the fixed bar off the footer is on the `(store)` w
 `lib/images.js`. Unsplash URLs must be `unoptimized` with CDN params; the Next optimizer timed
 out fetching them (504). Local paths are untouched. Use it for every image field from data.
 
-### 12. Catalogue values are estimates
-Prices, packs, storage, delivery charges and copy are industry estimates (DECISIONS D12). Do not
-treat them as client facts; `docs/CONTENT-NEEDED.md` lists what to confirm. Nutrition and diet
-tags are never estimated.
+### 12. Catalogue values: prices are the client's, the rest are estimates
+Prices and packs come from the client's menu (D48). Pack weights, storage, shelf life and
+ingredients are still estimates (D12); `docs/CONTENT-NEEDED.md` lists what to confirm. Nutrition
+and diet tags are never estimated. Variants carry `option` + `pack` + `label`; show `label` in cart /
+checkout / messages, `option` and `pack` on the product page. Changing variant order re-uses ids:
+bump `CART_KEY` in `lib/cart/store.js` when you do.
 
 ### 13. Digits: English everywhere
 Bangla digits (১ vs ৯ vs ০) were unreadable in both fonts, so all numbers render with English

@@ -286,3 +286,19 @@ Phase 3 query must keep the isSample filter.
 buttons (simple marks in `components/ui/Icons.js`, not official SVG files). URLs live in
 `SITE.socials`; an empty URL (Instagram, YouTube for now) renders the icon without a link instead
 of a dead `#` link.
+
+**D48. Client menu prices (2026-12-09, supersedes the price / pack estimates of D12).** Source: the
+client's "Menu & Price List" image. Rotis are packs of 5 (৳20 to ৳35 a piece), breads one loaf.
+Beetroot and spinach rotis and breads come in three flours (Classic / Red / Oats wheat); that is a
+variant **option**, not a separate product: variants now carry `option` ({bn,en} or null), `pack`
+({bn,en}) and `label` (built as "option, pack" for cart, checkout and WhatsApp); products carry
+`optionName` ("আটা", momo "খোসা"). Cheapest option first, so the card's "থেকে" price is right.
+BuyBox legend reads "আটা বাছুন" / "খোসা বাছুন", tiles show option, price, pack and price per piece
+(`formatPerPiece`, one decimal like the menu's ৳37.5). Cards show "5 পিস · 3 রকম আটা".
+New: Chicken Momo (category `momo`, three wrappers, 10 pcs; ingredients, storage, heating and
+weight are estimates; no photo). Red rice roti is not on the menu: `isActive: false`, no price.
+Claims on the menu stay off: "Low-Carb, High-Protein" (egg kebab: nutrient claims need lab
+values), "Diabetic-Friendly / ডায়াবেটিক-বান্ধব" (sweets, D40), "Healthy" (cookies).
+Pack weights for rotis (~60 g each), loaves (400 g) and momo (~30 g each) are still estimates and
+set the delivery charge. Cart key bumped to `foodopia.cart.v2`: variant ids were re-used for new
+packs, so an old cart line could silently become another flour.

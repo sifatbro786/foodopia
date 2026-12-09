@@ -22,22 +22,15 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
 
 ### Prices and packs (`lib/mock/products.js`)
 
-| Product | Pack(s) | Price |
-|---|---|---|
-| Beetroot / Spinach flatbread | 10 pcs (~600 g) / 20 pcs | ৳200 / ৳380 |
-| Oats flatbread | 10 / 20 pcs | ৳210 / ৳400 |
-| Red whole wheat flatbread | 10 / 20 pcs | ৳170 / ৳320 |
-| Classic whole wheat flatbread | 10 / 20 pcs | ৳150 / ৳280 |
-| Red rice flour flatbread | 10 / 20 pcs | ৳220 / ৳420 |
-| Beetroot / Spinach bread | 1 loaf, 400 g | ৳240 |
-| Oats bread | 1 loaf, 400 g | ৳220 |
-| Red whole wheat bread | 1 loaf, 400 g | ৳200 |
-| Classic whole wheat bread | 1 loaf, 400 g | ৳180 |
-| Oat cookies | 250 g / 500 g | ৳280 / ৳540 |
-| Soya chunks kebab | 10 pcs (~500 g) | ৳280 |
-| Egg kebab | 10 pcs (~500 g) | ৳320 |
-| Homemade diet sweets | 500 g / 1 kg | ৳450 / ৳880 |
-| Honey & nuts | 250 g / 500 g | ৳550 / ৳1,050 |
+- [x] Prices and packs from the client's menu (2026-12-09, D48): rotis 5 pcs, breads 1 loaf,
+      beetroot / spinach in classic, red and oats wheat, momo 10 pcs, cookies 200 g (7 pcs),
+      kebabs 420 g (6 pcs), honey & nuts 250 g, sweets 250 g.
+- [ ] Weight of one loaf (estimate 400 g) and of a 5-roti pack (estimate 300 g): they set the delivery charge.
+- [ ] Momo: weight of 10 pcs (estimate 300 g), filling and wrapper ingredients, frozen or fresh, how to cook, a photo.
+- [ ] "Oats Wheat" is oats mixed with wheat flour? Shown as "ওটস মেশানো আটা".
+- [ ] Red rice flour roti is not on the menu. Hidden. Still sold?
+- [ ] Menu claims not shown: "Low-Carb, High-Protein" egg kebab, "Diabetic-Friendly" sweets, "Healthy" cookies.
+      They need lab values / proof; the site uses plain names.
 
 ### Storage, shelf life, scope
 
