@@ -97,15 +97,18 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
 - [ ] Home "পরিবারের সবার জন্য" section copy (D40). The site does NOT say the food is made for
       diabetes / high blood pressure; it says every product lists ingredients to check against a
       doctor's list. Client OK?
-- [ ] Domain name (needed for `NEXT_PUBLIC_SITE_URL`, canonicals and sitemap before launch).
+- [x] Domain: **foodopiabd.com** (Sifat, 2026-12-09). Client buys it from their own account. Set
+      `NEXT_PUBLIC_SITE_URL=https://foodopiabd.com` and `SITE_INDEXABLE=true` only on the live deploy.
 
 ### Phase 2 (owners, reviews, socials)
 
-- [ ] Owner titles: Ayman "শেফ ও প্রতিষ্ঠাতা", Numana "চিকিৎসক ও সহ-উদ্যোক্তা". Not answered, kept.
+- [ ] Owner titles: Ayman "শেফ ও প্রতিষ্ঠাতা", Numana "চিকিৎসক ও সহ-উদ্যোক্তা". Not answered; kept, not asked again.
 - [x] Numana: no better photo for now; the current one stays (client, 2026-12-09).
 - [x] Customers are fine with their names shown (client, 2026-12-09).
-- [ ] Real reviews: the screenshots themselves. Samples in `lib/mock/reviews.js` disappear on the live site.
-- [ ] YouTube: none yet, the client adds it later. Instagram: not answered. Icons show without a link.
+- [x] Real reviews: the client adds them (with photos) from the admin dashboard (Phase 6). Samples in
+      `lib/mock/reviews.js` disappear on the live site.
+- [x] Instagram page is being made, YouTube later: the client will set both links from the admin
+      dashboard (Phase 6 settings). Icons show without a link until then.
 
 ## Still unknown (not estimated on purpose)
 
@@ -113,7 +116,19 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
 - Diet tags (diabetic friendly, low carb, high protein, gluten free). Claims need proof.
 - Ratings, customer counts, certifications, BFSA / trade licence number. (Reviews: samples only, see Phase 2.)
 - Real combo / weekly packs (section hidden until they exist).
-- Domain name.
 - Coffee (Bancoff) and "Diet Food Wraps": left out of the catalogue.
 - Photos for oats flatbread, red whole wheat flatbread, soya kebab, sweets, honey jar, momo: the client will send
   good ones later (2026-12-09).
+
+## Asked on 2026-12-09 (second round, kept short on purpose)
+
+Sifat: repeating questions reads as AI. Do **not** re-ask anything marked "not answered" above; those
+keep their estimate until the client brings them up. Open questions sent:
+
+- [ ] bKash / Nagad number, personal or merchant, trade licence (decides "Send Money" vs "Payment"
+      wording and whether a gateway is possible in Phase 4).
+- [ ] Outside Dhaka: only the delivery charge in advance, or the full amount?
+- [ ] Dhaka delivery by their own rider or a courier; usual delivery time of day.
+- [ ] Oat flour rotis / breads: wheat atta mixed in? (allergen note)
+- [ ] Phone number and email for new-order alerts (Phase 4).
+

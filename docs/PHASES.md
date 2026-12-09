@@ -110,9 +110,9 @@ One chat per phase. Each phase ends with a `docs/HANDOVER.md` update and a
 ## Phase 6: Admin II (gate: Sifat review)
 
 - [ ] Delivery zones & charges, coupons, homepage content
-- [ ] Reviews moderation, customers + CSV export
+- [ ] Reviews: client adds real reviews with photos (name, area, product, text) and moderates; customers + CSV export
 - [ ] Kitchen prep list per delivery date
-- [ ] Settings, staff users, sales report
+- [ ] Settings (incl. social links: Instagram, YouTube), staff users, sales report
 
 ## Phase 7: Testing & hardening (gate: all green)
 
