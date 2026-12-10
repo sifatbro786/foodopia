@@ -95,9 +95,9 @@ One chat per phase. Each phase ends with a `docs/HANDOVER.md` update and a
 
 ## Phase 4: Orders, payment, notifications (gate: full test order on staging)
 
-- [ ] COD + bKash / SSLCommerz (manual bKash TrxID fallback)
+- [ ] COD + bKash / Nagad Send Money with TrxID checked by hand (personal numbers, no trade licence, no gateway; D51)
 - [ ] Idempotent order create, guest capability token
-- [ ] Admin email + customer SMS, WhatsApp order message
+- [ ] New-order alert to `ORDER_ALERT_EMAIL` + wa.me link to `ORDER_ALERT_WHATSAPP` (D51), customer SMS, WhatsApp order message
 - [ ] Meta Pixel + Conversions API
 
 ## Phase 5: Admin I (gate: Sifat review)

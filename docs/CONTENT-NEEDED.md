@@ -29,7 +29,7 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
 - [x] Momo is frozen raw, steamed 15 to 20 minutes (client, 2026-12-09).
 - [ ] Momo: weight of 10 pcs (estimate 300 g), filling and wrapper ingredients, a photo. Not answered.
 - [x] "Oats Wheat" = oat flour, shown as "ওটসের গুঁড়া" (client, 2026-12-09).
-- [ ] Oat flour rotis / breads: any wheat atta mixed in? Ingredients still list wheat (safe side for the allergen note).
+- [x] Oat flour rotis / breads: a little wheat atta is mixed in, oats alone go hard (client, 2026-12-10). Shown in descriptions and ingredients.
 - [x] Red rice flour roti: suspended for now, stays hidden (client, 2026-12-09).
 - [x] Menu claims not shown ("Low-Carb, High-Protein", "Diabetic-Friendly", "Healthy"): client has no
       papers, plain names stay (client, 2026-12-09).
@@ -64,8 +64,9 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
       after their SA Paribahan trial.
 - [ ] Dhaka suburbs: non-perishables only? Not answered.
 - [x] Order by 9 PM for next-day delivery (client, 2026-12-09).
-- [ ] Delivery window 10 AM to 8 PM and every day incl. Friday: not answered, still estimates.
-- [ ] Outside Dhaka: delivery charge paid in advance by bKash / Nagad.
+- [x] Dhaka delivery by their own people, at a time that suits the buyer (client, 2026-12-10). Checkout asks a rough time.
+- [ ] Delivery every day incl. Friday: not answered, still an estimate.
+- [x] Outside Dhaka: full delivery charge in advance by bKash / Nagad, rest on delivery (client, 2026-12-10).
 - [x] Self pickup from Kalshi Road (client, 2026-12-09).
 
 ### Copy
@@ -85,8 +86,8 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
 - [ ] Refund or replacement, refund in 3 to 5 working days, thawed frozen food not returnable: not
       answered, still estimates (`lib/content/policies.js`).
 - [ ] Privacy and terms wording (plain-language estimates, not legal review).
-- [ ] bKash / Nagad: client has both accounts, either works. Which number, personal or merchant: not
-      answered (checkout shows the main phone).
+- [x] bKash / Nagad: 01915-167044 and 01348-319618, each has bKash and Nagad, both personal; no trade
+      licence yet (client, 2026-12-10). Checkout says "Send Money" to either number.
 - [ ] Offer page headlines and lines (`lib/mock/offers.js`: spinach roti, oat cookies). No discount shown.
 - [ ] About page story (kitchen in Kalshi, made after order) is written from the poster; confirm.
 
@@ -125,10 +126,12 @@ Foodopia is priced as a premium homemade, specialty-flour product, above branded
 Sifat: repeating questions reads as AI. Do **not** re-ask anything marked "not answered" above; those
 keep their estimate until the client brings them up. Open questions sent:
 
-- [ ] bKash / Nagad number, personal or merchant, trade licence (decides "Send Money" vs "Payment"
+- [x] bKash / Nagad number, personal or merchant, trade licence (decides "Send Money" vs "Payment"
       wording and whether a gateway is possible in Phase 4).
-- [ ] Outside Dhaka: only the delivery charge in advance, or the full amount?
-- [ ] Dhaka delivery by their own rider or a courier; usual delivery time of day.
-- [ ] Oat flour rotis / breads: wheat atta mixed in? (allergen note)
-- [ ] Phone number and email for new-order alerts (Phase 4).
+- [x] Outside Dhaka: only the delivery charge in advance, or the full amount?
+- [x] Dhaka delivery by their own rider or a courier; usual delivery time of day.
+- [x] Oat flour rotis / breads: wheat atta mixed in? (allergen note)
+- [x] Phone number and email for new-order alerts (Phase 4).
 
+All five answered on 2026-12-10, applied in D51. Open from it: the public email (site shows
+foodopia.an@gmail.com, alerts go to foodopiabd@gmail.com); Sifat to decide whether the site switches.

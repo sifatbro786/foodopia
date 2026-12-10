@@ -16,6 +16,10 @@ design**. Client feedback goes to Phase 2 (new chat).
 - Menu board (D49): home `#menu` after the product shelf, `/menu` page, footer link, sitemap.
 - Client answers applied (D50): weights, oat flour, shelf life, sweeteners, cutoff 9 PM, 24 h orders,
   video-call returns. Unanswered items listed in CONTENT-NEEDED. Checked in the browser.
+- Client answers round 2 applied (D51): bKash / Nagad personal numbers 01915-167044 and 01348-319618
+  (`SITE.wallets`), outside Dhaka full delivery charge in advance, own riders in Dhaka with a
+  "কখন দিলে সুবিধা" select at checkout, oat items have a little wheat atta, alert phone + email in `.env`.
+  Open: public email on the site (foodopia.an vs foodopiabd), Sifat to decide.
 - Footer social icons (D47). Instagram / YouTube URLs empty in `lib/config/site.js` until given.
 - Checked in the built-in browser at 1024 and 375: no overflow, no console errors.
   `npm run lint` + `npm run build` not run yet for these commits.

@@ -331,3 +331,19 @@ did not answer stays as it was and is listed as "not answered" in CONTENT-NEEDED
 and days, suburbs scope, refund vs replace, payment number type, owner titles, Instagram, domain,
 momo weight and filling, real review screenshots). Variant ids unchanged, so no cart key bump.
 
+**D51. Client answers, second round (2026-12-10).** Payment: 01915-167044 and 01348-319618, each
+with bKash and Nagad, both personal, no trade licence. `SITE.wallets` holds both, `walletNumbersBn()`
+prints them; checkout, FAQ and the advance note say "Send Money" to either. No gateway in Phase 4:
+bKash / Nagad merchant gateways need a trade licence, so payment stays Send Money + TrxID checked by
+hand in admin (a personal account also has receive limits and may be flagged for business use; move to
+a merchant account once the licence exists). Outside Dhaka: the full delivery charge in advance, the
+rest on delivery (already how checkout and policies worked; comment fixed). Dhaka city: own people
+deliver, no courier (`deliveredBy: "own"`), at a time that suits the buyer: the fixed 10 AM to 8 PM
+window is gone, checkout asks "কখন দিলে সুবিধা" (any / morning / noon / afternoon / evening,
+`DELIVERY_TIMES` in `lib/checkout/rules.js`, Dhaka city only, default any). Rough slots only, the exact
+time is fixed on the confirmation call; no slot capacity on purpose. Oat flour rotis / breads have a
+little wheat atta (oats alone go hard): said in the descriptions and the flour ingredient line, wheat
+allergen stays. New-order alerts: WhatsApp 01348-319618 and foodopiabd@gmail.com, in `.env` as
+`ORDER_ALERT_WHATSAPP` / `ORDER_ALERT_EMAIL` (Phase 4). An automatic WhatsApp message needs the
+WhatsApp Business Cloud API (Meta business verification); Phase 4 starts with email + a wa.me link in
+admin, and SMS or Cloud API only if the client wants pushes on the phone.
