@@ -366,3 +366,11 @@ only (`needsWalletChoice`); with bKash / Nagad as the method the server sets `wa
 ignores a posted value. When no TrxID is needed the server blanks trxId / senderPhone / wallet. No
 amount field: the server already knows `payNow`. Which of our two numbers received it is not asked
 (the owner checks both phones). Phase 3: unique index on `trxId` so one TrxID cannot pay two orders.
+
+**D54. Amount to send now follows the payment method (2026-12-11).** `payNow` ignored the method,
+so a bKash / Nagad buyer saw only the delivery charge (0 in Dhaka) as the amount to send.
+`previewCheckout({ lines, zoneSlug, payment })` now returns `payNow` = total for bKash / Nagad, the
+delivery charge for cash on delivery outside Dhaka, 0 otherwise, plus `payOnDelivery` and `payment`.
+The checkout sends `payment` with every preview (it is part of the refetch key); on submit the route
+uses `customer.payment`, the same value the rules validate. The advance note shows only for COD +
+advance; with bKash / Nagad outside Dhaka the buyer pays everything up front.

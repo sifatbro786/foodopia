@@ -25,6 +25,8 @@ design**. Client feedback goes to Phase 2 (new chat).
 - D53: with a TrxID checkout also asks the sender number (`senderPhone`), and a বিকাশ / নগদ choice
   (`wallet`) for COD + outside-Dhaka advance. Rules in `lib/checkout/rules.js`; Phase 3 order model
   needs `payment.{wallet, senderPhone, trxId}` and a unique index on `trxId`.
+- D54: `previewCheckout` takes `payment`; `payNow` = total for bKash / Nagad, delivery charge for COD
+  outside Dhaka, else 0; also returns `payOnDelivery`. Phase 3 order create must pass `payment` too.
 - Footer social icons (D47). Instagram / YouTube URLs empty in `lib/config/site.js` until given.
 - Checked in the built-in browser at 1024 and 375: no overflow, no console errors.
   `npm run lint` + `npm run build` not run yet for these commits.

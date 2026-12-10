@@ -33,8 +33,8 @@ const PAYMENT_HELP = {
 
 const noopSubscribe = () => () => {};
 
-function usePreview(lines, zoneSlug) {
-    const key = `${zoneSlug}#${lines.map((l) => `${l.variantId}:${l.qty}`).join(",")}`;
+function usePreview(lines, zoneSlug, payment) {
+    const key = `${zoneSlug}#${payment}#${lines.map((l) => `${l.variantId}:${l.qty}`).join(",")}`;
     const [state, setState] = useState({ key: "", data: null, error: null });
 
     useEffect(() => {
@@ -43,7 +43,7 @@ function usePreview(lines, zoneSlug) {
         fetch("/api/checkout/preview", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ lines: lines.map(({ variantId, qty }) => ({ variantId, qty })), zoneSlug }),
+            body: JSON.stringify({ lines: lines.map(({ variantId, qty }) => ({ variantId, qty })), zoneSlug, payment }),
             signal: controller.signal,
         })
             .then((r) => r.json())
@@ -52,7 +52,7 @@ function usePreview(lines, zoneSlug) {
                 if (err.name !== "AbortError") setState({ key, data: null, error: "network" });
             });
         return () => controller.abort();
-        // `key` captures lines + zone; depending on it alone avoids refetching on identity changes.
+        // `key` captures lines + zone + payment; depending on it alone avoids refetching on identity changes.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [key]);
 
@@ -73,7 +73,7 @@ export default function CheckoutView({ zones, cutoffTime }) {
     const dateOptions = deliveryDateOptions(dayKey);
 
     const zone = zones.find((z) => z.slug === zoneSlug);
-    const preview = usePreview(lines, zoneSlug);
+    const preview = usePreview(lines, zoneSlug, payment);
     const data = preview.data;
     const showTrx = needsTrxId(payment, zone);
 
@@ -218,7 +218,7 @@ export default function CheckoutView({ zones, cutoffTime }) {
                         ))}
                     </div>
                     <p className="mt-3 text-sm text-ink-soft">{PAYMENT_HELP[payment]}</p>
-                    {zone?.advanceDeliveryCharge ? (
+                    {needsWalletChoice(payment, zone) ? (
                         <p className="mt-2 rounded-xl bg-turmeric-tint px-3.5 py-2.5 text-sm">
                             ঢাকার বাইরের অর্ডারে ডেলিভারি চার্জ <span className="num">{formatTaka(data?.payNow || zone.charge)}</span> আগে বিকাশ বা নগদে নিচের নম্বরে Send Money করতে হবে। বাকি টাকা পণ্য হাতে পেয়ে।
                         </p>
@@ -304,8 +304,14 @@ export default function CheckoutView({ zones, cutoffTime }) {
                         </div>
                         {data.payNow ? (
                             <div className="flex justify-between text-sm">
-                                <dt className="text-ink-soft">এখন পাঠাতে হবে (ডেলিভারি চার্জ)</dt>
+                                <dt className="text-ink-soft">{data.payment === "cod" ? "এখন পাঠাতে হবে (ডেলিভারি চার্জ)" : "এখন পাঠাতে হবে (পুরো টাকা)"}</dt>
                                 <dd className="num">{formatTaka(data.payNow)}</dd>
+                            </div>
+                        ) : null}
+                        {data.payNow && data.payOnDelivery ? (
+                            <div className="flex justify-between text-sm">
+                                <dt className="text-ink-soft">পণ্য হাতে পেয়ে দেবেন</dt>
+                                <dd className="num">{formatTaka(data.payOnDelivery)}</dd>
                             </div>
                         ) : null}
                     </dl>

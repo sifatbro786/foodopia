@@ -5,7 +5,7 @@ import { validateCheckout } from "@/lib/checkout/rules";
 import { getDeliveryInfo } from "@/lib/data/delivery";
 
 // POST /api/checkout/preview
-//   { lines: [{ variantId, qty }], zoneSlug, customer? }
+//   { lines: [{ variantId, qty }], zoneSlug, payment?, customer? }
 // Without `customer`: totals for the chosen zone (summary panel).
 // With `customer`: also validates the form with the shared rules. Phase 1C stops here
 // (no order is saved); Phase 3/4 turns the valid case into order creation.
@@ -32,7 +32,9 @@ export async function POST(request) {
     if (!parsed.lines.length) return fail("EMPTY_CART", "Cart is empty", { status: 422 });
 
     const zoneSlug = typeof body.zoneSlug === "string" ? body.zoneSlug : "";
-    const summary = await previewCheckout({ lines: parsed.lines, zoneSlug });
+    // On submit the validated customer.payment wins, so the totals match the method being checked.
+    const payment = body.customer && typeof body.customer === "object" ? body.customer.payment : body.payment;
+    const summary = await previewCheckout({ lines: parsed.lines, zoneSlug, payment: typeof payment === "string" ? payment : "cod" });
 
     if (body.customer && typeof body.customer === "object") {
         const { zones } = await getDeliveryInfo();
