@@ -10,7 +10,7 @@ import { CategoryIcon } from "@/components/ui/FoodIcons";
 import CartEmpty from "@/components/store/cart/CartEmpty";
 import { clearCart, useCartLines } from "@/lib/cart/store";
 import { deliveryDateOptions, dhakaDayKey } from "@/lib/checkout/dates";
-import { DELIVERY_TIMES, needsTrxId, validateCheckout } from "@/lib/checkout/rules";
+import { DELIVERY_TIMES, WALLETS, needsTrxId, needsWalletChoice, validateCheckout } from "@/lib/checkout/rules";
 import { SITE } from "@/lib/config/site";
 import WalletNumbers from "@/components/store/checkout/WalletNumbers";
 import { chargeLabel, chargeRuleBn } from "@/lib/checkout/delivery";
@@ -225,7 +225,32 @@ export default function CheckoutView({ zones, cutoffTime }) {
                     ) : null}
                     {showTrx ? <WalletNumbers className="mt-3 max-w-sm" /> : null}
                     {showTrx ? (
-                        <div className="mt-4 max-w-sm">
+                        <div className="mt-4 grid max-w-xl gap-4 sm:grid-cols-2">
+                            {needsWalletChoice(payment, zone) ? (
+                                <fieldset className="sm:col-span-2" aria-describedby={errors.wallet ? "co-wallet-error" : undefined}>
+                                    <legend className="mb-2 text-sm font-semibold">কোথায় পাঠিয়েছেন</legend>
+                                    <div className="grid grid-cols-2 gap-2 sm:max-w-xs">
+                                        {WALLETS.map((w, i) => (
+                                            <label key={w.value} className="flex cursor-pointer items-center gap-2.5 rounded-2xl bg-cream px-3.5 py-3 text-sm font-semibold ring-1 ring-line has-[:checked]:bg-spinach-tint has-[:checked]:ring-2 has-[:checked]:ring-spinach">
+                                                <input id={i === 0 ? "co-wallet" : undefined} type="radio" name="wallet" value={w.value} className="accent-spinach" />
+                                                {w.bn}
+                                            </label>
+                                        ))}
+                                    </div>
+                                    {errors.wallet ? <p id="co-wallet-error" className="mt-1.5 text-caption font-medium text-crimson">{errors.wallet}</p> : null}
+                                </fieldset>
+                            ) : null}
+                            <TextField
+                                id="co-senderPhone"
+                                name="senderPhone"
+                                label="যে নম্বর থেকে পাঠিয়েছেন"
+                                inputMode="numeric"
+                                placeholder="01XXXXXXXXX"
+                                hint="অন্য কারও নম্বর থেকে পাঠালে সেই নম্বর"
+                                required
+                                autoComplete="off"
+                                error={errors.senderPhone}
+                            />
                             <TextField id="co-trxId" name="trxId" label="Transaction ID" placeholder="যেমন: 9C7A1B2D3E" required autoComplete="off" error={errors.trxId} />
                         </div>
                     ) : null}

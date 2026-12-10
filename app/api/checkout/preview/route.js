@@ -45,7 +45,7 @@ export async function POST(request) {
             return fail("CART_NOT_ORDERABLE", "Some items cannot be delivered to this area", { status: 409 });
         }
         // Phase 4: create the order here (idempotent) and return its number + guest token.
-        return ok({ ...summary, customer: { name: values.name, phone: values.phone, area: values.area, payment: values.payment, deliveryDate: values.deliveryDate, deliveryTime: values.deliveryTime } });
+        return ok({ ...summary, customer: { name: values.name, phone: values.phone, area: values.area, payment: values.payment, deliveryDate: values.deliveryDate, deliveryTime: values.deliveryTime, wallet: values.wallet, senderPhone: values.senderPhone, trxId: values.trxId } });
     }
 
     return ok(summary);

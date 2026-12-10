@@ -355,3 +355,14 @@ component) now lists each number on its own line in large digits with a "কপ�
 a TrxID is needed (bKash / Nagad payment, or the outside-Dhaka advance). The button copies digits only
 (the wallet apps reject a dash), with an `execCommand` fallback for Facebook / Messenger webviews.
 The FAQ keeps the numbers in its sentence (read-only text, no action there).
+
+**D53. Sender number and wallet with every TrxID (2026-12-11).** Payments are checked by hand
+against the wallet SMS / history, where amount and sender number are what the owner sees first; a
+mistyped TrxID is common and the sender is often a relative's or a shop's wallet, not the order
+phone. So whenever a TrxID is needed checkout also asks "যে নম্বর থেকে পাঠিয়েছেন" (`senderPhone`,
+required, same BD mobile rule). With cash on delivery outside Dhaka (advance delivery charge) the
+method does not say which wallet got the money, so a বিকাশ / নগদ choice (`wallet`) is asked there
+only (`needsWalletChoice`); with bKash / Nagad as the method the server sets `wallet` from it and
+ignores a posted value. When no TrxID is needed the server blanks trxId / senderPhone / wallet. No
+amount field: the server already knows `payNow`. Which of our two numbers received it is not asked
+(the owner checks both phones). Phase 3: unique index on `trxId` so one TrxID cannot pay two orders.

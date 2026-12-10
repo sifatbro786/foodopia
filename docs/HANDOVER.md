@@ -22,6 +22,9 @@ design**. Client feedback goes to Phase 2 (new chat).
 - D52: public email is foodopiabd@gmail.com (`SITE.email`). Checkout shows the wallet numbers as
   big separate lines with a copy button (`components/store/checkout/WalletNumbers.js`, copies digits
   only) whenever a TrxID is needed.
+- D53: with a TrxID checkout also asks the sender number (`senderPhone`), and a বিকাশ / নগদ choice
+  (`wallet`) for COD + outside-Dhaka advance. Rules in `lib/checkout/rules.js`; Phase 3 order model
+  needs `payment.{wallet, senderPhone, trxId}` and a unique index on `trxId`.
 - Footer social icons (D47). Instagram / YouTube URLs empty in `lib/config/site.js` until given.
 - Checked in the built-in browser at 1024 and 375: no overflow, no console errors.
   `npm run lint` + `npm run build` not run yet for these commits.
