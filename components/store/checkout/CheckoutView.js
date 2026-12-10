@@ -11,7 +11,8 @@ import CartEmpty from "@/components/store/cart/CartEmpty";
 import { clearCart, useCartLines } from "@/lib/cart/store";
 import { deliveryDateOptions, dhakaDayKey } from "@/lib/checkout/dates";
 import { DELIVERY_TIMES, needsTrxId, validateCheckout } from "@/lib/checkout/rules";
-import { SITE, walletNumbersBn } from "@/lib/config/site";
+import { SITE } from "@/lib/config/site";
+import WalletNumbers from "@/components/store/checkout/WalletNumbers";
 import { chargeLabel, chargeRuleBn } from "@/lib/checkout/delivery";
 import { formatTaka, formatWeightBn } from "@/lib/format";
 import { imageSource } from "@/lib/images";
@@ -26,8 +27,8 @@ function previewOrderNo() {
 
 const PAYMENT_HELP = {
     cod: "পণ্য হাতে পেয়ে টাকা দেবেন।",
-    bkash: `বিকাশে ${walletNumbersBn()} নম্বরে Send Money করে Transaction ID লিখুন।`,
-    nagad: `নগদে ${walletNumbersBn()} নম্বরে Send Money করে Transaction ID লিখুন।`,
+    bkash: "নিচের যেকোনো একটি নম্বরে বিকাশ থেকে Send Money করে Transaction ID লিখুন।",
+    nagad: "নিচের যেকোনো একটি নম্বরে নগদ থেকে Send Money করে Transaction ID লিখুন।",
 };
 
 const noopSubscribe = () => () => {};
@@ -219,9 +220,10 @@ export default function CheckoutView({ zones, cutoffTime }) {
                     <p className="mt-3 text-sm text-ink-soft">{PAYMENT_HELP[payment]}</p>
                     {zone?.advanceDeliveryCharge ? (
                         <p className="mt-2 rounded-xl bg-turmeric-tint px-3.5 py-2.5 text-sm">
-                            ঢাকার বাইরের অর্ডারে ডেলিভারি চার্জ <span className="num">{formatTaka(data?.payNow || zone.charge)}</span> আগে বিকাশ বা নগদে {walletNumbersBn()} নম্বরে Send Money করতে হবে। বাকি টাকা পণ্য হাতে পেয়ে।
+                            ঢাকার বাইরের অর্ডারে ডেলিভারি চার্জ <span className="num">{formatTaka(data?.payNow || zone.charge)}</span> আগে বিকাশ বা নগদে নিচের নম্বরে Send Money করতে হবে। বাকি টাকা পণ্য হাতে পেয়ে।
                         </p>
                     ) : null}
+                    {showTrx ? <WalletNumbers className="mt-3 max-w-sm" /> : null}
                     {showTrx ? (
                         <div className="mt-4 max-w-sm">
                             <TextField id="co-trxId" name="trxId" label="Transaction ID" placeholder="যেমন: 9C7A1B2D3E" required autoComplete="off" error={errors.trxId} />

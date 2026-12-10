@@ -347,3 +347,11 @@ allergen stays. New-order alerts: WhatsApp 01348-319618 and foodopiabd@gmail.com
 `ORDER_ALERT_WHATSAPP` / `ORDER_ALERT_EMAIL` (Phase 4). An automatic WhatsApp message needs the
 WhatsApp Business Cloud API (Meta business verification); Phase 4 starts with email + a wa.me link in
 admin, and SMS or Cloud API only if the client wants pushes on the phone.
+
+**D52. Public email and copyable wallet numbers (2026-12-11).** The site shows foodopiabd@gmail.com
+(`SITE.email`), the same address as order alerts; foodopia.an@gmail.com is no longer used. At checkout
+the bKash / Nagad numbers sat inside a sentence and were hard to read off. `WalletNumbers` (client
+component) now lists each number on its own line in large digits with a "কপি" button, shown whenever
+a TrxID is needed (bKash / Nagad payment, or the outside-Dhaka advance). The button copies digits only
+(the wallet apps reject a dash), with an `execCommand` fallback for Facebook / Messenger webviews.
+The FAQ keeps the numbers in its sentence (read-only text, no action there).

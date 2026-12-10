@@ -133,5 +133,5 @@ keep their estimate until the client brings them up. Open questions sent:
 - [x] Oat flour rotis / breads: wheat atta mixed in? (allergen note)
 - [x] Phone number and email for new-order alerts (Phase 4).
 
-All five answered on 2026-12-10, applied in D51. Open from it: the public email (site shows
-foodopia.an@gmail.com, alerts go to foodopiabd@gmail.com); Sifat to decide whether the site switches.
+All five answered on 2026-12-10, applied in D51. Public email: Sifat chose foodopiabd@gmail.com
+for the site too (D52), so site and alerts use the same address.
