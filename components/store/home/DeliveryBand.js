@@ -19,7 +19,7 @@ export default function DeliveryBand({ zones, settings, nationwideProducts }) {
                             <span className="num">{formatClockBn(settings.cutoffTime)}</span>র মধ্যে অর্ডার, পরদিন বাসায়
                         </h2>
                         <p className="mt-3 text-ink-soft">
-                            {settings.deliveryDays.bn}, {settings.deliveryWindow.bn}। যাওয়ার আগে ফোন করে নিই।
+                            {settings.deliveryDays.bn}। ঢাকায় আমরা নিজেরাই পৌঁছে দিই, {settings.deliveryWindow.bn}। যাওয়ার আগে ফোন করে নিই।
                         </p>
 
                         <p className="mt-6 text-sm font-semibold">টাকা দেবেন যেভাবে</p>

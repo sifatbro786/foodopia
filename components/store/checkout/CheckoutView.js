@@ -10,8 +10,8 @@ import { CategoryIcon } from "@/components/ui/FoodIcons";
 import CartEmpty from "@/components/store/cart/CartEmpty";
 import { clearCart, useCartLines } from "@/lib/cart/store";
 import { deliveryDateOptions, dhakaDayKey } from "@/lib/checkout/dates";
-import { needsTrxId, validateCheckout } from "@/lib/checkout/rules";
-import { SITE } from "@/lib/config/site";
+import { DELIVERY_TIMES, needsTrxId, validateCheckout } from "@/lib/checkout/rules";
+import { SITE, walletNumbersBn } from "@/lib/config/site";
 import { chargeLabel, chargeRuleBn } from "@/lib/checkout/delivery";
 import { formatTaka, formatWeightBn } from "@/lib/format";
 import { imageSource } from "@/lib/images";
@@ -26,8 +26,8 @@ function previewOrderNo() {
 
 const PAYMENT_HELP = {
     cod: "পণ্য হাতে পেয়ে টাকা দেবেন।",
-    bkash: `বিকাশে ${SITE.phone.display} নম্বরে Send Money করে Transaction ID লিখুন।`,
-    nagad: `নগদে ${SITE.phone.display} নম্বরে Send Money করে Transaction ID লিখুন।`,
+    bkash: `বিকাশে ${walletNumbersBn()} নম্বরে Send Money করে Transaction ID লিখুন।`,
+    nagad: `নগদে ${walletNumbersBn()} নম্বরে Send Money করে Transaction ID লিখুন।`,
 };
 
 const noopSubscribe = () => () => {};
@@ -185,8 +185,20 @@ export default function CheckoutView({ zones, cutoffTime }) {
                                 <p className="text-sm text-ink-soft">দিন বের করা হচ্ছে…</p>
                             )}
                             {errors.deliveryDate ? <p id="co-deliveryDate-error" className="mt-1.5 text-caption font-medium text-crimson">{errors.deliveryDate}</p> : null}
-                            <p className="mt-2 text-caption text-ink-soft">{SITE.delivery.short.bn}। সময়: সকাল 10টা থেকে রাত 8টা।</p>
                         </fieldset>
+                    ) : null}
+                    {zone?.slug === "dhaka-city" ? (
+                        <div className="mt-4 max-w-xs">
+                            <SelectField
+                                id="co-deliveryTime"
+                                name="deliveryTime"
+                                label="কখন দিলে সুবিধা"
+                                hint="আমরা নিজেরাই পৌঁছে দিই, যাওয়ার আগে ফোন করে নেব"
+                                defaultValue="any"
+                                error={errors.deliveryTime}
+                                options={DELIVERY_TIMES.map((t) => ({ value: t.value, label: t.bn }))}
+                            />
+                        </div>
                     ) : null}
 
                     <div className="mt-4">
@@ -207,7 +219,7 @@ export default function CheckoutView({ zones, cutoffTime }) {
                     <p className="mt-3 text-sm text-ink-soft">{PAYMENT_HELP[payment]}</p>
                     {zone?.advanceDeliveryCharge ? (
                         <p className="mt-2 rounded-xl bg-turmeric-tint px-3.5 py-2.5 text-sm">
-                            ঢাকার বাইরের অর্ডারে ডেলিভারি চার্জ <span className="num">{formatTaka(data?.payNow || zone.charge)}</span> আগে বিকাশ বা নগদে {SITE.phone.display} নম্বরে পাঠাতে হবে।
+                            ঢাকার বাইরের অর্ডারে ডেলিভারি চার্জ <span className="num">{formatTaka(data?.payNow || zone.charge)}</span> আগে বিকাশ বা নগদে {walletNumbersBn()} নম্বরে Send Money করতে হবে। বাকি টাকা পণ্য হাতে পেয়ে।
                         </p>
                     ) : null}
                     {showTrx ? (
